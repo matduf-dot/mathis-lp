@@ -5,3 +5,4 @@ Disallow: /concepts.pdf
 Disallow: /mae/
 Disallow: /references/
 Disallow: /tessalonia/
+Disallow: /gravure/
