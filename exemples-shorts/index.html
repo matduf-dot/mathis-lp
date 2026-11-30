@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemples de shorts</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e0f12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0f12;--fg:#f2f2f0;--muted:#9a9ca3;--line:#24262c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+main{max-width:1000px;margin:0 auto;padding:56px 24px 64px}
+h1{font-weight:700;font-size:clamp(28px,4vw,40px);letter-spacing:-.02em;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+figure{min-width:0}
+video{display:block;width:100%;aspect-ratio:9/16;height:auto;background:#000;border-radius:14px;object-fit:cover}
+figcaption{margin-top:14px;font-size:15px;font-weight:500;color:var(--muted)}
+figcaption b{color:var(--fg);font-weight:700}
+.note{margin-top:44px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+@media (max-width:700px){
+  main{padding:32px 0 48px}
+  h1,.note,figcaption{padding:0 16px}
+  h1{margin-bottom:24px}
+  .grid{grid-template-columns:1fr;gap:36px}
+  video{border-radius:0}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Exemples de shorts</h1>
+  <div class="grid">
+    <figure>
+      <video controls playsinline preload="metadata" poster="gdiy.jpg" width="1080" height="1920">
+        <source src="gdiy.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>Podcast :</b> GDIY, épisode avec Adrien Miniatti (Luni)</figcaption>
+    </figure>
+    <figure>
+      <video controls playsinline preload="metadata" poster="underscore.jpg" width="1080" height="1920">
+        <source src="underscore.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>Vidéo YouTube :</b> Underscore, l’affaire du sèche-cheveux de Roissy</figcaption>
+    </figure>
+  </div>
+  <p class="note">Montage adapté à l’univers de chaque émission : accroche, sous-titres relus, illustrations dosées.</p>
+</main>
+<script>
+// une seule vidéo à la fois
+document.querySelectorAll('video').forEach(function (v, i, all) {
+  v.addEventListener('play', function () { all.forEach(function (o) { if (o !== v) o.pause(); }); });
+});
+</script>
+</body>
+</html>
