@@ -1,7 +1,7 @@
 /* pind.fr : maquette de démonstration. Aucune dépendance. */
 (function(){
   var doc=document, html=doc.documentElement, EN=html.lang==='en';
-  var MSG_NA=EN?'This page is not available in the demo.':'Cette page n’est pas disponible dans la démo.';
+  var MSG_NA=EN?'Draft of the home page. This page will be designed with your teams while the site is being built.':'Ébauche de la page d’accueil. Cette page sera conçue avec vos équipes pendant la réalisation du site.';
   function $(s,c){return (c||doc).querySelector(s)}
   function $$(s,c){return Array.prototype.slice.call((c||doc).querySelectorAll(s))}
 
@@ -11,8 +11,10 @@
   doc.body.appendChild(toast);
   function notifier(m){
     toast.textContent=''; clearTimeout(tmr);
+    // Sous la barre du haut (en-tête collant), quelle que soit la position de défilement
+    var h=doc.querySelector('.entete'); toast.style.top=((h?Math.max(0,h.getBoundingClientRect().bottom):0)+12)+'px';
     setTimeout(function(){toast.textContent=m||MSG_NA;toast.classList.add('visible')},30);
-    tmr=setTimeout(function(){toast.classList.remove('visible')},3800);
+    tmr=setTimeout(function(){toast.classList.remove('visible')},4000);
   }
   window.notifier=notifier;
   doc.addEventListener('click',function(e){
