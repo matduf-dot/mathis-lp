@@ -44,6 +44,66 @@
   function basculerNav(o){burger.setAttribute('aria-expanded',String(o));nav.classList.toggle('ouvert',o);doc.body.style.overflow=o?'hidden':''}
   if(burger) burger.addEventListener('click',function(){basculerNav(burger.getAttribute('aria-expanded')!=='true')});
 
+  /* Listes déroulantes sur mesure : combobox à sélection seule (WAI-ARIA APG, « select-only combobox »).
+     La liste native reste dans le formulaire (valeur envoyée, filtres), masquée ; le composant la pilote. */
+  function Liste(root){
+    var sel=$('select',root), cb=$('.liste-cb',root), lb=$('.liste-lb',root), val=$('.liste-val',root), lbl=doc.getElementById(sel.id+'-lbl'), actif=-1, frappe='', tFrappe;
+    function sync(){var o=sel.options[sel.selectedIndex];val.textContent=o?o.text:''}
+    function rendre(){
+      lb.innerHTML='';
+      Array.prototype.forEach.call(sel.options,function(o,i){
+        var li=doc.createElement('li');li.id=sel.id+'-o'+i;li.className='liste-opt';li.setAttribute('role','option');li.textContent=o.text;li.setAttribute('aria-selected',String(i===sel.selectedIndex));
+        li.addEventListener('mousedown',function(e){e.preventDefault()});
+        li.addEventListener('click',function(){choisir(i);fermer(true)});
+        li.addEventListener('mousemove',function(){if(actif!==i)marquer(i)});
+        lb.appendChild(li);
+      });
+    }
+    function marquer(i){
+      actif=i; var lis=lb.children;
+      for(var k=0;k<lis.length;k++) lis[k].classList.toggle('actif',k===i);
+      if(lis[i]){cb.setAttribute('aria-activedescendant',lis[i].id);var t=lis[i].offsetTop,b=t+lis[i].offsetHeight;if(t<lb.scrollTop)lb.scrollTop=t;else if(b>lb.scrollTop+lb.clientHeight)lb.scrollTop=b-lb.clientHeight}
+    }
+    function ouvrir(i){fermerToutes(root);rendre();lb.hidden=false;cb.setAttribute('aria-expanded','true');root.classList.add('ouverte');marquer(i==null?Math.max(0,sel.selectedIndex):i);if(lb.scrollIntoView)lb.scrollIntoView({block:'nearest'})}
+    function fermer(focus){if(lb.hidden)return;lb.hidden=true;cb.setAttribute('aria-expanded','false');cb.removeAttribute('aria-activedescendant');root.classList.remove('ouverte');if(focus)cb.focus()}
+    function choisir(i){if(i<0)return;if(i!==sel.selectedIndex){sel.selectedIndex=i;sync();sel.dispatchEvent(new Event('change',{bubbles:true}))}else sync()}
+    function chercher(c){
+      clearTimeout(tFrappe);frappe+=c.toLowerCase();tFrappe=setTimeout(function(){frappe=''},600);
+      var n=sel.options.length, dep=(lb.hidden?sel.selectedIndex:actif)+(frappe.length===1?1:0);
+      for(var k=0;k<n;k++){var j=(dep+k)%n;if(sel.options[j].text.toLowerCase().indexOf(frappe)===0)return j}
+      return -1;
+    }
+    cb.addEventListener('click',function(){if(cb.getAttribute('aria-disabled')==='true')return;lb.hidden?ouvrir():fermer(true)});
+    cb.addEventListener('keydown',function(e){
+      var k=e.key, n=sel.options.length;
+      if(cb.getAttribute('aria-disabled')==='true')return;
+      if(lb.hidden){
+        if(k==='ArrowDown'||k==='ArrowUp'||k==='Enter'||k===' '){e.preventDefault();ouvrir()}
+        else if(k==='Home'){e.preventDefault();ouvrir(0)}else if(k==='End'){e.preventDefault();ouvrir(n-1)}
+        else if(k.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){var j=chercher(k);if(j>-1){e.preventDefault();ouvrir(j)}}
+        return;
+      }
+      if(k==='ArrowDown'){e.preventDefault();if(e.altKey){choisir(actif);fermer(true)}else marquer(Math.min(n-1,actif+1))}
+      else if(k==='ArrowUp'){e.preventDefault();if(e.altKey){choisir(actif);fermer(true)}else marquer(Math.max(0,actif-1))}
+      else if(k==='Home'){e.preventDefault();marquer(0)}else if(k==='End'){e.preventDefault();marquer(n-1)}
+      else if(k==='PageDown'){e.preventDefault();marquer(Math.min(n-1,actif+10))}else if(k==='PageUp'){e.preventDefault();marquer(Math.max(0,actif-10))}
+      else if(k==='Enter'||k===' '){e.preventDefault();choisir(actif);fermer(true)}
+      else if(k==='Escape'){e.preventDefault();e.stopPropagation();fermer(true)}
+      else if(k==='Tab'){choisir(actif);fermer(false)}
+      else if(k.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){var j2=chercher(k);if(j2>-1){e.preventDefault();marquer(j2)}}
+    });
+    cb.addEventListener('blur',function(){setTimeout(function(){if(doc.activeElement!==cb)fermer(false)},0)});
+    if(lbl) lbl.addEventListener('click',function(e){e.preventDefault();cb.focus()});
+    sel.addEventListener('change',sync);
+    root._sync=sync; root._fermer=fermer; sync();
+  }
+  var listesPerso=$$('.liste[data-liste]');
+  function fermerToutes(sauf){listesPerso.forEach(function(r){if(r!==sauf&&r._fermer)r._fermer(false)})}
+  listesPerso.forEach(Liste);
+  doc.addEventListener('click',function(e){if(!e.target.closest('.liste'))fermerToutes()});
+  window.majListes=function(){listesPerso.forEach(function(r){if(r._sync)r._sync()})};
+  function focusChamp(el){if(el&&el.classList&&el.classList.contains('liste-natif'))el=doc.getElementById(el.id+'-cb');if(el)el.focus()}
+
   /* Onglets « À la une » */
   $$('[data-filtre-une]').forEach(function(b,i,all){
     b.addEventListener('click',function(){
@@ -183,7 +243,7 @@
         puces.innerHTML='';
         if(champQ&&q) puce('« '+q+' »',(EN?'Remove search: ':'Retirer la recherche : ')+q,function(){q='';champQ.value='';appliquer(true);champQ.focus()});
         Object.keys(a).forEach(function(g){a[g].forEach(function(x){
-          puce(x.l,(EN?'Remove filter: ':'Retirer le filtre : ')+x.l,function(){if(x.el.tagName==='SELECT')x.el.value='';else x.el.checked=false;appliquer(true);var p=$('li button',puces);(p||x.el).focus()});
+          puce(x.l,(EN?'Remove filter: ':'Retirer le filtre : ')+x.l,function(){if(x.el.tagName==='SELECT')x.el.value='';else x.el.checked=false;appliquer(true);var p=$('li button',puces);if(p)p.focus();else focusChamp(x.el)});
         })});
         var n=puces.children.length;
         if(n>1){var li=doc.createElement('li'),b=doc.createElement('button');b.type='button';b.className='tout-effacer';b.textContent=EN?'Clear all':'Tout effacer';b.addEventListener('click',function(){form.reset();if(champQ){q='';champQ.value=''}setTimeout(function(){appliquer(true);(champQ||form.querySelector('input')).focus()},0)});li.appendChild(b);puces.appendChild(li)}
@@ -206,6 +266,7 @@
       }
       var st=$('#statut-filtres'); if(st&&annoncer) st.textContent=res.length+(EN?' results':' résultat'+(res.length>1?'s':''))+(q?(EN?' for ':' pour ')+q:'');
       majUrl(a);
+      window.majListes();
     }
     form.addEventListener('change',function(){affiches=PAS;appliquer(true)});
     form.addEventListener('reset',function(){setTimeout(function(){affiches=PAS;appliquer(true)},0)});
@@ -310,15 +371,16 @@
       $$('[required]',fc).forEach(function(ch){
         var err=doc.getElementById(ch.id+'-err'), ok=ch.type==='checkbox'?ch.checked:(ch.value.trim()&&(ch.type!=='email'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ch.value)));
         ch.setAttribute('aria-invalid',String(!ok)); err.hidden=!!ok; if(!ok&&!premier)premier=ch;
+        var cbx=ch.classList.contains('liste-natif')&&doc.getElementById(ch.id+'-cb'); if(cbx) cbx.setAttribute('aria-invalid',String(!ok));
       });
-      if(premier){premier.focus();notifier('Le formulaire contient des erreurs : elles sont indiquées sous chaque champ.');return}
-      notifier('Démonstration : le message n’est pas envoyé.'); fc.reset();
+      if(premier){focusChamp(premier);notifier('Le formulaire contient des erreurs : elles sont indiquées sous chaque champ.');return}
+      notifier('Démonstration : le message n’est pas envoyé.'); fc.reset(); setTimeout(function(){window.majListes();majS()},0);
     });
     var sujet=$('#sujet'), bloc=$('#bloc-archives');
     function majS(){bloc.hidden=sujet.value!=='archives'}
     sujet.addEventListener('change',majS);
     if(location.hash==='#archives'||new URLSearchParams(location.search).get('sujet')==='archives'){sujet.value='archives'}
-    majS();
+    majS(); window.majListes();
   }
 
   /* Bande d'ondes : défilement continu et pulsation (transform seulement).
@@ -417,6 +479,35 @@
     }
     if(doc.readyState==='complete') setTimeout(mesurer,300); else addEventListener('load',function(){setTimeout(mesurer,300)});
     if(window.PerformanceObserver){try{new PerformanceObserver(function(){clearTimeout(vu.t);vu.t=setTimeout(mesurer,200)}).observe({type:'resource',buffered:false})}catch(e){}}
+  }
+
+  /* Effets repris de pind.univ-tours.fr, en transform et opacity seulement, coupés si l'on réduit les animations :
+     glitch du titre (un seul par écran, rafale de 4 s rejouée au survol), clin d'œil de la tête de mort,
+     têtes punk qui secouent, pictos qui apparaissent en tournant, cadre qui se dessine. */
+  if(!REDUIT){
+    var logoG=$('.glitch-logo'), h1=$('main h1');
+    function rafale(el){if(el._t)return;el.classList.remove('joue');void el.offsetWidth;el.classList.add('joue');el._t=setTimeout(function(){el.classList.remove('joue');el._t=null},4200)}
+    if(h1&&h1.querySelector('[id]')) h1=null;
+    var cible=logoG||h1;
+    if(cible){
+      if(cible===h1) h1.setAttribute('data-text',h1.textContent.replace(/\s+/g,' ').trim()),h1.classList.add('glitch');
+      setTimeout(function(){rafale(cible)},400);
+      (cible===h1?h1:cible.parentNode).addEventListener('mouseenter',function(){rafale(cible)});
+    }
+    if('IntersectionObserver' in window){
+      var anims=$$('.clin,.secoue,.tourne,.trace-cadre');
+      anims.forEach(function(el){
+        if(el.classList.contains('trace-cadre')){var t=doc.createElement('span');t.className='trace';t.setAttribute('aria-hidden','true');t.innerHTML='<i></i><i></i><i></i><i></i>';el.appendChild(t);el.classList.add('trace-pret')}
+        if(el.classList.contains('tourne')) el.classList.add('attend');
+      });
+      var io3=new IntersectionObserver(function(es){es.forEach(function(e){
+        if(!e.isIntersecting) return; var el=e.target; io3.unobserve(el);
+        if(el.classList.contains('tourne')){el.classList.add('vu');el.classList.remove('attend')}
+        if(el.classList.contains('trace-cadre')) setTimeout(function(){el.classList.add('trace-vu')},120);
+        if(el.classList.contains('clin')||el.classList.contains('secoue')) setTimeout(function(){el.classList.add('anime');setTimeout(function(){el.classList.remove('anime')},1400)},el.classList.contains('tourne')?900:200);
+      })},{rootMargin:'0px 0px -12% 0px'});
+      anims.forEach(function(el){io3.observe(el)});
+    }
   }
 
   /* Révélations au défilement : discrètes, rapides, désactivées si l'on réduit les animations */
