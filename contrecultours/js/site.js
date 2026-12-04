@@ -349,7 +349,16 @@
     zoneV.addEventListener('pointerdown',function(e){if(z<=1)return;drag=[e.clientX-tx,e.clientY-ty];zoneV.setPointerCapture(e.pointerId);zoneV.classList.add('glisse')});
     zoneV.addEventListener('pointermove',function(e){if(!drag)return;tx=e.clientX-drag[0];ty=e.clientY-drag[1];poser()});
     zoneV.addEventListener('pointerup',function(){drag=null;zoneV.classList.remove('glisse')});
-    zoneV.addEventListener('wheel',function(e){if(!e.ctrlKey)return;e.preventDefault();zoom(z+(e.deltaY<0?.25:-.25))},{passive:false});
+    // Molette dans l'image : zoom centré sur le pointeur. À 100 %, molette vers le bas = la page défile normalement.
+    zoneV.addEventListener('wheel',function(e){
+      var avant=z, cible=Math.min(4,Math.max(1,z*(e.deltaY<0?1.2:1/1.2)));
+      if(cible===avant) return;
+      e.preventDefault();
+      var r=zoneV.getBoundingClientRect(), px=e.clientX-r.left-r.width/2, py=e.clientY-r.top-r.height/2;
+      tx=px-(px-tx)*cible/avant; ty=py-(py-ty)*cible/avant; z=cible;
+      if(z<=1.01){z=1;tx=0;ty=0}
+      poser();
+    },{passive:false});
     poser();
   }
   var dlg=$('#dlg-citer');
