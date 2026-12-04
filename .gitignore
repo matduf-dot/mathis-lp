@@ -1,3 +1,8 @@
 node_modules/
 _prive/
 marciac/payload-demo/
+
+# Passe design v2 Contrecultours : documents de travail non publiés
+contrecultours/_audit-design-v2.md
+contrecultours/_captures-v2/
+contrecultours/_recap-v2.md

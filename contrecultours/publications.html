@@ -7,18 +7,41 @@
 <title>Publications PSIND : liste et export BibTeX · pind.fr</title>
 <meta name="description" content="Mini-HAL de PSIND : publications filtrables, export BibTeX, dépôt en ligne.">
 <meta name="theme-color" content="#0b0b0c">
-<link rel="preload" href="fonts/big-shoulders-stencil-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pind.fr, maquette">
+<meta property="og:title" content="Publications PSIND : liste et export BibTeX · pind.fr">
+<meta property="og:description" content="Mini-HAL de PSIND : publications filtrables, export BibTeX, dépôt en ligne.">
+<meta property="og:image" content="https://www.mathisdufour.com/contrecultours/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="pind.fr, la mémoire du punk et des contre-cultures : maquette de la future plateforme.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://www.mathisdufour.com/contrecultours/publications.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff2d8a'/%3E%3Cpath d='M18 3 7 18h8l-3 11 13-16h-8z' fill='%230b0b0c'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
-<body>
+<body data-espace="psind">
 <div class="evitement"><a href="#contenu">Aller au contenu</a><a href="#nav">Aller au menu</a><a href="recherche.html">Aller à la recherche</a></div>
-<div class="bandeau"><div class="wrap"><p style="margin:0">Maquette de démonstration : contenus, dates et noms d’événements donnés à titre d’exemple.</p><a href="index.html">Toutes les pages de la démo</a></div></div>
+<div class="bandeau"><div class="wrap"><p>Maquette de démonstration <span class="b-long">: contenus, dates et noms d’événements donnés à titre d’exemple.</span></p><div class="bandeau-actions"><button class="btn-annot" type="button" aria-pressed="false" data-on="Masquer les annotations" data-off="Voir les annotations"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 6h32v36H8z"/><path d="M15 15h18M15 22h18M15 29h11"/></svg><span>Voir les annotations</span><span class="annot-nb" aria-hidden="true">5</span></button><a href="index.html">Toutes les pages de la démo</a></div></div></div>
 <header class="entete">
   <div class="wrap">
-    <a class="logo" href="portail.html"><span class="logo-mot">PIND</span><span class="logo-tld">.fr</span><span class="logo-sous">Punk & contre-cultures</span><span class="sr-only">, accueil</span></a>
+    <a class="logo" href="portail.html"><span class="logo-mot">PIND</span><span class="logo-tld">.fr</span><span class="sr-only">, accueil</span></a>
+    <div class="esp-switch">
+      <button class="esp-btn" type="button" aria-expanded="false" aria-controls="esp-liste"><span class="esp-puce e-psind" aria-hidden="true"></span><span class="esp-txt"><small>Espace</small><strong>PSIND</strong></span><span class="sr-only">, changer d’espace</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 18l12 12 12-12"/></svg></button>
+      <ul class="esp-liste" id="esp-liste">
+        <li><a href="portail.html"><span class="esp-puce e-portail" aria-hidden="true"></span><span><strong>Portail</strong><small>Accueil commun, recherche, agenda</small></span></a></li>
+        <li><a href="pind.html"><span class="esp-puce e-pind" aria-hidden="true"></span><span><strong>PIND</strong><small>Punk is not dead</small></span></a></li>
+        <li><a href="contrecultours.html"><span class="esp-puce e-cc" aria-hidden="true"></span><span><strong>Contrecultours</strong><small>Contre-cultures en région</small></span></a></li>
+        <li><a href="publications.html" aria-current="true"><span class="esp-puce e-psind" aria-hidden="true"></span><span><strong>PSIND</strong><small>vous êtes ici</small></span></a></li>
+        <li><a href="#na" class="bientot"><span class="esp-puce e-smak" aria-hidden="true"></span><span><strong>SMAK</strong><small>Bientôt</small></span></a></li>
+      </ul>
+    </div>
     <nav class="nav" id="nav" aria-label="Navigation principale">
+      <div class="nav-outils-mobile"><a class="btn btn-blanc" href="recherche.html"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="13"/><path d="M30 30l12 12"/></svg>Rechercher</a><div class="langues" role="group" aria-label="Choix de la langue"><a href="portail.html" lang="fr" aria-current="true"><span class="sr-only">Français</span><span aria-hidden="true">FR</span></a><a href="#na" lang="en" hreflang="en"><span class="sr-only">English</span><span aria-hidden="true">EN</span></a></div></div>
       <ul class="menu">
       <li>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sous-espaces">Espaces<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 18l12 12 12-12"/></svg></button>
@@ -75,7 +98,9 @@
           <li><a href="#na">À propos de pind.fr</a></li>
           <li><a href="#na">Équipe et partenaires</a></li>
           <li><a href="contact.html">Contact et contribution</a></li>
-          <li><a href="#na">Accessibilité</a></li>
+          <li><a href="accessibilite.html">Accessibilité<small>Déclaration : audit en cours</small></a></li>
+          <li><a href="ecoconception.html">Écoconception<small>Démarche et mesures</small></a></li>
+          <li><a href="guide-de-style.html">Guide de style<small>Le système graphique</small></a></li>
         </ul>
       </li>
       </ul>
@@ -83,7 +108,7 @@
     </nav>
     <div class="outils">
       <a class="btn-loupe" href="recherche.html" aria-label="Rechercher dans la plateforme"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="13"/><path d="M30 30l12 12"/></svg></a>
-      <div class="langues" role="group" aria-label="Choix de la langue"><a href="portail.html" lang="fr" aria-current="true"><span class="sr-only">Français</span><span aria-hidden="true">FR</span></a><a href="#na" lang="en" hreflang="en" data-na=""><span class="sr-only">English</span><span aria-hidden="true">EN</span></a></div>
+      <div class="langues" role="group" aria-label="Choix de la langue"><a href="portail.html" lang="fr" aria-current="true"><span class="sr-only">Français</span><span aria-hidden="true">FR</span></a><a href="#na" lang="en" hreflang="en"><span class="sr-only">English</span><span aria-hidden="true">EN</span></a></div>
       <a class="btn" href="contact.html">Contribuer</a>
       <button class="btn-burger" type="button" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 13h34M7 24h34M7 35h34"/></svg><span>Menu</span></button>
     </div>
@@ -96,31 +121,31 @@
 <section class="tete-espace grain" aria-labelledby="titre-pub" style="padding-top:20px">
   <div class="wrap">
     <p class="marque"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 10h14c2 0 4 2 4 4v26c0-2-2-3-4-3H6zM42 10H28c-2 0-4 2-4 4v26c0-2 2-3 4-3h14z"/></svg><span>Espace 03 · PSIND</span></p>
-    <h1 id="titre-pub" style="font-size:clamp(2.8rem,6vw,5.4rem)">Les <span class="c">publications</span></h1>
+    <h1 id="titre-pub" style="font-size:clamp(2.4rem,5.6vw,5rem)">Les <span class="c">publications</span></h1>
     <div class="section-tete" style="margin:0">
-      <p class="chapo" style="margin:0">Toutes les publications des programmes au même endroit : articles, ouvrages, chapitres, thèses et communications. Chaque notice se cite et s’exporte.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:14px"><a class="btn" style="background:var(--vert)" href="#na"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 9v30M9 24h30"/></svg>Déposer une publication</a></div>
+      <p class="chapo" style="margin:0">Toutes les publications des programmes au même endroit&nbsp;: articles, ouvrages, chapitres, thèses et communications. Chaque notice se cite et s’exporte.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:14px"><a class="btn btn-deposer" style="background:var(--vert)" href="#na"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 9v30M9 24h30"/></svg>Déposer une publication</a></div>
     </div>
   </div>
 </section>
 <section class="section clair grain dechire-haut" aria-labelledby="titre-liste-pub" style="padding-top:60px">
   <div class="wrap avec-filtres">
     <div>
-      <button class="btn btn-noir filtres-btn" type="button" aria-expanded="false" aria-controls="filtres" style="margin-bottom:16px">Filtrer les publications</button>
+      <button class="btn btn-noir filtres-btn" type="button" aria-expanded="false" aria-controls="filtres" style="margin-bottom:16px">Filtrer les publications<span data-nb-filtres></span></button>
       <form class="filtres" id="filtres" aria-labelledby="titre-filtres-pub">
         <h2 id="titre-filtres-pub">Filtrer</h2>
-        <fieldset data-groupe="type" data-total="126"><legend>Type</legend><label class="case"><input type="checkbox" name="type" value="article" data-nb="52" data-l="Article">Article<span class="nb" aria-label="52 publications">52</span></label><label class="case"><input type="checkbox" name="type" value="ouvrage" data-nb="14" data-l="Ouvrage">Ouvrage<span class="nb" aria-label="14 publications">14</span></label><label class="case"><input type="checkbox" name="type" value="chapitre" data-nb="27" data-l="Chapitre">Chapitre<span class="nb" aria-label="27 publications">27</span></label><label class="case"><input type="checkbox" name="type" value="these" data-nb="9" data-l="Thèse">Thèse<span class="nb" aria-label="9 publications">9</span></label><label class="case"><input type="checkbox" name="type" value="communication" data-nb="24" data-l="Communication">Communication<span class="nb" aria-label="24 publications">24</span></label></fieldset>
-        <fieldset data-groupe="periode" data-total="126"><legend>Année</legend><label class="case"><input type="checkbox" name="periode" value="2025" data-nb="31" data-l="2025-2026">2025-2026<span class="nb" aria-label="31 publications">31</span></label><label class="case"><input type="checkbox" name="periode" value="2020" data-nb="54" data-l="2020-2024">2020-2024<span class="nb" aria-label="54 publications">54</span></label><label class="case"><input type="checkbox" name="periode" value="2015" data-nb="41" data-l="Avant 2020">Avant 2020<span class="nb" aria-label="41 publications">41</span></label></fieldset>
-        <fieldset data-groupe="langue" data-total="126"><legend>Langue</legend><label class="case"><input type="checkbox" name="langue" value="fr" data-nb="108" data-l="Français">Français<span class="nb" aria-label="108 publications">108</span></label><label class="case"><input type="checkbox" name="langue" value="en" data-nb="18" data-l="Anglais">Anglais<span class="nb" aria-label="18 publications">18</span></label></fieldset>
-        <fieldset data-groupe="libre" data-total="126"><legend>Accès</legend><label class="case"><input type="checkbox" name="libre" value="1" data-nb="71" data-l="Texte intégral en libre accès">Texte intégral en libre accès<span class="nb" aria-label="71 publications">71</span></label></fieldset>
-        <fieldset><legend><label for="f-auteur">Auteur ou auteure</label></legend><select id="f-auteur" name="auteur"><option value="">Tous</option><option value="thomas">Antoine Thomas</option><option value="martin">Camille Martin</option><option value="pind">Collectif PIND (dir.)</option><option value="leroy">Emma Leroy</option><option value="petit">Hugo Petit</option><option value="garcia">Inès Garcia, Paul Lefèvre</option><option value="moreau">Julie Moreau</option><option value="bernard">Léa Bernard</option><option value="durand">Nicolas Durand</option><option value="roux">Sarah Roux</option></select></fieldset>
+        <fieldset data-groupe="type"><legend>Type</legend><label class="case"><input type="checkbox" name="type" value="article" data-l="Article">Article<span class="nb" aria-label="4 publications">4</span></label><label class="case"><input type="checkbox" name="type" value="ouvrage" data-l="Ouvrage">Ouvrage<span class="nb" aria-label="2 publications">2</span></label><label class="case"><input type="checkbox" name="type" value="chapitre" data-l="Chapitre">Chapitre<span class="nb" aria-label="2 publications">2</span></label><label class="case"><input type="checkbox" name="type" value="these" data-l="Thèse">Thèse<span class="nb" aria-label="1 publications">1</span></label><label class="case"><input type="checkbox" name="type" value="communication" data-l="Communication">Communication<span class="nb" aria-label="1 publications">1</span></label></fieldset>
+        <fieldset data-groupe="periode"><legend>Année</legend><label class="case"><input type="checkbox" name="periode" value="2025" data-l="2025-2026">2025-2026<span class="nb" aria-label="3 publications">3</span></label><label class="case"><input type="checkbox" name="periode" value="2020" data-l="2020-2024">2020-2024<span class="nb" aria-label="5 publications">5</span></label><label class="case"><input type="checkbox" name="periode" value="2015" data-l="Avant 2020">Avant 2020<span class="nb" aria-label="2 publications">2</span></label></fieldset>
+        <fieldset data-groupe="langue"><legend>Langue</legend><label class="case"><input type="checkbox" name="langue" value="fr" data-l="Français">Français<span class="nb" aria-label="8 publications">8</span></label><label class="case"><input type="checkbox" name="langue" value="en" data-l="Anglais">Anglais<span class="nb" aria-label="2 publications">2</span></label></fieldset>
+        <fieldset data-groupe="libre"><legend>Accès</legend><label class="case"><input type="checkbox" name="libre" value="1" data-l="Texte intégral en libre accès">Texte intégral en libre accès<span class="nb" aria-label="6 publications">6</span></label></fieldset>
+        <fieldset data-groupe="auteur"><legend><label for="f-auteur">Auteur ou autrice</label></legend><select id="f-auteur" name="auteur"><option value="">Toutes et tous</option><option value="dir." data-l="Collectif PIND (dir.)">Collectif PIND (dir.)</option><option value="bernard" data-l="Léa Bernard">Léa Bernard</option><option value="durand" data-l="Nicolas Durand">Nicolas Durand</option><option value="garcia" data-l="Inès Garcia">Inès Garcia</option><option value="lefèvre" data-l="Paul Lefèvre">Paul Lefèvre</option><option value="leroy" data-l="Emma Leroy">Emma Leroy</option><option value="martin" data-l="Camille Martin">Camille Martin</option><option value="moreau" data-l="Julie Moreau">Julie Moreau</option><option value="petit" data-l="Hugo Petit">Hugo Petit</option><option value="roux" data-l="Sarah Roux">Sarah Roux</option><option value="thomas" data-l="Antoine Thomas">Antoine Thomas</option></select></fieldset>
         <button class="btn btn-contour reinit" type="reset">Effacer les filtres</button>
       </form>
     </div>
     <div>
       <div class="resultats-tete">
-        <h2 id="titre-liste-pub" class="compteur" style="margin:0;font-family:var(--corps);text-transform:none;font-weight:400;font-size:1.15rem"><strong id="compteur-nb">126</strong>publications</h2>
-        <div class="tri"><label for="tri-pub">Trier par</label><select id="tri-pub"><option>Année, plus récentes</option><option>Année, plus anciennes</option><option>Auteur</option><option>Titre</option></select></div>
+        <h2 id="titre-liste-pub" class="compteur"><strong id="compteur-nb">10</strong><span id="compteur-lbl" data-sg="publication" data-pl="publications">publications</span></h2>
+        <div class="tri"><label for="tri">Trier par</label><select id="tri"><option value="date-desc">Année, plus récentes</option><option value="date-asc">Année, plus anciennes</option><option value="auteur">Auteur</option><option value="titre">Titre</option></select></div>
       </div>
       <p id="statut-filtres" class="sr-only" role="status"></p>
       <ul class="puces" id="puces" aria-label="Filtres actifs"></ul>
@@ -129,31 +154,8 @@
         <span id="nb-sel" aria-live="polite" style="font-size:.92rem"></span>
         <button class="btn" type="button" id="export-bib" style="background:var(--vert)"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6v25M14 21l10 10 10-10M7 41h34"/></svg>Exporter en BibTeX</button>
       </div>
-      <ul class="pub-liste" data-filtrable data-total="126">
-        <li data-item data-type="article" data-periode="2020" data-langue="fr" data-libre="1" data-auteur="martin" data-bib="@article{martin2024,
-  author = {Camille Martin},
-  title = {Le fanzine comme source : méthodes pour une histoire des scènes locales},
-  year = {2024},
-  note = {Revue d'histoire culturelle (exemple), n° 12, p. 45-68},
-  url = {https://pind.fr/psind/psind-00412},
-  language = {french}
-}">
-          <article class="pub">
-            <label class="case"><input type="checkbox"><span class="sr-only">Sélectionner : Le fanzine comme source : méthodes pour une histoire des scènes locales</span></label>
-            <div>
-              <div class="pub-badges"><span class="tag tag-publication">Article</span><span class="tag">2024</span><span class="tag badge-libre">Texte intégral</span></div>
-              <h3><a href="#na">Le fanzine comme source : méthodes pour une histoire des scènes locales</a></h3>
-              <p class="auteurs">Camille Martin</p>
-              <p class="revue">Revue d’histoire culturelle (exemple), n° 12, p. 45-68</p>
-              <p class="ident" style="margin-bottom:0">psind-00412</p>
-            </div>
-            <div class="pub-actions">
-              <button class="btn btn-blanc btn-petit" type="button" data-copie-bib><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="15" width="26" height="27"/><path d="M33 15V7H7v27h8"/></svg>BibTeX<span class="sr-only"> : Le fanzine comme source : méthodes pour une histoire des scènes locales</span></button>
-              <a class="btn btn-petit" style="background:var(--vert)" href="#na"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6v25M14 21l10 10 10-10M7 41h34"/></svg>PDF<span class="sr-only"> : Le fanzine comme source : méthodes pour une histoire des scènes locales</span></a>
-            </div>
-          </article>
-        </li>
-        <li data-item data-type="ouvrage" data-periode="2025" data-langue="fr" data-libre="0" data-auteur="pind" data-bib="@book{collectif2026,
+      <ul class="pub-liste" data-filtrable>
+        <li data-item data-type="ouvrage" data-periode="2025" data-langue="fr" data-libre="0" data-auteur="dir." data-date="2026" data-bib="@book{collectif2026,
   author = {Collectif PIND (dir.)},
   title = {Scènes punk en région, 1976-2000},
   year = {2026},
@@ -162,182 +164,44 @@
   language = {french}
 }">
           <article class="pub">
-            <label class="case"><input type="checkbox"><span class="sr-only">Sélectionner : Scènes punk en région, 1976-2000</span></label>
+            <label class="case"><input type="checkbox"><span class="sr-only">Sélectionner&nbsp;: Scènes punk en région, 1976-2000</span></label>
             <div>
               <div class="pub-badges"><span class="tag tag-publication">Ouvrage</span><span class="tag">2026</span></div>
-              <h3><a href="#na">Scènes punk en région, 1976-2000</a></h3>
+              <h3><a href="#na" data-surligne="titre">Scènes punk en région, 1976-2000</a></h3>
               <p class="auteurs">Collectif PIND (dir.)</p>
               <p class="revue">Presses universitaires (exemple), 312 p.</p>
               <p class="ident" style="margin-bottom:0">psind-00398</p>
             </div>
             <div class="pub-actions">
-              <button class="btn btn-blanc btn-petit" type="button" data-copie-bib><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="15" width="26" height="27"/><path d="M33 15V7H7v27h8"/></svg>BibTeX<span class="sr-only"> : Scènes punk en région, 1976-2000</span></button>
+              <button class="btn btn-blanc btn-petit" type="button" data-copie-bib><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="15" width="26" height="27"/><path d="M33 15V7H7v27h8"/></svg>BibTeX<span class="sr-only">&nbsp;: Scènes punk en région, 1976-2000</span></button>
               
             </div>
           </article>
         </li>
-        <li data-item data-type="article" data-periode="2015" data-langue="en" data-libre="1" data-auteur="bernard" data-bib="@article{bernard2019,
-  author = {Léa Bernard},
-  title = {DIY print cultures and French punk networks},
-  year = {2019},
-  note = {Journal of Popular Music Studies (example), vol. 31},
-  url = {https://pind.fr/psind/psind-00287},
-  language = {english}
-}">
-          <article class="pub">
-            <label class="case"><input type="checkbox"><span class="sr-only">Sélectionner : DIY print cultures and French punk networks</span></label>
-            <div>
-              <div class="pub-badges"><span class="tag tag-publication">Article</span><span class="tag">2019</span><span class="tag">EN</span><span class="tag badge-libre">Texte intégral</span></div>
-              <h3><a href="#na">DIY print cultures and French punk networks</a></h3>
-              <p class="auteurs">Léa Bernard</p>
-              <p class="revue">Journal of Popular Music Studies (example), vol. 31</p>
-              <p class="ident" style="margin-bottom:0">psind-00287</p>
-            </div>
-            <div class="pub-actions">
-              <button class="btn btn-blanc btn-petit" type="button" data-copie-bib><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="15" width="26" height="27"/><path d="M33 15V7H7v27h8"/></svg>BibTeX<span class="sr-only"> : DIY print cultures and French punk networks</span></button>
-              <a class="btn btn-petit" style="background:var(--vert)" href="#na"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6v25M14 21l10 10 10-10M7 41h34"/></svg>PDF<span class="sr-only"> : DIY print cultures and French punk networks</span></a>
-            </div>
-          </article>
-        </li>
-        <li data-item data-type="chapitre" data-periode="2020" data-langue="fr" data-libre="1" data-auteur="petit" data-bib="@incollection{petit2023,
-  author = {Hugo Petit},
-  title = {Les salles des fêtes, scènes oubliées du rock alternatif},
-  year = {2023},
-  note = {Dans : Musiques et territoires (exemple), p. 101-124},
-  url = {https://pind.fr/psind/psind-00371},
-  language = {french}
-}">
-          <article class="pub">
-            <label class="case"><input type="checkbox"><span class="sr-only">Sélectionner : Les salles des fêtes, scènes oubliées du rock alternatif</span></label>
-            <div>
-              <div class="pub-badges"><span class="tag tag-publication">Chapitre</span><span class="tag">2023</span><span class="tag badge-libre">Texte intégral</span></div>
-              <h3><a href="#na">Les salles des fêtes, scènes oubliées du rock alternatif</a></h3>
-              <p class="auteurs">Hugo Petit</p>
-              <p class="revue">Dans : Musiques et territoires (exemple), p. 101-124</p>
-              <p class="ident" style="margin-bottom:0">psind-00371</p>
-            </div>
-            <div class="pub-actions">
-              <button class="btn btn-blanc btn-petit" type="button" data-copie-bib><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="15" width="26" height="27"/><path d="M33 15V7H7v27h8"/></svg>BibTeX<span class="sr-only"> : Les salles des fêtes, scènes oubliées du rock alternatif</span></button>
-              <a class="btn btn-petit" style="background:var(--vert)" href="#na"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6v25M14 21l10 10 10-10M7 41h34"/></svg>PDF<span class="sr-only"> : Les salles des fêtes, scènes oubliées du rock alternatif</span></a>
-            </div>
-          </article>
-        </li>
-        <li data-item data-type="these" data-periode="2020" data-langue="fr" data-libre="1" data-auteur="roux" data-bib="@phdthesis{roux2022,
-  author = {Sarah Roux},
-  title = {Écrire la scène : fanzines et autobiographie collective (1977-1995)},
-  year = {2022},
-  note = {Thèse de doctorat en histoire, Université de Tours (exemple)},
-  url = {https://pind.fr/psind/psind-00344},
-  language = {french}
-}">
-          <article class="pub">
-            <label class="case"><input type="checkbox"><span class="sr-only">Sélectionner : Écrire la scène : fanzines et autobiographie collective (1977-1995)</span></label>
-            <div>
-              <div class="pub-badges"><span class="tag tag-publication">Thèse</span><span class="tag">2022</span><span class="tag badge-libre">Texte intégral</span></div>
-              <h3><a href="#na">Écrire la scène : fanzines et autobiographie collective (1977-1995)</a></h3>
-              <p class="auteurs">Sarah Roux</p>
-              <p class="revue">Thèse de doctorat en histoire, Université de Tours (exemple)</p>
-              <p class="ident" style="margin-bottom:0">psind-00344</p>
-            </div>
-            <div class="pub-actions">
-              <button class="btn btn-blanc btn-petit" type="button" data-copie-bib><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="15" width="26" height="27"/><path d="M33 15V7H7v27h8"/></svg>BibTeX<span class="sr-only"> : Écrire la scène : fanzines et autobiographie collective (1977-1995)</span></button>
-              <a class="btn btn-petit" style="background:var(--vert)" href="#na"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6v25M14 21l10 10 10-10M7 41h34"/></svg>PDF<span class="sr-only"> : Écrire la scène : fanzines et autobiographie collective (1977-1995)</span></a>
-            </div>
-          </article>
-        </li>
-        <li data-item data-type="communication" data-periode="2025" data-langue="fr" data-libre="0" data-auteur="durand" data-bib="@inproceedings{durand2025,
+        <li data-item data-type="communication" data-periode="2025" data-langue="fr" data-libre="0" data-auteur="durand" data-date="2025" data-bib="@inproceedings{durand2025,
   author = {Nicolas Durand},
-  title = {Archiver le DIY : enjeux juridiques du dépôt d’archives privées},
+  title = {Archiver le DIY&nbsp;: enjeux juridiques du dépôt d’archives privées},
   year = {2025},
   note = {Journée d'étude, Tours, mars 2025 (exemple)},
   url = {https://pind.fr/psind/psind-00402},
   language = {french}
 }">
           <article class="pub">
-            <label class="case"><input type="checkbox"><span class="sr-only">Sélectionner : Archiver le DIY : enjeux juridiques du dépôt d’archives privées</span></label>
+            <label class="case"><input type="checkbox"><span class="sr-only">Sélectionner&nbsp;: Archiver le DIY&nbsp;: enjeux juridiques du dépôt d’archives privées</span></label>
             <div>
               <div class="pub-badges"><span class="tag tag-publication">Communication</span><span class="tag">2025</span></div>
-              <h3><a href="#na">Archiver le DIY : enjeux juridiques du dépôt d’archives privées</a></h3>
+              <h3><a href="#na" data-surligne="titre">Archiver le DIY&nbsp;: enjeux juridiques du dépôt d’archives privées</a></h3>
               <p class="auteurs">Nicolas Durand</p>
               <p class="revue">Journée d’étude, Tours, mars 2025 (exemple)</p>
               <p class="ident" style="margin-bottom:0">psind-00402</p>
             </div>
             <div class="pub-actions">
-              <button class="btn btn-blanc btn-petit" type="button" data-copie-bib><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="15" width="26" height="27"/><path d="M33 15V7H7v27h8"/></svg>BibTeX<span class="sr-only"> : Archiver le DIY : enjeux juridiques du dépôt d’archives privées</span></button>
+              <button class="btn btn-blanc btn-petit" type="button" data-copie-bib><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="15" width="26" height="27"/><path d="M33 15V7H7v27h8"/></svg>BibTeX<span class="sr-only">&nbsp;: Archiver le DIY&nbsp;: enjeux juridiques du dépôt d’archives privées</span></button>
               
             </div>
           </article>
         </li>
-        <li data-item data-type="article" data-periode="2020" data-langue="fr" data-libre="0" data-auteur="garcia lefèvre" data-bib="@article{garcia2021,
-  author = {Inès Garcia and Paul Lefèvre},
-  title = {Radios libres et scènes musicales : une écoute des archives sonores},
-  year = {2021},
-  note = {Revue des musiques actuelles (exemple), n° 8, p. 12-30},
-  url = {https://pind.fr/psind/psind-00315},
-  language = {french}
-}">
-          <article class="pub">
-            <label class="case"><input type="checkbox"><span class="sr-only">Sélectionner : Radios libres et scènes musicales : une écoute des archives sonores</span></label>
-            <div>
-              <div class="pub-badges"><span class="tag tag-publication">Article</span><span class="tag">2021</span></div>
-              <h3><a href="#na">Radios libres et scènes musicales : une écoute des archives sonores</a></h3>
-              <p class="auteurs">Inès Garcia, Paul Lefèvre</p>
-              <p class="revue">Revue des musiques actuelles (exemple), n° 8, p. 12-30</p>
-              <p class="ident" style="margin-bottom:0">psind-00315</p>
-            </div>
-            <div class="pub-actions">
-              <button class="btn btn-blanc btn-petit" type="button" data-copie-bib><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="15" width="26" height="27"/><path d="M33 15V7H7v27h8"/></svg>BibTeX<span class="sr-only"> : Radios libres et scènes musicales : une écoute des archives sonores</span></button>
-              
-            </div>
-          </article>
-        </li>
-        <li data-item data-type="chapitre" data-periode="2020" data-langue="fr" data-libre="1" data-auteur="moreau" data-bib="@incollection{moreau2020,
-  author = {Julie Moreau},
-  title = {Genre et pratiques scéniques dans le punk français},
-  year = {2020},
-  note = {Dans : Contre-cultures en France (exemple), p. 55-80},
-  url = {https://pind.fr/psind/psind-00298},
-  language = {french}
-}">
-          <article class="pub">
-            <label class="case"><input type="checkbox"><span class="sr-only">Sélectionner : Genre et pratiques scéniques dans le punk français</span></label>
-            <div>
-              <div class="pub-badges"><span class="tag tag-publication">Chapitre</span><span class="tag">2020</span><span class="tag badge-libre">Texte intégral</span></div>
-              <h3><a href="#na">Genre et pratiques scéniques dans le punk français</a></h3>
-              <p class="auteurs">Julie Moreau</p>
-              <p class="revue">Dans : Contre-cultures en France (exemple), p. 55-80</p>
-              <p class="ident" style="margin-bottom:0">psind-00298</p>
-            </div>
-            <div class="pub-actions">
-              <button class="btn btn-blanc btn-petit" type="button" data-copie-bib><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="15" width="26" height="27"/><path d="M33 15V7H7v27h8"/></svg>BibTeX<span class="sr-only"> : Genre et pratiques scéniques dans le punk français</span></button>
-              <a class="btn btn-petit" style="background:var(--vert)" href="#na"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6v25M14 21l10 10 10-10M7 41h34"/></svg>PDF<span class="sr-only"> : Genre et pratiques scéniques dans le punk français</span></a>
-            </div>
-          </article>
-        </li>
-        <li data-item data-type="ouvrage" data-periode="2015" data-langue="fr" data-libre="0" data-auteur="thomas" data-bib="@book{thomas2018,
-  author = {Antoine Thomas},
-  title = {Photocopies : une histoire matérielle des fanzines},
-  year = {2018},
-  note = {Éditions associatives (exemple), 220 p.},
-  url = {https://pind.fr/psind/psind-00251},
-  language = {french}
-}">
-          <article class="pub">
-            <label class="case"><input type="checkbox"><span class="sr-only">Sélectionner : Photocopies : une histoire matérielle des fanzines</span></label>
-            <div>
-              <div class="pub-badges"><span class="tag tag-publication">Ouvrage</span><span class="tag">2018</span></div>
-              <h3><a href="#na">Photocopies : une histoire matérielle des fanzines</a></h3>
-              <p class="auteurs">Antoine Thomas</p>
-              <p class="revue">Éditions associatives (exemple), 220 p.</p>
-              <p class="ident" style="margin-bottom:0">psind-00251</p>
-            </div>
-            <div class="pub-actions">
-              <button class="btn btn-blanc btn-petit" type="button" data-copie-bib><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="15" width="26" height="27"/><path d="M33 15V7H7v27h8"/></svg>BibTeX<span class="sr-only"> : Photocopies : une histoire matérielle des fanzines</span></button>
-              
-            </div>
-          </article>
-        </li>
-        <li data-item data-type="article" data-periode="2025" data-langue="en" data-libre="1" data-auteur="leroy" data-bib="@article{leroy2025,
+        <li data-item data-type="article" data-periode="2025" data-langue="en" data-libre="1" data-auteur="leroy" data-date="2025" data-bib="@article{leroy2025,
   author = {Emma Leroy},
   title = {Collecting punk memories: participatory archives in France},
   year = {2025},
@@ -346,48 +210,213 @@
   language = {english}
 }">
           <article class="pub">
-            <label class="case"><input type="checkbox"><span class="sr-only">Sélectionner : Collecting punk memories: participatory archives in France</span></label>
+            <label class="case"><input type="checkbox"><span class="sr-only">Sélectionner&nbsp;: Collecting punk memories: participatory archives in France</span></label>
             <div>
               <div class="pub-badges"><span class="tag tag-publication">Article</span><span class="tag">2025</span><span class="tag">EN</span><span class="tag badge-libre">Texte intégral</span></div>
-              <h3><a href="#na">Collecting punk memories: participatory archives in France</a></h3>
+              <h3><a href="#na" data-surligne="titre">Collecting punk memories: participatory archives in France</a></h3>
               <p class="auteurs">Emma Leroy</p>
               <p class="revue">Archives and Records (example), vol. 46</p>
               <p class="ident" style="margin-bottom:0">psind-00409</p>
             </div>
             <div class="pub-actions">
-              <button class="btn btn-blanc btn-petit" type="button" data-copie-bib><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="15" width="26" height="27"/><path d="M33 15V7H7v27h8"/></svg>BibTeX<span class="sr-only"> : Collecting punk memories: participatory archives in France</span></button>
-              <a class="btn btn-petit" style="background:var(--vert)" href="#na"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6v25M14 21l10 10 10-10M7 41h34"/></svg>PDF<span class="sr-only"> : Collecting punk memories: participatory archives in France</span></a>
+              <button class="btn btn-blanc btn-petit" type="button" data-copie-bib><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="15" width="26" height="27"/><path d="M33 15V7H7v27h8"/></svg>BibTeX<span class="sr-only">&nbsp;: Collecting punk memories: participatory archives in France</span></button>
+              <a class="btn btn-petit" style="background:var(--vert)" href="#na"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6v25M14 21l10 10 10-10M7 41h34"/></svg>PDF<span class="sr-only">&nbsp;: Collecting punk memories: participatory archives in France</span></a>
+            </div>
+          </article>
+        </li>
+        <li data-item data-type="article" data-periode="2020" data-langue="fr" data-libre="1" data-auteur="martin" data-date="2024" data-bib="@article{martin2024,
+  author = {Camille Martin},
+  title = {Le fanzine comme source&nbsp;: méthodes pour une histoire des scènes locales},
+  year = {2024},
+  note = {Revue d'histoire culturelle (exemple), n° 12, p. 45-68},
+  url = {https://pind.fr/psind/psind-00412},
+  language = {french}
+}">
+          <article class="pub">
+            <label class="case"><input type="checkbox"><span class="sr-only">Sélectionner&nbsp;: Le fanzine comme source&nbsp;: méthodes pour une histoire des scènes locales</span></label>
+            <div>
+              <div class="pub-badges"><span class="tag tag-publication">Article</span><span class="tag">2024</span><span class="tag badge-libre">Texte intégral</span></div>
+              <h3><a href="#na" data-surligne="titre">Le fanzine comme source&nbsp;: méthodes pour une histoire des scènes locales</a></h3>
+              <p class="auteurs">Camille Martin</p>
+              <p class="revue">Revue d’histoire culturelle (exemple), n° 12, p. 45-68</p>
+              <p class="ident" style="margin-bottom:0">psind-00412</p>
+            </div>
+            <div class="pub-actions">
+              <button class="btn btn-blanc btn-petit" type="button" data-copie-bib><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="15" width="26" height="27"/><path d="M33 15V7H7v27h8"/></svg>BibTeX<span class="sr-only">&nbsp;: Le fanzine comme source&nbsp;: méthodes pour une histoire des scènes locales</span></button>
+              <a class="btn btn-petit" style="background:var(--vert)" href="#na"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6v25M14 21l10 10 10-10M7 41h34"/></svg>PDF<span class="sr-only">&nbsp;: Le fanzine comme source&nbsp;: méthodes pour une histoire des scènes locales</span></a>
+            </div>
+          </article>
+        </li>
+        <li data-item data-type="chapitre" data-periode="2020" data-langue="fr" data-libre="1" data-auteur="petit" data-date="2023" data-bib="@incollection{petit2023,
+  author = {Hugo Petit},
+  title = {Les salles des fêtes, scènes oubliées du rock alternatif},
+  year = {2023},
+  note = {Dans&nbsp;: Musiques et territoires (exemple), p. 101-124},
+  url = {https://pind.fr/psind/psind-00371},
+  language = {french}
+}">
+          <article class="pub">
+            <label class="case"><input type="checkbox"><span class="sr-only">Sélectionner&nbsp;: Les salles des fêtes, scènes oubliées du rock alternatif</span></label>
+            <div>
+              <div class="pub-badges"><span class="tag tag-publication">Chapitre</span><span class="tag">2023</span><span class="tag badge-libre">Texte intégral</span></div>
+              <h3><a href="#na" data-surligne="titre">Les salles des fêtes, scènes oubliées du rock alternatif</a></h3>
+              <p class="auteurs">Hugo Petit</p>
+              <p class="revue">Dans&nbsp;: Musiques et territoires (exemple), p. 101-124</p>
+              <p class="ident" style="margin-bottom:0">psind-00371</p>
+            </div>
+            <div class="pub-actions">
+              <button class="btn btn-blanc btn-petit" type="button" data-copie-bib><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="15" width="26" height="27"/><path d="M33 15V7H7v27h8"/></svg>BibTeX<span class="sr-only">&nbsp;: Les salles des fêtes, scènes oubliées du rock alternatif</span></button>
+              <a class="btn btn-petit" style="background:var(--vert)" href="#na"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6v25M14 21l10 10 10-10M7 41h34"/></svg>PDF<span class="sr-only">&nbsp;: Les salles des fêtes, scènes oubliées du rock alternatif</span></a>
+            </div>
+          </article>
+        </li>
+        <li data-item data-type="these" data-periode="2020" data-langue="fr" data-libre="1" data-auteur="roux" data-date="2022" data-bib="@phdthesis{roux2022,
+  author = {Sarah Roux},
+  title = {Écrire la scène&nbsp;: fanzines et autobiographie collective (1977-1995)},
+  year = {2022},
+  note = {Thèse de doctorat en histoire, Université de Tours (exemple)},
+  url = {https://pind.fr/psind/psind-00344},
+  language = {french}
+}">
+          <article class="pub">
+            <label class="case"><input type="checkbox"><span class="sr-only">Sélectionner&nbsp;: Écrire la scène&nbsp;: fanzines et autobiographie collective (1977-1995)</span></label>
+            <div>
+              <div class="pub-badges"><span class="tag tag-publication">Thèse</span><span class="tag">2022</span><span class="tag badge-libre">Texte intégral</span></div>
+              <h3><a href="#na" data-surligne="titre">Écrire la scène&nbsp;: fanzines et autobiographie collective (1977-1995)</a></h3>
+              <p class="auteurs">Sarah Roux</p>
+              <p class="revue">Thèse de doctorat en histoire, Université de Tours (exemple)</p>
+              <p class="ident" style="margin-bottom:0">psind-00344</p>
+            </div>
+            <div class="pub-actions">
+              <button class="btn btn-blanc btn-petit" type="button" data-copie-bib><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="15" width="26" height="27"/><path d="M33 15V7H7v27h8"/></svg>BibTeX<span class="sr-only">&nbsp;: Écrire la scène&nbsp;: fanzines et autobiographie collective (1977-1995)</span></button>
+              <a class="btn btn-petit" style="background:var(--vert)" href="#na"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6v25M14 21l10 10 10-10M7 41h34"/></svg>PDF<span class="sr-only">&nbsp;: Écrire la scène&nbsp;: fanzines et autobiographie collective (1977-1995)</span></a>
+            </div>
+          </article>
+        </li>
+        <li data-item data-type="article" data-periode="2020" data-langue="fr" data-libre="0" data-auteur="garcia lefèvre" data-date="2021" data-bib="@article{garcia2021,
+  author = {Inès Garcia and Paul Lefèvre},
+  title = {Radios libres et scènes musicales&nbsp;: une écoute des archives sonores},
+  year = {2021},
+  note = {Revue des musiques actuelles (exemple), n° 8, p. 12-30},
+  url = {https://pind.fr/psind/psind-00315},
+  language = {french}
+}">
+          <article class="pub">
+            <label class="case"><input type="checkbox"><span class="sr-only">Sélectionner&nbsp;: Radios libres et scènes musicales&nbsp;: une écoute des archives sonores</span></label>
+            <div>
+              <div class="pub-badges"><span class="tag tag-publication">Article</span><span class="tag">2021</span></div>
+              <h3><a href="#na" data-surligne="titre">Radios libres et scènes musicales&nbsp;: une écoute des archives sonores</a></h3>
+              <p class="auteurs">Inès Garcia, Paul Lefèvre</p>
+              <p class="revue">Revue des musiques actuelles (exemple), n° 8, p. 12-30</p>
+              <p class="ident" style="margin-bottom:0">psind-00315</p>
+            </div>
+            <div class="pub-actions">
+              <button class="btn btn-blanc btn-petit" type="button" data-copie-bib><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="15" width="26" height="27"/><path d="M33 15V7H7v27h8"/></svg>BibTeX<span class="sr-only">&nbsp;: Radios libres et scènes musicales&nbsp;: une écoute des archives sonores</span></button>
+              
+            </div>
+          </article>
+        </li>
+        <li data-item data-type="chapitre" data-periode="2020" data-langue="fr" data-libre="1" data-auteur="moreau" data-date="2020" data-bib="@incollection{moreau2020,
+  author = {Julie Moreau},
+  title = {Genre et pratiques scéniques dans le punk français},
+  year = {2020},
+  note = {Dans&nbsp;: Contre-cultures en France (exemple), p. 55-80},
+  url = {https://pind.fr/psind/psind-00298},
+  language = {french}
+}">
+          <article class="pub">
+            <label class="case"><input type="checkbox"><span class="sr-only">Sélectionner&nbsp;: Genre et pratiques scéniques dans le punk français</span></label>
+            <div>
+              <div class="pub-badges"><span class="tag tag-publication">Chapitre</span><span class="tag">2020</span><span class="tag badge-libre">Texte intégral</span></div>
+              <h3><a href="#na" data-surligne="titre">Genre et pratiques scéniques dans le punk français</a></h3>
+              <p class="auteurs">Julie Moreau</p>
+              <p class="revue">Dans&nbsp;: Contre-cultures en France (exemple), p. 55-80</p>
+              <p class="ident" style="margin-bottom:0">psind-00298</p>
+            </div>
+            <div class="pub-actions">
+              <button class="btn btn-blanc btn-petit" type="button" data-copie-bib><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="15" width="26" height="27"/><path d="M33 15V7H7v27h8"/></svg>BibTeX<span class="sr-only">&nbsp;: Genre et pratiques scéniques dans le punk français</span></button>
+              <a class="btn btn-petit" style="background:var(--vert)" href="#na"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6v25M14 21l10 10 10-10M7 41h34"/></svg>PDF<span class="sr-only">&nbsp;: Genre et pratiques scéniques dans le punk français</span></a>
+            </div>
+          </article>
+        </li>
+        <li data-item data-type="article" data-periode="2015" data-langue="en" data-libre="1" data-auteur="bernard" data-date="2019" data-bib="@article{bernard2019,
+  author = {Léa Bernard},
+  title = {DIY print cultures and French punk networks},
+  year = {2019},
+  note = {Journal of Popular Music Studies (example), vol. 31},
+  url = {https://pind.fr/psind/psind-00287},
+  language = {english}
+}">
+          <article class="pub">
+            <label class="case"><input type="checkbox"><span class="sr-only">Sélectionner&nbsp;: DIY print cultures and French punk networks</span></label>
+            <div>
+              <div class="pub-badges"><span class="tag tag-publication">Article</span><span class="tag">2019</span><span class="tag">EN</span><span class="tag badge-libre">Texte intégral</span></div>
+              <h3><a href="#na" data-surligne="titre">DIY print cultures and French punk networks</a></h3>
+              <p class="auteurs">Léa Bernard</p>
+              <p class="revue">Journal of Popular Music Studies (example), vol. 31</p>
+              <p class="ident" style="margin-bottom:0">psind-00287</p>
+            </div>
+            <div class="pub-actions">
+              <button class="btn btn-blanc btn-petit" type="button" data-copie-bib><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="15" width="26" height="27"/><path d="M33 15V7H7v27h8"/></svg>BibTeX<span class="sr-only">&nbsp;: DIY print cultures and French punk networks</span></button>
+              <a class="btn btn-petit" style="background:var(--vert)" href="#na"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6v25M14 21l10 10 10-10M7 41h34"/></svg>PDF<span class="sr-only">&nbsp;: DIY print cultures and French punk networks</span></a>
+            </div>
+          </article>
+        </li>
+        <li data-item data-type="ouvrage" data-periode="2015" data-langue="fr" data-libre="0" data-auteur="thomas" data-date="2018" data-bib="@book{thomas2018,
+  author = {Antoine Thomas},
+  title = {Photocopies&nbsp;: une histoire matérielle des fanzines},
+  year = {2018},
+  note = {Éditions associatives (exemple), 220 p.},
+  url = {https://pind.fr/psind/psind-00251},
+  language = {french}
+}">
+          <article class="pub">
+            <label class="case"><input type="checkbox"><span class="sr-only">Sélectionner&nbsp;: Photocopies&nbsp;: une histoire matérielle des fanzines</span></label>
+            <div>
+              <div class="pub-badges"><span class="tag tag-publication">Ouvrage</span><span class="tag">2018</span></div>
+              <h3><a href="#na" data-surligne="titre">Photocopies&nbsp;: une histoire matérielle des fanzines</a></h3>
+              <p class="auteurs">Antoine Thomas</p>
+              <p class="revue">Éditions associatives (exemple), 220 p.</p>
+              <p class="ident" style="margin-bottom:0">psind-00251</p>
+            </div>
+            <div class="pub-actions">
+              <button class="btn btn-blanc btn-petit" type="button" data-copie-bib><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="15" width="26" height="27"/><path d="M33 15V7H7v27h8"/></svg>BibTeX<span class="sr-only">&nbsp;: Photocopies&nbsp;: une histoire matérielle des fanzines</span></button>
+              
             </div>
           </article>
         </li>
       </ul>
-      <div class="vide" id="vide" hidden><p style="margin:0"><strong>Aucune publication sur cette page avec ces filtres.</strong></p></div>
-      <nav aria-label="Pagination des publications"><ul class="pagination"><li><span aria-current="page">1</span></li><li><a href="#na">2</a></li><li><a href="#na">3</a></li><li><span class="ellipse" aria-hidden="true">…</span></li><li><a href="#na">13</a></li><li><a href="#na">Suivant</a></li></ul></nav>
-      <p class="encadre-note" style="margin-top:28px">Notices d’exemple : auteurs, titres et revues sont fictifs. L’export BibTeX fonctionne réellement sur les notices de cette page.</p>
+      <div class="vide" id="vide" hidden><h2>Aucune publication avec ces filtres</h2><p>Retirez un filtre&nbsp;:</p><ul data-suggestions></ul></div>
+      <p class="encadre-note" style="margin-top:28px">Notices d’exemple&nbsp;: auteurs, titres et revues sont fictifs. Les filtres, les compteurs, le tri et l’export BibTeX fonctionnent réellement sur ces dix notices.</p>
     </div>
   </div>
 </section>
 </div>
 </main>
 <footer class="pied">
-  <div class="onde" aria-hidden="true"></div>
+  <div class="onde-bloc">
+  <div class="onde" aria-hidden="true"><div class="onde-piste"><i class="og og1"></i><i class="og og2"></i><i class="og og3"></i><i class="og og4"></i><i class="og og5"></i><i class="og og6"></i></div></div>
+  <button class="onde-pause" type="button" hidden data-pause="Pause" data-lecture="Lecture" data-lbl-pause="Mettre en pause l’animation" data-lbl-lecture="Relancer la lecture de l’animation" aria-label="Mettre en pause l’animation"><svg class="ico i-pause" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M16 9v30M32 9v30"/></svg><svg class="ico i-lecture" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M13 8v32l27-16z"/></svg><span>Pause</span></button>
+</div>
   <div class="wrap">
     <div class="pied-grille">
       <div>
         <a class="logo" href="portail.html"><span class="logo-mot">PIND</span><span class="logo-tld">.fr</span><span class="sr-only">, accueil</span></a>
-        <p class="doux" style="margin-top:22px;max-width:36ch">Plateforme fédératrice des programmes de recherche sur la scène punk et les contre-cultures en France, portée par le CESR (Université de Tours).</p>
+        <p class="doux pied-intro">Plateforme fédératrice des programmes de recherche sur la scène punk et les contre-cultures en France, portée par le CESR (Université de Tours).</p>
       </div>
       <div><h2>Espaces</h2><ul><li><a href="pind.html">PIND</a></li><li><a href="contrecultours.html">Contrecultours</a></li><li><a href="publications.html">PSIND</a></li><li><a href="#na">SMAK (bientôt)</a></li></ul></div>
       <div><h2>Ressources</h2><ul><li><a href="recherche.html">Recherche</a></li><li><a href="archive-nakala.html">Archives sur Nakala</a></li><li><a href="blog.html">Blog archivesdupunkenfrance</a></li><li><a href="agenda.html">Agenda</a></li><li><a href="production.html">Productions</a></li></ul></div>
-      <div><h2>Le projet</h2><ul><li><a href="#na">À propos</a></li><li><a href="contact.html?sujet=archives#archives">Confier des archives</a></li><li><a href="contact.html">Contact</a></li><li><a href="#na">Lettre d’information</a></li></ul></div>
-      <div><h2>Informations</h2><ul><li><a href="#na">Accessibilité : partiellement conforme</a></li><li><a href="#na">Mentions légales</a></li><li><a href="#na">Données personnelles</a></li><li><a href="#na">Plan du site</a></li></ul></div>
+      <div><h2>Le projet</h2><ul><li><a href="#na">À propos</a></li><li><a href="contact.html?sujet=archives#archives">Confier des archives</a></li><li><a href="contact.html">Contact</a></li><li><a href="#na">Lettre d’information</a></li><li><a href="guide-de-style.html">Guide de style</a></li></ul></div>
+      <div><h2>Informations</h2><ul><li><a href="accessibilite.html">Accessibilité : audit en cours</a></li><li><a href="ecoconception.html">Écoconception</a></li><li><a href="#na">Mentions légales</a></li><li><a href="#na">Données personnelles</a></li><li><a href="#na">Plan du site</a></li></ul></div>
     </div>
     <div class="pied-bas">
-      <p style="margin:0">Maquette de démonstration, réalisée pour la consultation 2026-080.</p>
+      <p>Maquette de démonstration, réalisée pour la consultation 2026-080.</p>
+      <p class="poids" id="poids-page"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M9 39C9 18 22 8 41 7c0 20-11 33-32 32z"/><path d="M9 39 27 21"/></svg><span>Poids de cette page&nbsp;: <strong data-poids>calcul en cours…</strong></span> <a href="ecoconception.html">Comment c’est mesuré</a></p>
       
     </div>
   </div>
 </footer>
+<script type="application/json" id="annotations">[{"cible":".esp-switch","titre":"PSIND, l’espace vert","texte":"L’espace des publications prend le vert : commutateur, barre d’en-tête, compteur et boutons d’action.","besoin":"","criteres":["Multisite","Pistes graphiques"]},{"cible":"#filtres","titre":"Un mini-HAL filtrable","texte":"Type, année, langue, accès libre et auteur. Les compteurs sont recalculés en direct sur les notices affichées.","besoin":"Base de publications type HAL.","criteres":["Architecture"]},{"cible":".barre-export","titre":"Export BibTeX réel","texte":"On coche des notices, ou rien pour tout prendre, et le fichier .bib est généré dans le navigateur, sans serveur.","besoin":"","criteres":["Usages de la recherche","Écoconception"]},{"cible":".pub-liste>li:first-child .pub","titre":"Une notice lisible","texte":"Type, année, langue et accès libre en étiquettes ; titre, auteur, revue et identifiant en clair. Le titre reste en police de texte pour les longues lectures.","besoin":"","criteres":["Pistes graphiques","Lisibilité"]},{"cible":".btn-deposer","titre":"Le dépôt en ligne","texte":"Le formulaire de dépôt sera conçu avec l’équipe PSIND : métadonnées, fichier, licence, validation par un modérateur.","besoin":"","criteres":["Méthodologie"]}]</script>
 <script src="js/site.js" defer></script>
 </body>
 </html>

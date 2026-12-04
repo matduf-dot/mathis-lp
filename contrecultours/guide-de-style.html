@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Guide de style · pind.fr</title>
+<meta name="description" content="Système graphique de pind.fr : couleurs et contrastes, typographie, composants.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pind.fr, maquette">
+<meta property="og:title" content="Guide de style · pind.fr">
+<meta property="og:description" content="Système graphique de pind.fr : couleurs et contrastes, typographie, composants.">
+<meta property="og:image" content="https://www.mathisdufour.com/contrecultours/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="pind.fr, la mémoire du punk et des contre-cultures : maquette de la future plateforme.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://www.mathisdufour.com/contrecultours/guide-de-style.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body data-espace="portail">
+<div class="evitement"><a href="#contenu">Aller au contenu</a><a href="#nav">Aller au menu</a><a href="recherche.html">Aller à la recherche</a></div>
+<div class="bandeau"><div class="wrap"><p>Maquette de démonstration <span class="b-long">: contenus, dates et noms d’événements donnés à titre d’exemple.</span></p><div class="bandeau-actions"><button class="btn-annot" type="button" aria-pressed="false" data-on="Masquer les annotations" data-off="Voir les annotations"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 6h32v36H8z"/><path d="M15 15h18M15 22h18M15 29h11"/></svg><span>Voir les annotations</span><span class="annot-nb" aria-hidden="true">6</span></button><a href="index.html">Toutes les pages de la démo</a></div></div></div>
+<header class="entete">
+  <div class="wrap">
+    <a class="logo" href="portail.html"><span class="logo-mot">PIND</span><span class="logo-tld">.fr</span><span class="sr-only">, accueil</span></a>
+    <div class="esp-switch">
+      <button class="esp-btn" type="button" aria-expanded="false" aria-controls="esp-liste"><span class="esp-puce e-portail" aria-hidden="true"></span><span class="esp-txt"><small>Espace</small><strong>Portail</strong></span><span class="sr-only">, changer d’espace</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 18l12 12 12-12"/></svg></button>
+      <ul class="esp-liste" id="esp-liste">
+        <li><a href="portail.html" aria-current="true"><span class="esp-puce e-portail" aria-hidden="true"></span><span><strong>Portail</strong><small>vous êtes ici</small></span></a></li>
+        <li><a href="pind.html"><span class="esp-puce e-pind" aria-hidden="true"></span><span><strong>PIND</strong><small>Punk is not dead</small></span></a></li>
+        <li><a href="contrecultours.html"><span class="esp-puce e-cc" aria-hidden="true"></span><span><strong>Contrecultours</strong><small>Contre-cultures en région</small></span></a></li>
+        <li><a href="publications.html"><span class="esp-puce e-psind" aria-hidden="true"></span><span><strong>PSIND</strong><small>Publications et dépôt</small></span></a></li>
+        <li><a href="#na" class="bientot"><span class="esp-puce e-smak" aria-hidden="true"></span><span><strong>SMAK</strong><small>Bientôt</small></span></a></li>
+      </ul>
+    </div>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <div class="nav-outils-mobile"><a class="btn btn-blanc" href="recherche.html"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="13"/><path d="M30 30l12 12"/></svg>Rechercher</a><div class="langues" role="group" aria-label="Choix de la langue"><a href="portail.html" lang="fr" aria-current="true"><span class="sr-only">Français</span><span aria-hidden="true">FR</span></a><a href="#na" lang="en" hreflang="en"><span class="sr-only">English</span><span aria-hidden="true">EN</span></a></div></div>
+      <ul class="menu">
+      <li>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sous-espaces">Espaces<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 18l12 12 12-12"/></svg></button>
+        <ul class="sous" id="sous-espaces">
+          <li><a href="pind.html">PIND<small>Punk is not dead : la scène punk en France depuis 1976</small></a></li>
+          <li><a href="contrecultours.html">Contrecultours<small>Contre-cultures : scènes, lieux et réseaux</small></a></li>
+          <li><a href="publications.html">PSIND<small>Publications et dépôt (mini-HAL)</small></a></li>
+          <li><a href="#na" class="bientot">SMAK<small>Espace en préparation</small></a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sous-archives">Archives<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 18l12 12 12-12"/></svg></button>
+        <ul class="sous" id="sous-archives">
+          <li><a href="recherche.html?q=&type=archive">Tous les fonds (Nakala)<small>Fanzines, affiches, photos, sons</small></a></li>
+          <li><a href="archive-nakala.html">Exemple de notice<small>Une archive et ses métadonnées</small></a></li>
+          <li><a href="blog.html">Blog archivesdupunkenfrance<small>Plus de 18 000 articles</small></a></li>
+          <li><a href="#na">Fanzines</a></li>
+          <li><a href="#na">Affiches et flyers</a></li>
+          <li><a href="contact.html?sujet=archives#archives">Confier des archives</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sous-publications">Publications<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 18l12 12 12-12"/></svg></button>
+        <ul class="sous" id="sous-publications">
+          <li><a href="publications.html">Toutes les publications<small>Le mini-HAL de PSIND</small></a></li>
+          <li><a href="#na">Déposer une publication</a></li>
+          <li><a href="#na">Thèses et mémoires</a></li>
+          <li><a href="publications.html#export">Exporter (BibTeX)</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sous-agenda">Agenda<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 18l12 12 12-12"/></svg></button>
+        <ul class="sous" id="sous-agenda">
+          <li><a href="agenda.html">Tous les événements</a></li>
+          <li><a href="agenda.html?type=journee">Journées d’étude</a></li>
+          <li><a href="agenda.html?type=concert">Concerts</a></li>
+          <li><a href="agenda.html?type=rencontre">Rencontres</a></li>
+          <li><a href="#na">Événements passés</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sous-productions">Productions<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 18l12 12 12-12"/></svg></button>
+        <ul class="sous" id="sous-productions">
+          <li><a href="production.html">Ouvrages<small>Exemple : Scènes punk en région</small></a></li>
+          <li><a href="#na">Émissions de radio</a></li>
+          <li><a href="#na">Films et documentaires</a></li>
+          <li><a href="#na">Expositions</a></li>
+          <li><a href="recherche.html?q=&type=production">Toutes les productions</a></li>
+        </ul>
+      </li>
+      <li class="actif">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sous-projet">Le projet<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 18l12 12 12-12"/></svg></button>
+        <ul class="sous" id="sous-projet">
+          <li><a href="#na">À propos de pind.fr</a></li>
+          <li><a href="#na">Équipe et partenaires</a></li>
+          <li><a href="contact.html">Contact et contribution</a></li>
+          <li><a href="accessibilite.html">Accessibilité<small>Déclaration : audit en cours</small></a></li>
+          <li><a href="ecoconception.html">Écoconception<small>Démarche et mesures</small></a></li>
+          <li><a href="guide-de-style.html">Guide de style<small>Le système graphique</small></a></li>
+        </ul>
+      </li>
+      </ul>
+      <a class="btn btn-contrib-mobile" href="contact.html">Contribuer</a>
+    </nav>
+    <div class="outils">
+      <a class="btn-loupe" href="recherche.html" aria-label="Rechercher dans la plateforme"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="13"/><path d="M30 30l12 12"/></svg></a>
+      <div class="langues" role="group" aria-label="Choix de la langue"><a href="portail.html" lang="fr" aria-current="true"><span class="sr-only">Français</span><span aria-hidden="true">FR</span></a><a href="#na" lang="en" hreflang="en"><span class="sr-only">English</span><span aria-hidden="true">EN</span></a></div>
+      <a class="btn" href="contact.html">Contribuer</a>
+      <button class="btn-burger" type="button" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 13h34M7 24h34M7 35h34"/></svg><span>Menu</span></button>
+    </div>
+  </div>
+</header>
+<main id="contenu" tabindex="-1">
+
+<div class="wrap"><nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="portail.html">Accueil</a></li><li><a href="#na">Le projet</a></li><li><span aria-current="page">Guide de style</span></li></ol></nav></div>
+<section class="section grain" style="padding-top:28px" aria-labelledby="titre-guide">
+  <div class="wrap">
+    <p class="surtitre" style="color:var(--rose)">Système graphique · version de démonstration</p>
+    <h1 id="titre-guide">Guide <span class="surligne">de style</span></h1>
+    <p class="chapo doux">Les règles qui font tenir les quatre espaces ensemble&nbsp;: couleurs et contrastes, typographie, composants. Tout ce qui est montré ici est le code réel de la démo.</p>
+    <nav aria-label="Sommaire du guide" style="margin-top:24px"><ul class="villes"><li><a href="#palette">Couleurs</a></li><li><a href="#espaces-c">Espaces</a></li><li><a href="#typo">Typographie</a></li><li><a href="#boutons">Boutons</a></li><li><a href="#cartes">Cartes</a></li><li><a href="#etiquettes">Étiquettes</a></li><li><a href="#formulaires">Formulaires</a></li><li><a href="#icones-c">Pictogrammes</a></li><li><a href="#onde-c">Bande d’ondes</a></li></ul></nav>
+  </div>
+</section>
+<section class="section clair grain dechire-haut" aria-labelledby="palette">
+  <div class="wrap">
+    <div class="guide-bloc"><h2 id="palette"><span>01</span>Couleurs et contrastes</h2>
+      <p class="prose">Ratios calculés avec la formule des WCAG 2.1. Seuil AA&nbsp;: 4,5:1 pour le texte courant, 3:1 pour le grand texte (24 px, ou 18,7 px en gras) et les éléments d’interface. Le rose, le jaune et le vert ne servent jamais de couleur de texte sur fond clair&nbsp;: on utilise alors leurs versions «&nbsp;encre&nbsp;».</p>
+      <ul class="nuancier" role="list"><li class="nuance"><div class="nuance-ech" style="background:#0b0b0c;color:#fff"><span>Aa</span><code>#0b0b0c</code></div><div class="nuance-corps"><strong>Noir</strong><code>var(--noir)</code><p style="margin:6px 0 0">Fond principal, texte sur les aplats de couleur</p><ul class="ratios"><li><span>sur papier</span><span class="ok-aa">17,1:1 AA</span></li><li><span>sur blanc</span><span class="ok-aa">19,7:1 AA</span></li></ul></div></li><li class="nuance"><div class="nuance-ech" style="background:#f3efe6;color:#0b0b0c"><span>Aa</span><code>#f3efe6</code></div><div class="nuance-corps"><strong>Papier</strong><code>var(--papier)</code><p style="margin:6px 0 0">Sections claires, texture papier</p><ul class="ratios"><li><span>sur noir</span><span class="ok-aa">17,1:1 AA</span></li><li><span>sur blanc</span><span class="ko-aa">1,1:1 décor</span></li></ul></div></li><li class="nuance"><div class="nuance-ech" style="background:#ffffff;color:#0b0b0c"><span>Aa</span><code>#ffffff</code></div><div class="nuance-corps"><strong>Blanc</strong><code>var(--blanc)</code><p style="margin:6px 0 0">Texte sur noir, cartes claires</p><ul class="ratios"><li><span>sur noir</span><span class="ok-aa">19,7:1 AA</span></li><li><span>sur papier</span><span class="ko-aa">1,1:1 décor</span></li></ul></div></li><li class="nuance"><div class="nuance-ech" style="background:#ff2d8a;color:#0b0b0c"><span>Aa</span><code>#ff2d8a</code></div><div class="nuance-corps"><strong>Rose</strong><code>var(--rose)</code><p style="margin:6px 0 0">Accent principal, espace PIND</p><ul class="ratios"><li><span>sur noir</span><span class="ok-aa">5,6:1 AA</span></li><li><span>sur papier</span><span class="">3,1:1 AA grand texte</span></li><li><span>sur blanc</span><span class="">3,5:1 AA grand texte</span></li></ul></div></li><li class="nuance"><div class="nuance-ech" style="background:#c2006a;color:#fff"><span>Aa</span><code>#c2006a</code></div><div class="nuance-corps"><strong>Rose encre</strong><code>var(--rose-encre)</code><p style="margin:6px 0 0">Liens et compteurs sur fond clair</p><ul class="ratios"><li><span>sur noir</span><span class="">3,3:1 AA grand texte</span></li><li><span>sur papier</span><span class="ok-aa">5,2:1 AA</span></li><li><span>sur blanc</span><span class="ok-aa">6,0:1 AA</span></li></ul></div></li><li class="nuance"><div class="nuance-ech" style="background:#ffe600;color:#0b0b0c"><span>Aa</span><code>#ffe600</code></div><div class="nuance-corps"><strong>Jaune</strong><code>var(--jaune)</code><p style="margin:6px 0 0">Espace Contrecultours, focus clavier</p><ul class="ratios"><li><span>sur noir</span><span class="ok-aa">15,5:1 AA</span></li><li><span>sur papier</span><span class="ko-aa">1,1:1 décor</span></li><li><span>sur blanc</span><span class="ko-aa">1,3:1 décor</span></li></ul></div></li><li class="nuance"><div class="nuance-ech" style="background:#3dff7f;color:#0b0b0c"><span>Aa</span><code>#3dff7f</code></div><div class="nuance-corps"><strong>Vert</strong><code>var(--vert)</code><p style="margin:6px 0 0">Espace PSIND, indicateur de poids</p><ul class="ratios"><li><span>sur noir</span><span class="ok-aa">14,8:1 AA</span></li><li><span>sur papier</span><span class="ko-aa">1,2:1 décor</span></li><li><span>sur blanc</span><span class="ko-aa">1,3:1 décor</span></li></ul></div></li><li class="nuance"><div class="nuance-ech" style="background:#0a6b31;color:#fff"><span>Aa</span><code>#0a6b31</code></div><div class="nuance-corps"><strong>Vert encre</strong><code>var(--vert-encre)</code><p style="margin:6px 0 0">Vert lisible sur fond clair</p><ul class="ratios"><li><span>sur noir</span><span class="ko-aa">3,0:1 décor</span></li><li><span>sur papier</span><span class="ok-aa">5,8:1 AA</span></li><li><span>sur blanc</span><span class="ok-aa">6,6:1 AA</span></li></ul></div></li><li class="nuance"><div class="nuance-ech" style="background:#a3a3a3;color:#0b0b0c"><span>Aa</span><code>#a3a3a3</code></div><div class="nuance-corps"><strong>Gris</strong><code>var(--gris)</code><p style="margin:6px 0 0">Espace SMAK (à venir)</p><ul class="ratios"><li><span>sur noir</span><span class="ok-aa">7,8:1 AA</span></li><li><span>sur papier</span><span class="ko-aa">2,2:1 décor</span></li><li><span>sur blanc</span><span class="ko-aa">2,5:1 décor</span></li></ul></div></li><li class="nuance"><div class="nuance-ech" style="background:#c9c9cf;color:#0b0b0c"><span>Aa</span><code>#c9c9cf</code></div><div class="nuance-corps"><strong>Texte doux</strong><code>var(--texte-doux)</code><p style="margin:6px 0 0">Texte secondaire sur noir</p><ul class="ratios"><li><span>sur noir</span><span class="ok-aa">11,9:1 AA</span></li><li><span>sur papier</span><span class="ko-aa">1,4:1 décor</span></li><li><span>sur blanc</span><span class="ko-aa">1,6:1 décor</span></li></ul></div></li></ul>
+    </div>
+    <div class="guide-bloc"><h2 id="espaces-c"><span>02</span>Une couleur par espace</h2>
+      <p class="prose">La couleur de l’espace colore la barre sous l’en-tête, le commutateur, les dates et les ombres des cartes. Le nom de l’espace est toujours écrit à côté&nbsp;: la couleur est un repère, pas une information à elle seule (RGAA 3.1).</p>
+      <ul class="esp-cartes" role="list">
+        <li class="esp-carte e-portail"><div class="esp-carte-haut"></div><strong>Portail</strong><p>Les quatre couleurs&nbsp;: le socle commun.</p></li>
+        <li class="esp-carte" style="--c:var(--rose)"><div class="esp-carte-haut"></div><strong>PIND</strong><p>Rose #ff2d8a. Noir sur rose&nbsp;: 5,6:1.</p></li>
+        <li class="esp-carte" style="--c:var(--jaune)"><div class="esp-carte-haut"></div><strong>Contrecultours</strong><p>Jaune #ffe600. Noir sur jaune&nbsp;: 15,5:1.</p></li>
+        <li class="esp-carte" style="--c:var(--vert)"><div class="esp-carte-haut"></div><strong>PSIND</strong><p>Vert #3dff7f. Noir sur vert&nbsp;: 14,8:1.</p></li>
+        <li class="esp-carte" style="--c:var(--gris)"><div class="esp-carte-haut"></div><strong>SMAK</strong><p>Gris #a3a3a3, en attendant sa couleur.</p></li>
+      </ul>
+    </div>
+    <div class="guide-bloc"><h2 id="typo"><span>03</span>Typographie</h2>
+      <p class="prose">Deux polices sous licence libre (SIL Open Font License), hébergées sur le site et réduites aux caractères du français&nbsp;: 14,7 Ko pour Anton, 31,6 Ko pour Atkinson Hyperlegible Next. Le pochoir est réservé au logo.</p>
+      <ul class="echelle" role="list">
+        <li><code>Logo · Pochoir</code><span class="logo" style="color:var(--noir)"><span class="logo-mot" style="color:var(--noir)">PIND</span><span class="logo-tld">.fr</span></span></li>
+        <li><code>H1 · Anton · 38 à 93 px</code><span style="font-family:var(--titre);text-transform:uppercase;font-size:clamp(2.2rem,5vw,4.4rem);line-height:1.04">Contrecultours</span></li>
+        <li><code>H2 · Anton · 30 à 53 px</code><span style="font-family:var(--titre);text-transform:uppercase;font-size:clamp(1.9rem,3.8vw,3.3rem);line-height:1.04">Publications</span></li>
+        <li><code>H3 · Anton · 23 px</code><span style="font-family:var(--titre);text-transform:uppercase;font-size:1.45rem">Journée d’étude</span></li>
+        <li><code>Chapô · Atkinson · 21 px</code><span style="font-size:1.3rem;line-height:1.5">Une plateforme pour la mémoire des scènes punk et des contre-cultures.</span></li>
+        <li><code>Texte · Atkinson · 17 px</code><span>Le texte courant est en Atkinson Hyperlegible Next, dessinée pour distinguer les lettres proches (l, I, 1).</span></li>
+        <li><code>Étiquette · Atkinson gras · 13 px</code><span><span class="tag tag-archive">Archive</span></span></li>
+      </ul>
+    </div>
+    <div class="guide-bloc"><h2 id="boutons"><span>04</span>Boutons et états</h2>
+      <p class="prose">Bord épais, ombre dure décalée, pas d’arrondi. Au survol le bouton monte, au clic il s’enfonce, au clavier il reçoit un contour jaune de 4 px (noir sur fond clair). Hauteur minimale de 48 px.</p>
+      <ul class="etats" role="list">
+        <li><a class="btn" href="#na">Contribuer</a><small>Repos</small></li>
+        <li><a class="btn est-survol" href="#na" tabindex="-1">Contribuer</a><small>Survol</small></li>
+        <li><a class="btn est-focus" href="#na" tabindex="-1">Contribuer</a><small>Focus clavier</small></li>
+        <li><a class="btn est-actif" href="#na" tabindex="-1">Contribuer</a><small>Clic</small></li>
+      </ul>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:26px"><a class="btn btn-noir" href="#na">Noir</a><a class="btn btn-rose" href="#na">Rose</a><a class="btn" style="background:var(--vert)" href="#na">Vert PSIND</a><a class="btn btn-contour" href="#na">Contour</a><button class="btn btn-petit" type="button">Petit</button></div>
+    </div>
+  </div>
+</section>
+<section class="section grain" aria-labelledby="cartes">
+  <div class="wrap">
+    <div class="guide-bloc"><h2 id="cartes"><span>05</span>Cartes de contenu par type</h2>
+      <p class="prose">Même structure pour tous les contenus&nbsp;: visuel ou pictogramme, type et espace, titre, informations. Au survol ou au focus, la carte se décale et prend l’ombre de sa couleur.</p>
+      <ul class="cartes-types" role="list">
+        <li class="carte" style="--c:var(--rose)"><div class="carte-graph" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="10" width="36" height="31"/><path d="M6 19h36M16 5v9M32 5v9"/><path d="M24 24l2.4 4.6 5 .7-3.7 3.4.9 5-4.6-2.4-4.6 2.4.9-5-3.7-3.4 5-.7z"/></svg></div><div class="carte-corps"><div class="carte-meta"><span class="tag tag-evenement"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="10" width="36" height="31"/><path d="M6 19h36M16 5v9M32 5v9"/><path d="M24 24l2.4 4.6 5 .7-3.7 3.4.9 5-4.6-2.4-4.6 2.4.9-5-3.7-3.4 5-.7z"/></svg>Événement</span><span class="espace-badge c-pind">PIND</span></div><h3><a href="#na">Journée d’étude&nbsp;: fanzines et presse punk</a></h3><p class="infos"><span>21 janv. 2027</span><span>Tours</span></p></div></li>
+        <li class="carte" style="--c:var(--jaune)"><div class="carte-graph" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="6"/><path d="M12 17c2-3 5-5 8-6"/></svg></div><div class="carte-corps"><div class="carte-meta"><span class="tag tag-production"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="6"/><path d="M12 17c2-3 5-5 8-6"/></svg>Production</span><span class="espace-badge c-cc">Contrecultours</span></div><h3><a href="#na">Podcast&nbsp;: contre-cultures en régions</a></h3><p class="infos"><span>Podcast</span><span>2025</span></p></div></li>
+        <li class="carte" style="--c:var(--blanc)"><div class="carte-img"><picture><source type="image/avif" srcset="img/fanzines-uk-320.avif 320w, img/fanzines-uk-640.avif 640w, img/fanzines-uk-1280.avif 720w" sizes="(max-width:640px) 100vw, 400px"><img src="img/fanzines-uk-640.webp" srcset="img/fanzines-uk-320.webp 320w, img/fanzines-uk-640.webp 640w, img/fanzines-uk-1280.webp 720w" sizes="(max-width:640px) 100vw, 400px" alt="" width="720" height="960" loading="lazy" decoding="async"></picture></div><div class="carte-corps"><div class="carte-meta"><span class="tag tag-archive"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 9h38v9H5zM9 18v22h30V18M19 26h10"/></svg>Archive</span><span class="espace-badge c-pind">PIND</span></div><h3><a href="#na">Lot de fanzines punk britanniques</a></h3><p class="infos"><span>Nakala</span><span>années 1970</span></p></div></li>
+        <li class="carte" style="--c:var(--vert)"><div class="carte-graph" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 31h15M17 38h9"/></svg></div><div class="carte-corps"><div class="carte-meta"><span class="tag tag-publication"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 31h15M17 38h9"/></svg>Publication</span><span class="espace-badge c-psind">PSIND</span></div><h3><a href="#na">Le fanzine comme source</a></h3><p class="infos"><span>Article</span><span>2024</span></p></div></li>
+        <li class="carte" style="--c:var(--gris-clair)"><div class="carte-graph" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 8h36v25H23l-10 8v-8H6z"/><path d="M13 17h22M13 24h13"/></svg></div><div class="carte-corps"><div class="carte-meta"><span class="tag tag-blog"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 8h36v25H23l-10 8v-8H6z"/><path d="M13 17h22M13 24h13"/></svg>Article du blog</span><span class="espace-badge c-blog">Blog</span></div><h3><a href="#na">Scans&nbsp;: trois fanzines lyonnais de 1982</a></h3><p class="infos"><span>Blog</span><span>Lyon</span></p></div></li>
+      </ul>
+    </div>
+    <div class="guide-bloc"><h2 id="etiquettes"><span>06</span>Étiquettes et pastilles d’espace</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+        <span class="tag tag-evenement"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="10" width="36" height="31"/><path d="M6 19h36M16 5v9M32 5v9"/><path d="M24 24l2.4 4.6 5 .7-3.7 3.4.9 5-4.6-2.4-4.6 2.4.9-5-3.7-3.4 5-.7z"/></svg>Événement</span><span class="tag tag-production"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="6"/><path d="M12 17c2-3 5-5 8-6"/></svg>Production</span><span class="tag tag-archive"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 9h38v9H5zM9 18v22h30V18M19 26h10"/></svg>Archive</span><span class="tag tag-publication"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 31h15M17 38h9"/></svg>Publication</span><span class="tag tag-blog"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 8h36v25H23l-10 8v-8H6z"/><path d="M13 17h22M13 24h13"/></svg>Blog</span>
+        <span class="espace-badge c-pind">PIND</span><span class="espace-badge c-cc">Contrecultours</span><span class="espace-badge c-psind">PSIND</span>
+        <span class="tag badge-libre">Texte intégral</span>
+      </div>
+      <p class="prose" style="margin-top:18px">Filtres actifs, retirables d’un clic&nbsp;:</p>
+      <ul class="puces" role="list"><li><button type="button" aria-label="Exemple de filtre actif&nbsp;: PIND">PIND<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 12l24 24M36 12 12 36"/></svg></button></li><li><button type="button" aria-label="Exemple de filtre actif&nbsp;: Archive">Archive<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 12l24 24M36 12 12 36"/></svg></button></li></ul>
+    </div>
+    <div class="guide-bloc"><h2 id="formulaires"><span>07</span>Formulaires</h2>
+      <form class="form-demo" onsubmit="return false" aria-label="Exemple de champs">
+        <div class="champ"><label for="g-nom">Nom et prénom <span class="obligatoire" aria-hidden="true">*</span></label><input id="g-nom" type="text" autocomplete="name" required></div>
+        <div class="champ"><label for="g-mail">Adresse e-mail</label><span class="aide" id="g-mail-aide">Format&nbsp;: nom@exemple.fr</span><input id="g-mail" type="email" aria-describedby="g-mail-aide g-mail-err" aria-invalid="true" value="nom@"><span class="erreur" id="g-mail-err">Indiquez une adresse e-mail valide, par exemple nom@exemple.fr.</span></div>
+        <div class="champ"><label for="g-esp">Espace concerné</label><select id="g-esp"><option>PIND</option><option>Contrecultours</option><option>PSIND</option></select></div>
+        <fieldset class="champ"><legend>Type de documents</legend><label class="case"><input type="checkbox" checked>Fanzines</label><label class="case"><input type="checkbox">Affiches</label></fieldset>
+      </form>
+    </div>
+    <div class="guide-bloc"><h2 id="icones-c"><span>08</span>Pictogrammes</h2>
+      <p class="prose">Dessinés pour le projet, au trait épais, en SVG dans la page (aucune requête). Toujours accompagnés d’un texte.</p>
+      <ul class="icones" role="list"><li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="10" width="36" height="31"/><path d="M6 19h36M16 5v9M32 5v9"/><path d="M24 24l2.4 4.6 5 .7-3.7 3.4.9 5-4.6-2.4-4.6 2.4.9-5-3.7-3.4 5-.7z"/></svg><span>calendrier</span></li><li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="6"/><path d="M12 17c2-3 5-5 8-6"/></svg><span>disque</span></li><li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 9h38v9H5zM9 18v22h30V18M19 26h10"/></svg><span>boite</span></li><li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 31h15M17 38h9"/></svg><span>page</span></li><li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 8h36v25H23l-10 8v-8H6z"/><path d="M13 17h22M13 24h13"/></svg><span>bulle</span></li><li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="13"/><path d="M30 30l12 12"/></svg><span>loupe</span></li><li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 10h14c2 0 4 2 4 4v26c0-2-2-3-4-3H6zM42 10H28c-2 0-4 2-4 4v26c0-2 2-3 4-3h14z"/></svg><span>livre</span></li><li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="5" y="16" width="38" height="25"/><path d="M11 16 35 6"/><circle cx="17" cy="29" r="6"/><path d="M30 25h7M30 32h7"/></svg><span>radio</span></li><li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="5" y="9" width="38" height="30"/><path d="M13 9v30M35 9v30M5 17h8M5 24h8M5 31h8M35 17h8M35 24h8M35 31h8"/></svg><span>film</span></li><li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M9 5h30v38H9z"/><path d="M15 13h18M15 20h12"/><path d="M15 30l6-4 6 6 6-3v7H15z"/></svg><span>affiche</span></li><li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="5" y="11" width="38" height="26" rx="3"/><circle cx="17" cy="23" r="4"/><circle cx="31" cy="23" r="4"/><path d="M13 37l3-6h16l3 6"/></svg><span>cassette</span></li><li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 43S11 30 11 19a13 13 0 0 1 26 0c0 11-13 24-13 24z"/><circle cx="24" cy="19" r="4.5"/></svg><span>epingle</span></li><li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 36V25c0-8 4-13 11-15M8 25h10v11H8M27 36V25c0-8 4-13 11-15M27 25h10v11H27"/></svg><span>citer</span></li><li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="15" y="15" width="26" height="27"/><path d="M33 15V7H7v27h8"/></svg><span>copie</span></li><li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6v25M14 21l10 10 10-10M7 41h34"/></svg><span>telecharger</span></li><li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M9 39C9 18 22 8 41 7c0 20-11 33-32 32z"/><path d="M9 39 27 21"/></svg><span>feuille</span></li></ul>
+    </div>
+    <div class="guide-bloc"><h2 id="onde-c"><span>09</span>Bande d’ondes</h2>
+      <p class="prose">Signature de la marque, présente en pied de chaque page. Défilement continu (boucle de 240 px sans saut) et pulsation décalée des barres, animés uniquement en <code class="code">transform</code>. Bouton visible «&nbsp;Mettre en pause l’animation&nbsp;» (RGAA 13.8), arrêt automatique hors de l’écran et quand l’onglet est caché, pause d’office si le système demande de réduire les animations. La bande elle-même est masquée aux lecteurs d’écran.</p>
+      <div class="demo-zone"><div class="onde-bloc">
+  <div class="onde" aria-hidden="true"><div class="onde-piste"><i class="og og1"></i><i class="og og2"></i><i class="og og3"></i><i class="og og4"></i><i class="og og5"></i><i class="og og6"></i></div></div>
+  <button class="onde-pause" type="button" hidden data-pause="Pause" data-lecture="Lecture" data-lbl-pause="Mettre en pause l’animation" data-lbl-lecture="Relancer la lecture de l’animation" aria-label="Mettre en pause l’animation"><svg class="ico i-pause" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M16 9v30M32 9v30"/></svg><svg class="ico i-lecture" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M13 8v32l27-16z"/></svg><span>Pause</span></button>
+</div></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="pied">
+  <div class="onde-bloc">
+  <div class="onde" aria-hidden="true"><div class="onde-piste"><i class="og og1"></i><i class="og og2"></i><i class="og og3"></i><i class="og og4"></i><i class="og og5"></i><i class="og og6"></i></div></div>
+  <button class="onde-pause" type="button" hidden data-pause="Pause" data-lecture="Lecture" data-lbl-pause="Mettre en pause l’animation" data-lbl-lecture="Relancer la lecture de l’animation" aria-label="Mettre en pause l’animation"><svg class="ico i-pause" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M16 9v30M32 9v30"/></svg><svg class="ico i-lecture" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M13 8v32l27-16z"/></svg><span>Pause</span></button>
+</div>
+  <div class="wrap">
+    <div class="pied-grille">
+      <div>
+        <a class="logo" href="portail.html"><span class="logo-mot">PIND</span><span class="logo-tld">.fr</span><span class="sr-only">, accueil</span></a>
+        <p class="doux pied-intro">Plateforme fédératrice des programmes de recherche sur la scène punk et les contre-cultures en France, portée par le CESR (Université de Tours).</p>
+      </div>
+      <div><h2>Espaces</h2><ul><li><a href="pind.html">PIND</a></li><li><a href="contrecultours.html">Contrecultours</a></li><li><a href="publications.html">PSIND</a></li><li><a href="#na">SMAK (bientôt)</a></li></ul></div>
+      <div><h2>Ressources</h2><ul><li><a href="recherche.html">Recherche</a></li><li><a href="archive-nakala.html">Archives sur Nakala</a></li><li><a href="blog.html">Blog archivesdupunkenfrance</a></li><li><a href="agenda.html">Agenda</a></li><li><a href="production.html">Productions</a></li></ul></div>
+      <div><h2>Le projet</h2><ul><li><a href="#na">À propos</a></li><li><a href="contact.html?sujet=archives#archives">Confier des archives</a></li><li><a href="contact.html">Contact</a></li><li><a href="#na">Lettre d’information</a></li><li><a href="guide-de-style.html">Guide de style</a></li></ul></div>
+      <div><h2>Informations</h2><ul><li><a href="accessibilite.html">Accessibilité : audit en cours</a></li><li><a href="ecoconception.html">Écoconception</a></li><li><a href="#na">Mentions légales</a></li><li><a href="#na">Données personnelles</a></li><li><a href="#na">Plan du site</a></li></ul></div>
+    </div>
+    <div class="pied-bas">
+      <p>Maquette de démonstration, réalisée pour la consultation 2026-080.</p>
+      <p class="poids" id="poids-page"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M9 39C9 18 22 8 41 7c0 20-11 33-32 32z"/><path d="M9 39 27 21"/></svg><span>Poids de cette page&nbsp;: <strong data-poids>calcul en cours…</strong></span> <a href="ecoconception.html">Comment c’est mesuré</a></p>
+      <details class="credits"><summary>Crédits photographiques</summary><ul><li>Dgnews, <a href="https://commons.wikimedia.org/wiki/File:A_Selection_of_UK_Punk_Fanzines.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.fr">CC0</a>, recadrée et passée en bichromie</li></ul></details>
+    </div>
+  </div>
+</footer>
+<script type="application/json" id="annotations">[{"cible":"#palette","titre":"Une palette vérifiée","texte":"Chaque couleur affiche ses ratios de contraste, calculés selon la formule des WCAG. Les couples sous le niveau AA sont signalés et réservés à la décoration.","besoin":"","criteres":["Pistes graphiques","RGAA 3.2"]},{"cible":"#espaces-c","titre":"Une couleur par espace","texte":"Le portail réunit les quatre couleurs, chaque espace en porte une. Ajouter un espace, c’est choisir une couleur et vérifier ses contrastes.","besoin":"","criteres":["Architecture","Multisite"]},{"cible":"#typo","titre":"Deux polices libres","texte":"Anton pour les titres, Atkinson Hyperlegible Next pour le texte, conçue pour les personnes malvoyantes. Les deux sont réduites aux caractères du français et hébergées sur le site.","besoin":"","criteres":["Pistes graphiques","Écoconception"]},{"cible":"#boutons","titre":"Des états visibles","texte":"Survol, focus clavier et clic ont chacun un rendu distinct. Le focus est un contour jaune épais (noir sur fond clair).","besoin":"","criteres":["RGAA 10.7 : focus visible"]},{"cible":"#cartes","titre":"Une carte par type de contenu","texte":"Événement, production, archive, publication, article : même structure, étiquette et couleur propres.","besoin":"","criteres":["Architecture","Pistes graphiques"]},{"cible":"#onde-c","titre":"La bande d’ondes, en composant","texte":"Un seul composant réutilisé sur toutes les pages, avec son bouton Pause.","besoin":"","criteres":["RGAA 13.8","Maintenance"]}]</script>
+<script src="js/site.js" defer></script>
+</body>
+</html>

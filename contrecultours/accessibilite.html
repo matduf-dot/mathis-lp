@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Déclaration d’accessibilité (exemple) · pind.fr</title>
+<meta name="description" content="Déclaration d’accessibilité de pind.fr : audit en cours.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pind.fr, maquette">
+<meta property="og:title" content="Déclaration d’accessibilité (exemple) · pind.fr">
+<meta property="og:description" content="Déclaration d’accessibilité de pind.fr : audit en cours.">
+<meta property="og:image" content="https://www.mathisdufour.com/contrecultours/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="pind.fr, la mémoire du punk et des contre-cultures : maquette de la future plateforme.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://www.mathisdufour.com/contrecultours/accessibilite.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body data-espace="portail">
+<div class="evitement"><a href="#contenu">Aller au contenu</a><a href="#nav">Aller au menu</a><a href="recherche.html">Aller à la recherche</a></div>
+<div class="bandeau"><div class="wrap"><p>Maquette de démonstration <span class="b-long">: contenus, dates et noms d’événements donnés à titre d’exemple.</span></p><div class="bandeau-actions"><button class="btn-annot" type="button" aria-pressed="false" data-on="Masquer les annotations" data-off="Voir les annotations"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 6h32v36H8z"/><path d="M15 15h18M15 22h18M15 29h11"/></svg><span>Voir les annotations</span><span class="annot-nb" aria-hidden="true">3</span></button><a href="index.html">Toutes les pages de la démo</a></div></div></div>
+<header class="entete">
+  <div class="wrap">
+    <a class="logo" href="portail.html"><span class="logo-mot">PIND</span><span class="logo-tld">.fr</span><span class="sr-only">, accueil</span></a>
+    <div class="esp-switch">
+      <button class="esp-btn" type="button" aria-expanded="false" aria-controls="esp-liste"><span class="esp-puce e-portail" aria-hidden="true"></span><span class="esp-txt"><small>Espace</small><strong>Portail</strong></span><span class="sr-only">, changer d’espace</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 18l12 12 12-12"/></svg></button>
+      <ul class="esp-liste" id="esp-liste">
+        <li><a href="portail.html" aria-current="true"><span class="esp-puce e-portail" aria-hidden="true"></span><span><strong>Portail</strong><small>vous êtes ici</small></span></a></li>
+        <li><a href="pind.html"><span class="esp-puce e-pind" aria-hidden="true"></span><span><strong>PIND</strong><small>Punk is not dead</small></span></a></li>
+        <li><a href="contrecultours.html"><span class="esp-puce e-cc" aria-hidden="true"></span><span><strong>Contrecultours</strong><small>Contre-cultures en région</small></span></a></li>
+        <li><a href="publications.html"><span class="esp-puce e-psind" aria-hidden="true"></span><span><strong>PSIND</strong><small>Publications et dépôt</small></span></a></li>
+        <li><a href="#na" class="bientot"><span class="esp-puce e-smak" aria-hidden="true"></span><span><strong>SMAK</strong><small>Bientôt</small></span></a></li>
+      </ul>
+    </div>
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <div class="nav-outils-mobile"><a class="btn btn-blanc" href="recherche.html"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="13"/><path d="M30 30l12 12"/></svg>Rechercher</a><div class="langues" role="group" aria-label="Choix de la langue"><a href="portail.html" lang="fr" aria-current="true"><span class="sr-only">Français</span><span aria-hidden="true">FR</span></a><a href="#na" lang="en" hreflang="en"><span class="sr-only">English</span><span aria-hidden="true">EN</span></a></div></div>
+      <ul class="menu">
+      <li>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sous-espaces">Espaces<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 18l12 12 12-12"/></svg></button>
+        <ul class="sous" id="sous-espaces">
+          <li><a href="pind.html">PIND<small>Punk is not dead : la scène punk en France depuis 1976</small></a></li>
+          <li><a href="contrecultours.html">Contrecultours<small>Contre-cultures : scènes, lieux et réseaux</small></a></li>
+          <li><a href="publications.html">PSIND<small>Publications et dépôt (mini-HAL)</small></a></li>
+          <li><a href="#na" class="bientot">SMAK<small>Espace en préparation</small></a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sous-archives">Archives<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 18l12 12 12-12"/></svg></button>
+        <ul class="sous" id="sous-archives">
+          <li><a href="recherche.html?q=&type=archive">Tous les fonds (Nakala)<small>Fanzines, affiches, photos, sons</small></a></li>
+          <li><a href="archive-nakala.html">Exemple de notice<small>Une archive et ses métadonnées</small></a></li>
+          <li><a href="blog.html">Blog archivesdupunkenfrance<small>Plus de 18 000 articles</small></a></li>
+          <li><a href="#na">Fanzines</a></li>
+          <li><a href="#na">Affiches et flyers</a></li>
+          <li><a href="contact.html?sujet=archives#archives">Confier des archives</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sous-publications">Publications<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 18l12 12 12-12"/></svg></button>
+        <ul class="sous" id="sous-publications">
+          <li><a href="publications.html">Toutes les publications<small>Le mini-HAL de PSIND</small></a></li>
+          <li><a href="#na">Déposer une publication</a></li>
+          <li><a href="#na">Thèses et mémoires</a></li>
+          <li><a href="publications.html#export">Exporter (BibTeX)</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sous-agenda">Agenda<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 18l12 12 12-12"/></svg></button>
+        <ul class="sous" id="sous-agenda">
+          <li><a href="agenda.html">Tous les événements</a></li>
+          <li><a href="agenda.html?type=journee">Journées d’étude</a></li>
+          <li><a href="agenda.html?type=concert">Concerts</a></li>
+          <li><a href="agenda.html?type=rencontre">Rencontres</a></li>
+          <li><a href="#na">Événements passés</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sous-productions">Productions<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 18l12 12 12-12"/></svg></button>
+        <ul class="sous" id="sous-productions">
+          <li><a href="production.html">Ouvrages<small>Exemple : Scènes punk en région</small></a></li>
+          <li><a href="#na">Émissions de radio</a></li>
+          <li><a href="#na">Films et documentaires</a></li>
+          <li><a href="#na">Expositions</a></li>
+          <li><a href="recherche.html?q=&type=production">Toutes les productions</a></li>
+        </ul>
+      </li>
+      <li class="actif">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sous-projet">Le projet<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 18l12 12 12-12"/></svg></button>
+        <ul class="sous" id="sous-projet">
+          <li><a href="#na">À propos de pind.fr</a></li>
+          <li><a href="#na">Équipe et partenaires</a></li>
+          <li><a href="contact.html">Contact et contribution</a></li>
+          <li><a href="accessibilite.html">Accessibilité<small>Déclaration : audit en cours</small></a></li>
+          <li><a href="ecoconception.html">Écoconception<small>Démarche et mesures</small></a></li>
+          <li><a href="guide-de-style.html">Guide de style<small>Le système graphique</small></a></li>
+        </ul>
+      </li>
+      </ul>
+      <a class="btn btn-contrib-mobile" href="contact.html">Contribuer</a>
+    </nav>
+    <div class="outils">
+      <a class="btn-loupe" href="recherche.html" aria-label="Rechercher dans la plateforme"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="13"/><path d="M30 30l12 12"/></svg></a>
+      <div class="langues" role="group" aria-label="Choix de la langue"><a href="portail.html" lang="fr" aria-current="true"><span class="sr-only">Français</span><span aria-hidden="true">FR</span></a><a href="#na" lang="en" hreflang="en"><span class="sr-only">English</span><span aria-hidden="true">EN</span></a></div>
+      <a class="btn" href="contact.html">Contribuer</a>
+      <button class="btn-burger" type="button" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 13h34M7 24h34M7 35h34"/></svg><span>Menu</span></button>
+    </div>
+  </div>
+</header>
+<main id="contenu" tabindex="-1">
+
+<div class="wrap"><nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="portail.html">Accueil</a></li><li><a href="#na">Le projet</a></li><li><span aria-current="page">Accessibilité</span></li></ol></nav></div>
+<section class="section grain" style="padding-top:28px" aria-labelledby="titre-acc">
+  <div class="wrap prose">
+    <p class="surtitre" style="color:var(--rose)">Exemple de déclaration</p>
+    <h1 id="titre-acc">Déclaration d’accessibilité</h1>
+    <p class="etat-audit"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="18"/><path d="M24 13v12l8 5"/></svg>État de conformité&nbsp;: audit en cours</p>
+    <p style="margin-top:22px">L’Université de Tours s’engage à rendre la plateforme pind.fr accessible, conformément à l’article 47 de la loi n° 2005-102 du 11 février 2005. Cette déclaration s’applique à pind.fr.</p>
+    <h2>État de conformité</h2>
+    <p>La plateforme n’a pas encore fait l’objet d’un audit de conformité au RGAA 4.1. Aucun taux de conformité n’est donc annoncé. L’audit sera réalisé avant la mise en ligne, et cette page mise à jour avec ses résultats.</p>
+    <h2 id="engagements">Ce qui est déjà appliqué dans la maquette</h2>
+    <ul>
+      <li>Lien d’évitement «&nbsp;Aller au contenu&nbsp;» au premier appui sur Tab.</li>
+      <li>Focus clavier très visible&nbsp;: contour jaune de 4 px, noir sur fond clair.</li>
+      <li>Contrastes de texte vérifiés au niveau AA (voir le <a href="guide-de-style.html#palette">guide de style</a>).</li>
+      <li>Menus, onglets, filtres et visionneuse utilisables au clavier&nbsp;; états annoncés aux lecteurs d’écran.</li>
+      <li>Champs de formulaire étiquetés, erreurs décrites en texte et reliées au champ.</li>
+      <li>Animation de la bande d’ondes arrêtable par un bouton, et à l’arrêt si le système demande de réduire les animations.</li>
+      <li>Couleur jamais seule porteuse d’information&nbsp;: chaque espace et chaque type sont écrits.</li>
+      <li>Police de texte Atkinson Hyperlegible Next, dessinée pour les personnes malvoyantes.</li>
+    </ul>
+    <h2>Établissement de cette déclaration</h2>
+    <p>Déclaration d’exemple, établie pour la maquette. Technologies utilisées&nbsp;: HTML, CSS, JavaScript. Environnements de test prévus pour l’audit&nbsp;: NVDA avec Firefox, JAWS avec Chrome, VoiceOver avec Safari sur macOS et iOS, TalkBack avec Chrome sur Android.</p>
+    <h2 id="voies">Retour d’information et contact</h2>
+    <p>Si vous n’arrivez pas à accéder à un contenu ou à un service, vous pouvez <a href="contact.html">contacter l’équipe</a> pour être orienté vers une alternative accessible ou obtenir le contenu sous une autre forme.</p>
+    <h2>Voies de recours</h2>
+    <p>Si vous avez signalé un défaut d’accessibilité qui vous empêche d’accéder à un contenu ou à un service et que vous n’avez pas obtenu de réponse satisfaisante, vous pouvez écrire au Défenseur des droits, contacter son délégué dans votre région, ou lui écrire par courrier (gratuit, sans timbre)&nbsp;: Défenseur des droits, Libre réponse 71120, 75342 Paris CEDEX 07.</p>
+  </div>
+</section>
+</main>
+<footer class="pied">
+  <div class="onde-bloc">
+  <div class="onde" aria-hidden="true"><div class="onde-piste"><i class="og og1"></i><i class="og og2"></i><i class="og og3"></i><i class="og og4"></i><i class="og og5"></i><i class="og og6"></i></div></div>
+  <button class="onde-pause" type="button" hidden data-pause="Pause" data-lecture="Lecture" data-lbl-pause="Mettre en pause l’animation" data-lbl-lecture="Relancer la lecture de l’animation" aria-label="Mettre en pause l’animation"><svg class="ico i-pause" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M16 9v30M32 9v30"/></svg><svg class="ico i-lecture" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M13 8v32l27-16z"/></svg><span>Pause</span></button>
+</div>
+  <div class="wrap">
+    <div class="pied-grille">
+      <div>
+        <a class="logo" href="portail.html"><span class="logo-mot">PIND</span><span class="logo-tld">.fr</span><span class="sr-only">, accueil</span></a>
+        <p class="doux pied-intro">Plateforme fédératrice des programmes de recherche sur la scène punk et les contre-cultures en France, portée par le CESR (Université de Tours).</p>
+      </div>
+      <div><h2>Espaces</h2><ul><li><a href="pind.html">PIND</a></li><li><a href="contrecultours.html">Contrecultours</a></li><li><a href="publications.html">PSIND</a></li><li><a href="#na">SMAK (bientôt)</a></li></ul></div>
+      <div><h2>Ressources</h2><ul><li><a href="recherche.html">Recherche</a></li><li><a href="archive-nakala.html">Archives sur Nakala</a></li><li><a href="blog.html">Blog archivesdupunkenfrance</a></li><li><a href="agenda.html">Agenda</a></li><li><a href="production.html">Productions</a></li></ul></div>
+      <div><h2>Le projet</h2><ul><li><a href="#na">À propos</a></li><li><a href="contact.html?sujet=archives#archives">Confier des archives</a></li><li><a href="contact.html">Contact</a></li><li><a href="#na">Lettre d’information</a></li><li><a href="guide-de-style.html">Guide de style</a></li></ul></div>
+      <div><h2>Informations</h2><ul><li><a href="accessibilite.html">Accessibilité : audit en cours</a></li><li><a href="ecoconception.html">Écoconception</a></li><li><a href="#na">Mentions légales</a></li><li><a href="#na">Données personnelles</a></li><li><a href="#na">Plan du site</a></li></ul></div>
+    </div>
+    <div class="pied-bas">
+      <p>Maquette de démonstration, réalisée pour la consultation 2026-080.</p>
+      <p class="poids" id="poids-page"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M9 39C9 18 22 8 41 7c0 20-11 33-32 32z"/><path d="M9 39 27 21"/></svg><span>Poids de cette page&nbsp;: <strong data-poids>calcul en cours…</strong></span> <a href="ecoconception.html">Comment c’est mesuré</a></p>
+      
+    </div>
+  </div>
+</footer>
+<script type="application/json" id="annotations">[{"cible":".etat-audit","titre":"Un état honnête","texte":"Aucun résultat d’audit n’est inventé. La déclaration indique « audit en cours » et sera mise à jour avec le taux de conformité réel.","besoin":"","criteres":["RGAA","Méthodologie"]},{"cible":"#engagements","titre":"Ce qui est déjà fait","texte":"Les règles appliquées dans la démo sont listées : elles servent de cahier de recette pour la réalisation.","besoin":"","criteres":["RGAA"]},{"cible":"#voies","titre":"Les voies de recours","texte":"Contact, Défenseur des droits : les mentions obligatoires de la déclaration sont présentes.","besoin":"","criteres":["Obligations légales"]}]</script>
+<script src="js/site.js" defer></script>
+</body>
+</html>

@@ -7,18 +7,41 @@
 <title>PIND, Punk is not dead : accueil de l’espace · pind.fr</title>
 <meta name="description" content="Espace du programme PIND : histoire de la scène punk en France depuis 1976.">
 <meta name="theme-color" content="#0b0b0c">
-<link rel="preload" href="fonts/big-shoulders-stencil-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pind.fr, maquette">
+<meta property="og:title" content="PIND, Punk is not dead : accueil de l’espace · pind.fr">
+<meta property="og:description" content="Espace du programme PIND : histoire de la scène punk en France depuis 1976.">
+<meta property="og:image" content="https://www.mathisdufour.com/contrecultours/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="pind.fr, la mémoire du punk et des contre-cultures : maquette de la future plateforme.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://www.mathisdufour.com/contrecultours/pind.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff2d8a'/%3E%3Cpath d='M18 3 7 18h8l-3 11 13-16h-8z' fill='%230b0b0c'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
-<body>
+<body data-espace="pind">
 <div class="evitement"><a href="#contenu">Aller au contenu</a><a href="#nav">Aller au menu</a><a href="recherche.html">Aller à la recherche</a></div>
-<div class="bandeau"><div class="wrap"><p style="margin:0">Maquette de démonstration : contenus, dates et noms d’événements donnés à titre d’exemple.</p><a href="index.html">Toutes les pages de la démo</a></div></div>
+<div class="bandeau"><div class="wrap"><p>Maquette de démonstration <span class="b-long">: contenus, dates et noms d’événements donnés à titre d’exemple.</span></p><div class="bandeau-actions"><button class="btn-annot" type="button" aria-pressed="false" data-on="Masquer les annotations" data-off="Voir les annotations"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 6h32v36H8z"/><path d="M15 15h18M15 22h18M15 29h11"/></svg><span>Voir les annotations</span><span class="annot-nb" aria-hidden="true">6</span></button><a href="index.html">Toutes les pages de la démo</a></div></div></div>
 <header class="entete">
   <div class="wrap">
-    <a class="logo" href="portail.html"><span class="logo-mot">PIND</span><span class="logo-tld">.fr</span><span class="logo-sous">Punk & contre-cultures</span><span class="sr-only">, accueil</span></a>
+    <a class="logo" href="portail.html"><span class="logo-mot">PIND</span><span class="logo-tld">.fr</span><span class="sr-only">, accueil</span></a>
+    <div class="esp-switch">
+      <button class="esp-btn" type="button" aria-expanded="false" aria-controls="esp-liste"><span class="esp-puce e-pind" aria-hidden="true"></span><span class="esp-txt"><small>Espace</small><strong>PIND</strong></span><span class="sr-only">, changer d’espace</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 18l12 12 12-12"/></svg></button>
+      <ul class="esp-liste" id="esp-liste">
+        <li><a href="portail.html"><span class="esp-puce e-portail" aria-hidden="true"></span><span><strong>Portail</strong><small>Accueil commun, recherche, agenda</small></span></a></li>
+        <li><a href="pind.html" aria-current="true"><span class="esp-puce e-pind" aria-hidden="true"></span><span><strong>PIND</strong><small>vous êtes ici</small></span></a></li>
+        <li><a href="contrecultours.html"><span class="esp-puce e-cc" aria-hidden="true"></span><span><strong>Contrecultours</strong><small>Contre-cultures en région</small></span></a></li>
+        <li><a href="publications.html"><span class="esp-puce e-psind" aria-hidden="true"></span><span><strong>PSIND</strong><small>Publications et dépôt</small></span></a></li>
+        <li><a href="#na" class="bientot"><span class="esp-puce e-smak" aria-hidden="true"></span><span><strong>SMAK</strong><small>Bientôt</small></span></a></li>
+      </ul>
+    </div>
     <nav class="nav" id="nav" aria-label="Navigation principale">
+      <div class="nav-outils-mobile"><a class="btn btn-blanc" href="recherche.html"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="13"/><path d="M30 30l12 12"/></svg>Rechercher</a><div class="langues" role="group" aria-label="Choix de la langue"><a href="portail.html" lang="fr" aria-current="true"><span class="sr-only">Français</span><span aria-hidden="true">FR</span></a><a href="#na" lang="en" hreflang="en"><span class="sr-only">English</span><span aria-hidden="true">EN</span></a></div></div>
       <ul class="menu">
       <li class="actif">
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sous-espaces">Espaces<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 18l12 12 12-12"/></svg></button>
@@ -75,7 +98,9 @@
           <li><a href="#na">À propos de pind.fr</a></li>
           <li><a href="#na">Équipe et partenaires</a></li>
           <li><a href="contact.html">Contact et contribution</a></li>
-          <li><a href="#na">Accessibilité</a></li>
+          <li><a href="accessibilite.html">Accessibilité<small>Déclaration : audit en cours</small></a></li>
+          <li><a href="ecoconception.html">Écoconception<small>Démarche et mesures</small></a></li>
+          <li><a href="guide-de-style.html">Guide de style<small>Le système graphique</small></a></li>
         </ul>
       </li>
       </ul>
@@ -83,7 +108,7 @@
     </nav>
     <div class="outils">
       <a class="btn-loupe" href="recherche.html" aria-label="Rechercher dans la plateforme"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="13"/><path d="M30 30l12 12"/></svg></a>
-      <div class="langues" role="group" aria-label="Choix de la langue"><a href="portail.html" lang="fr" aria-current="true"><span class="sr-only">Français</span><span aria-hidden="true">FR</span></a><a href="#na" lang="en" hreflang="en" data-na=""><span class="sr-only">English</span><span aria-hidden="true">EN</span></a></div>
+      <div class="langues" role="group" aria-label="Choix de la langue"><a href="portail.html" lang="fr" aria-current="true"><span class="sr-only">Français</span><span aria-hidden="true">FR</span></a><a href="#na" lang="en" hreflang="en"><span class="sr-only">English</span><span aria-hidden="true">EN</span></a></div>
       <a class="btn" href="contact.html">Contribuer</a>
       <button class="btn-burger" type="button" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 13h34M7 24h34M7 35h34"/></svg><span>Menu</span></button>
     </div>
@@ -98,17 +123,17 @@
     <div>
       <p class="marque"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M27 4 10 27h13l-4 17 19-25H25z"/></svg><span>Espace 01 · Programme de recherche</span></p>
       <h1 id="titre-pind"><span class="c">Punk</span> is not dead</h1>
-      <p class="chapo">Une histoire de la scène punk en France, de 1976 à aujourd’hui : les groupes, les lieux, les fanzines, les labels et celles et ceux qui les ont fait vivre.</p>
+      <p class="chapo">Une histoire de la scène punk en France, de 1976 à aujourd’hui&nbsp;: les groupes, les lieux, les fanzines, les labels et celles et ceux qui les ont fait vivre.</p>
       <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:28px">
         <a class="btn btn-rose" href="#axes">Les axes de recherche<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 24h32M29 14l10 10-10 10"/></svg></a>
         <a class="btn btn-contour" href="recherche.html?q=&espace=pind">Chercher dans PIND</a>
       </div>
     </div>
-    <figure class="image-cadre"><img src="img/scene-foule-640.webp" srcset="img/scene-foule-640.webp 640w, img/scene-foule-1280.webp 1280w" sizes="(max-width:860px) 92vw, 500px" alt="Un groupe punk joue au ras du public, en bichromie rose." width="1280" height="850" fetchpriority="high" decoding="async"></figure>
+    <figure class="image-cadre"><picture><source type="image/avif" srcset="img/scene-foule-320.avif 320w, img/scene-foule-640.avif 640w, img/scene-foule-1280.avif 1280w" sizes="(max-width:860px) 92vw, 500px"><img src="img/scene-foule-640.webp" srcset="img/scene-foule-320.webp 320w, img/scene-foule-640.webp 640w, img/scene-foule-1280.webp 1280w" sizes="(max-width:860px) 92vw, 500px" alt="Un groupe punk joue au ras du public, en bichromie rose." width="1280" height="850" fetchpriority="high" decoding="async"></picture></figure>
   </div>
 </section>
 
-<section class="section grain" aria-labelledby="titre-frise" style="padding-top:20px">
+<section class="section grain" aria-labelledby="titre-frise" style="padding-top:clamp(32px,5vw,56px)">
   <div class="wrap">
     <h2 id="titre-frise">Cinquante ans de scène</h2>
     <p class="doux" style="max-width:62ch">Repères généraux pour situer les travaux du programme. Chaque période renvoie aux archives et publications correspondantes.</p>
@@ -117,7 +142,7 @@
       <li><strong>1980</strong><p>Rock alternatif, labels indépendants, concerts dans les salles des fêtes.</p></li>
       <li><strong>1990</strong><p>Hardcore, squats, réseaux de distribution par correspondance.</p></li>
       <li><strong>2000</strong><p>Forums, blogs, premiers inventaires d’archives par les acteurs eux-mêmes.</p></li>
-      <li><strong>Auj.</strong><p>Mémoires, transmissions, archives publiques et recherche universitaire.</p></li>
+      <li><strong>2010</strong><p>Mémoires, transmissions, archives publiques et recherche universitaire.</p></li>
     </ol>
   </div>
 </section>
@@ -126,10 +151,10 @@
   <div class="wrap">
     <div class="section-tete"><div><p class="surtitre">Le programme</p><h2 id="titre-axes">Quatre axes de recherche</h2></div><a class="lien-fleche" href="#na">Présentation complète<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 24h32M29 14l10 10-10 10"/></svg></a></div>
     <ol class="axes">
-      <li><h3>Scènes locales</h3><p>Villes, villages, salles et cafés : la géographie de la scène, hors des seules capitales.</p></li>
-      <li><h3>Fanzines et médias</h3><p>Presse photocopiée, radios libres, émissions : comment la scène se raconte elle-même.</p></li>
+      <li><h3>Scènes locales</h3><p>Villes, villages, salles et cafés&nbsp;: la géographie de la scène, hors des seules capitales.</p></li>
+      <li><h3>Fanzines et médias</h3><p>Presse photocopiée, radios libres, émissions&nbsp;: comment la scène se raconte elle-même.</p></li>
       <li><h3>Genre et punk</h3><p>Place des femmes et des minorités de genre, sur scène, dans le public et dans l’écriture.</p></li>
-      <li><h3>Mémoires et archives</h3><p>Collecter, décrire, conserver : les archives privées deviennent des sources publiques.</p></li>
+      <li><h3>Mémoires et archives</h3><p>Collecter, décrire, conserver&nbsp;: les archives privées deviennent des sources publiques.</p></li>
     </ol>
   </div>
 </section>
@@ -139,9 +164,9 @@
     <div>
       <div class="section-tete" style="margin-bottom:24px"><h2 id="titre-evts-pind">Prochaines journées d’étude</h2></div>
       <ul class="evts" role="list">
-        <li class="evt"><p class="date-bloc" style="margin:0"><strong>21</strong><span>janv. 2027</span></p><div><span class="tag tag-evenement">Journée d’étude</span><h3><a href="agenda.html">Journée d’étude « Fanzines et presse punk, 1976-1990 »</a></h3><p class="lieu" style="margin:0"><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 43S11 30 11 19a13 13 0 0 1 26 0c0 11-13 24-13 24z"/><circle cx="24" cy="19" r="4.5"/></svg>Tours</span><span>Université de Tours, site Tanneurs</span></p></div></li>
-        <li class="evt"><p class="date-bloc" style="margin:0"><strong>18</strong><span>mars 2027</span></p><div><span class="tag tag-evenement">Journée d’étude</span><h3><a href="agenda.html">Journée d’étude « Scènes punk et territoires ruraux »</a></h3><p class="lieu" style="margin:0"><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 43S11 30 11 19a13 13 0 0 1 26 0c0 11-13 24-13 24z"/><circle cx="24" cy="19" r="4.5"/></svg>Rennes</span><span>Salle associative (à confirmer)</span></p></div></li>
-        <li class="evt"><p class="date-bloc" style="margin:0"><strong>15</strong><span>avr. 2027</span></p><div><span class="tag tag-evenement">Rencontre</span><h3><a href="agenda.html">Table ronde « Femmes dans la scène punk française »</a></h3><p class="lieu" style="margin:0"><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 43S11 30 11 19a13 13 0 0 1 26 0c0 11-13 24-13 24z"/><circle cx="24" cy="19" r="4.5"/></svg>Lyon</span><span>Bibliothèque municipale (à confirmer)</span></p></div></li>
+        <li class="evt"><p class="date-bloc" style="margin:0"><strong>21</strong><span>janv. 2027</span></p><div><span class="tag tag-evenement">Journée d’étude</span><h3><a href="agenda.html">«&nbsp;Fanzines et presse punk, 1976-1990&nbsp;»</a></h3><p class="lieu" style="margin:0"><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 43S11 30 11 19a13 13 0 0 1 26 0c0 11-13 24-13 24z"/><circle cx="24" cy="19" r="4.5"/></svg>Tours</span><span>Université de Tours, site Tanneurs</span></p></div></li>
+        <li class="evt"><p class="date-bloc" style="margin:0"><strong>18</strong><span>mars 2027</span></p><div><span class="tag tag-evenement">Journée d’étude</span><h3><a href="agenda.html">«&nbsp;Scènes punk et territoires ruraux&nbsp;»</a></h3><p class="lieu" style="margin:0"><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 43S11 30 11 19a13 13 0 0 1 26 0c0 11-13 24-13 24z"/><circle cx="24" cy="19" r="4.5"/></svg>Rennes</span><span>Salle associative (à confirmer)</span></p></div></li>
+        <li class="evt"><p class="date-bloc" style="margin:0"><strong>15</strong><span>avr. 2027</span></p><div><span class="tag tag-evenement">Rencontre</span><h3><a href="agenda.html">Table ronde&nbsp;: femmes dans la scène punk française</a></h3><p class="lieu" style="margin:0"><span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 43S11 30 11 19a13 13 0 0 1 26 0c0 11-13 24-13 24z"/><circle cx="24" cy="19" r="4.5"/></svg>Lyon</span><span>Bibliothèque municipale (à confirmer)</span></p></div></li>
       </ul>
       <p style="margin-top:22px"><a class="lien-fleche" href="agenda.html?espace=pind">Tout l’agenda de PIND<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 24h32M29 14l10 10-10 10"/></svg></a></p>
     </div>
@@ -149,8 +174,8 @@
       <div class="section-tete" style="margin-bottom:24px"><h2>Dernières productions</h2></div>
       <ul class="res-liste" role="list">
         <li class="res" style="--c:var(--jaune)"><div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 10h14c2 0 4 2 4 4v26c0-2-2-3-4-3H6zM42 10H28c-2 0-4 2-4 4v26c0-2 2-3 4-3h14z"/></svg></div><div><div class="res-meta"><span class="tag tag-production">Ouvrage</span><span class="doux" style="font-size:.9rem">2026</span></div><h3><a href="production.html">Scènes punk en région, 1976-2000</a></h3><p>Ouvrage collectif issu des journées d’étude du programme.</p></div></li>
-        <li class="res" style="--c:var(--jaune)"><div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="5" y="16" width="38" height="25"/><path d="M11 16 35 6"/><circle cx="17" cy="29" r="6"/><path d="M30 25h7M30 32h7"/></svg></div><div><div class="res-meta"><span class="tag tag-production">Radio</span><span class="doux" style="font-size:.9rem">2025</span></div><h3><a href="#na">Série radio : les scènes punk en région, 6 épisodes</a></h3><p>Entretiens et archives sonores, diffusés sur une radio associative.</p></div></li>
-        <li class="res" style="--c:var(--jaune)"><div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="5" y="9" width="38" height="30"/><path d="M13 9v30M35 9v30M5 17h8M5 24h8M5 31h8M35 17h8M35 24h8M35 31h8"/></svg></div><div><div class="res-meta"><span class="tag tag-production">Film</span><span class="doux" style="font-size:.9rem">2025</span></div><h3><a href="#na">Court documentaire : une salle des fêtes, un soir de 1985</a></h3><p>Reconstitution à partir de photos et de témoignages d’archives.</p></div></li>
+        <li class="res" style="--c:var(--jaune)"><div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="5" y="16" width="38" height="25"/><path d="M11 16 35 6"/><circle cx="17" cy="29" r="6"/><path d="M30 25h7M30 32h7"/></svg></div><div><div class="res-meta"><span class="tag tag-production">Radio</span><span class="doux" style="font-size:.9rem">2025</span></div><h3><a href="#na">Série radio&nbsp;: les scènes punk en région, 6 épisodes</a></h3><p>Entretiens et archives sonores, diffusés sur une radio associative.</p></div></li>
+        <li class="res" style="--c:var(--jaune)"><div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="5" y="9" width="38" height="30"/><path d="M13 9v30M35 9v30M5 17h8M5 24h8M5 31h8M35 17h8M35 24h8M35 31h8"/></svg></div><div><div class="res-meta"><span class="tag tag-production">Film</span><span class="doux" style="font-size:.9rem">2025</span></div><h3><a href="#na">Court documentaire&nbsp;: une salle des fêtes, un soir de 1985</a></h3><p>Reconstitution à partir de photos et de témoignages d’archives.</p></div></li>
       </ul>
     </div>
   </div>
@@ -164,30 +189,35 @@
       <p class="chapo">Fanzines, affiches, photos et enregistrements décrits par l’équipe et déposés sur Nakala, la plateforme publique de données de la recherche. Chaque document a une notice, une licence et une adresse pérenne.</p>
       <div class="actions"><a class="btn btn-noir" href="archive-nakala.html">Voir une notice d’exemple<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 24h32M29 14l10 10-10 10"/></svg></a><a class="btn btn-contour" href="recherche.html?q=&espace=pind&type=archive">Parcourir les archives</a></div>
     </div>
-    <figure class="polaroid"><span class="scotch" aria-hidden="true"></span><img src="img/fanzines-uk-640.webp" srcset="img/fanzines-uk-640.webp 640w, img/fanzines-uk-1280.webp 720w" sizes="(max-width:860px) 92vw, 460px" alt="Couvertures de fanzines punk britanniques, en bichromie rose." width="720" height="960" loading="lazy" decoding="async"><figcaption>Notice d’exemple : lot de fanzines</figcaption></figure>
+    <figure class="polaroid"><span class="scotch" aria-hidden="true"></span><picture><source type="image/avif" srcset="img/fanzines-uk-320.avif 320w, img/fanzines-uk-640.avif 640w, img/fanzines-uk-1280.avif 720w" sizes="(max-width:860px) 92vw, 460px"><img src="img/fanzines-uk-640.webp" srcset="img/fanzines-uk-320.webp 320w, img/fanzines-uk-640.webp 640w, img/fanzines-uk-1280.webp 720w" sizes="(max-width:860px) 92vw, 460px" alt="Couvertures de fanzines punk britanniques, en bichromie rose." width="720" height="960" loading="lazy" decoding="async"></picture><figcaption>Notice d’exemple&nbsp;: lot de fanzines</figcaption></figure>
   </div>
 </section>
 </div>
 </main>
 <footer class="pied">
-  <div class="onde" aria-hidden="true"></div>
+  <div class="onde-bloc">
+  <div class="onde" aria-hidden="true"><div class="onde-piste"><i class="og og1"></i><i class="og og2"></i><i class="og og3"></i><i class="og og4"></i><i class="og og5"></i><i class="og og6"></i></div></div>
+  <button class="onde-pause" type="button" hidden data-pause="Pause" data-lecture="Lecture" data-lbl-pause="Mettre en pause l’animation" data-lbl-lecture="Relancer la lecture de l’animation" aria-label="Mettre en pause l’animation"><svg class="ico i-pause" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M16 9v30M32 9v30"/></svg><svg class="ico i-lecture" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M13 8v32l27-16z"/></svg><span>Pause</span></button>
+</div>
   <div class="wrap">
     <div class="pied-grille">
       <div>
         <a class="logo" href="portail.html"><span class="logo-mot">PIND</span><span class="logo-tld">.fr</span><span class="sr-only">, accueil</span></a>
-        <p class="doux" style="margin-top:22px;max-width:36ch">Plateforme fédératrice des programmes de recherche sur la scène punk et les contre-cultures en France, portée par le CESR (Université de Tours).</p>
+        <p class="doux pied-intro">Plateforme fédératrice des programmes de recherche sur la scène punk et les contre-cultures en France, portée par le CESR (Université de Tours).</p>
       </div>
       <div><h2>Espaces</h2><ul><li><a href="pind.html">PIND</a></li><li><a href="contrecultours.html">Contrecultours</a></li><li><a href="publications.html">PSIND</a></li><li><a href="#na">SMAK (bientôt)</a></li></ul></div>
       <div><h2>Ressources</h2><ul><li><a href="recherche.html">Recherche</a></li><li><a href="archive-nakala.html">Archives sur Nakala</a></li><li><a href="blog.html">Blog archivesdupunkenfrance</a></li><li><a href="agenda.html">Agenda</a></li><li><a href="production.html">Productions</a></li></ul></div>
-      <div><h2>Le projet</h2><ul><li><a href="#na">À propos</a></li><li><a href="contact.html?sujet=archives#archives">Confier des archives</a></li><li><a href="contact.html">Contact</a></li><li><a href="#na">Lettre d’information</a></li></ul></div>
-      <div><h2>Informations</h2><ul><li><a href="#na">Accessibilité : partiellement conforme</a></li><li><a href="#na">Mentions légales</a></li><li><a href="#na">Données personnelles</a></li><li><a href="#na">Plan du site</a></li></ul></div>
+      <div><h2>Le projet</h2><ul><li><a href="#na">À propos</a></li><li><a href="contact.html?sujet=archives#archives">Confier des archives</a></li><li><a href="contact.html">Contact</a></li><li><a href="#na">Lettre d’information</a></li><li><a href="guide-de-style.html">Guide de style</a></li></ul></div>
+      <div><h2>Informations</h2><ul><li><a href="accessibilite.html">Accessibilité : audit en cours</a></li><li><a href="ecoconception.html">Écoconception</a></li><li><a href="#na">Mentions légales</a></li><li><a href="#na">Données personnelles</a></li><li><a href="#na">Plan du site</a></li></ul></div>
     </div>
     <div class="pied-bas">
-      <p style="margin:0">Maquette de démonstration, réalisée pour la consultation 2026-080.</p>
-      <details class="credits"><summary>Crédits photographiques</summary><ul style="list-style:disc;padding-left:20px;margin-top:8px;display:grid;gap:4px"><li>Ian T. McFarland, <a href="https://commons.wikimedia.org/wiki/File:Crowd_(2010-10-14_by_Ian_T._McFarland).jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr">CC BY-SA 2.0</a>, recadrée et passée en bichromie</li><li>Dgnews, <a href="https://commons.wikimedia.org/wiki/File:A_Selection_of_UK_Punk_Fanzines.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.fr">CC0</a>, recadrée et passée en bichromie</li></ul></details>
+      <p>Maquette de démonstration, réalisée pour la consultation 2026-080.</p>
+      <p class="poids" id="poids-page"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M9 39C9 18 22 8 41 7c0 20-11 33-32 32z"/><path d="M9 39 27 21"/></svg><span>Poids de cette page&nbsp;: <strong data-poids>calcul en cours…</strong></span> <a href="ecoconception.html">Comment c’est mesuré</a></p>
+      <details class="credits"><summary>Crédits photographiques</summary><ul><li>Ian T. McFarland, <a href="https://commons.wikimedia.org/wiki/File:Crowd_(2010-10-14_by_Ian_T._McFarland).jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr">CC BY-SA 2.0</a>, recadrée et passée en bichromie</li><li>Dgnews, <a href="https://commons.wikimedia.org/wiki/File:A_Selection_of_UK_Punk_Fanzines.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.fr">CC0</a>, recadrée et passée en bichromie</li></ul></details>
     </div>
   </div>
 </footer>
+<script type="application/json" id="annotations">[{"cible":".esp-switch","titre":"L’espace PIND prend sa couleur","texte":"Dans PIND, le commutateur et la barre sous l’en-tête passent au rose. On sait où l’on est sans lire, et on peut changer d’espace sans revenir à l’accueil.","besoin":"","criteres":["Architecture","Multisite"]},{"cible":".sous-nav","titre":"Un menu propre à l’espace","texte":"Chaque espace a sa navigation, ses pages et son équipe de rédaction, sous le menu principal commun. Le rôle « éditeur d’espace » limite chaque équipe à son site du Multisite.","besoin":"Chaque programme garde la maîtrise de ses contenus.","criteres":["Architecture","Gouvernance éditoriale"]},{"cible":".frise","titre":"Une frise lisible par tous","texte":"Les repères sont une liste ordonnée : un lecteur d’écran les lit dans l’ordre. Horizontale sur ordinateur, verticale sur mobile, sans image.","besoin":"","criteres":["RGAA 9 : structuration","Écoconception"]},{"cible":"#axes","titre":"Les axes de recherche","texte":"Quatre blocs de même poids, numérotés : le programme se comprend en un coup d’œil. Le texte définitif sera rédigé par l’équipe.","besoin":"","criteres":["Contenus","Pistes graphiques"]},{"cible":".evts","titre":"Des événements saisis une seule fois","texte":"Ces journées d’étude viennent de l’agenda commun, filtré sur PIND. Un événement saisi une fois apparaît sur le portail, dans l’espace et dans l’agenda.","besoin":"","criteres":["Architecture","RGESN : pas de doublon"]},{"cible":".appel .polaroid","titre":"Les fonds sur Nakala","texte":"Les archives du programme sont déposées sur Nakala et affichées ici. Le lien mène à une notice complète.","besoin":"Intégrer les données de Nakala.","criteres":["Architecture"]}]</script>
 <script src="js/site.js" defer></script>
 </body>
 </html>

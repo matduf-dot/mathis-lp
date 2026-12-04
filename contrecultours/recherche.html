@@ -7,18 +7,41 @@
 <title>Recherche : « fanzines » · pind.fr</title>
 <meta name="description" content="Recherche transversale dans les espaces, archives, publications et le blog.">
 <meta name="theme-color" content="#0b0b0c">
-<link rel="preload" href="fonts/big-shoulders-stencil-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pind.fr, maquette">
+<meta property="og:title" content="Recherche : « fanzines » · pind.fr">
+<meta property="og:description" content="Recherche transversale dans les espaces, archives, publications et le blog.">
+<meta property="og:image" content="https://www.mathisdufour.com/contrecultours/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="pind.fr, la mémoire du punk et des contre-cultures : maquette de la future plateforme.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://www.mathisdufour.com/contrecultours/recherche.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff2d8a'/%3E%3Cpath d='M18 3 7 18h8l-3 11 13-16h-8z' fill='%230b0b0c'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
-<body>
+<body data-espace="portail">
 <div class="evitement"><a href="#contenu">Aller au contenu</a><a href="#nav">Aller au menu</a><a href="recherche.html">Aller à la recherche</a></div>
-<div class="bandeau"><div class="wrap"><p style="margin:0">Maquette de démonstration : contenus, dates et noms d’événements donnés à titre d’exemple.</p><a href="index.html">Toutes les pages de la démo</a></div></div>
+<div class="bandeau"><div class="wrap"><p>Maquette de démonstration <span class="b-long">: contenus, dates et noms d’événements donnés à titre d’exemple.</span></p><div class="bandeau-actions"><button class="btn-annot" type="button" aria-pressed="false" data-on="Masquer les annotations" data-off="Voir les annotations"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M8 6h32v36H8z"/><path d="M15 15h18M15 22h18M15 29h11"/></svg><span>Voir les annotations</span><span class="annot-nb" aria-hidden="true">6</span></button><a href="index.html">Toutes les pages de la démo</a></div></div></div>
 <header class="entete">
   <div class="wrap">
-    <a class="logo" href="portail.html"><span class="logo-mot">PIND</span><span class="logo-tld">.fr</span><span class="logo-sous">Punk & contre-cultures</span><span class="sr-only">, accueil</span></a>
+    <a class="logo" href="portail.html"><span class="logo-mot">PIND</span><span class="logo-tld">.fr</span><span class="sr-only">, accueil</span></a>
+    <div class="esp-switch">
+      <button class="esp-btn" type="button" aria-expanded="false" aria-controls="esp-liste"><span class="esp-puce e-portail" aria-hidden="true"></span><span class="esp-txt"><small>Espace</small><strong>Portail</strong></span><span class="sr-only">, changer d’espace</span><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 18l12 12 12-12"/></svg></button>
+      <ul class="esp-liste" id="esp-liste">
+        <li><a href="portail.html" aria-current="true"><span class="esp-puce e-portail" aria-hidden="true"></span><span><strong>Portail</strong><small>vous êtes ici</small></span></a></li>
+        <li><a href="pind.html"><span class="esp-puce e-pind" aria-hidden="true"></span><span><strong>PIND</strong><small>Punk is not dead</small></span></a></li>
+        <li><a href="contrecultours.html"><span class="esp-puce e-cc" aria-hidden="true"></span><span><strong>Contrecultours</strong><small>Contre-cultures en région</small></span></a></li>
+        <li><a href="publications.html"><span class="esp-puce e-psind" aria-hidden="true"></span><span><strong>PSIND</strong><small>Publications et dépôt</small></span></a></li>
+        <li><a href="#na" class="bientot"><span class="esp-puce e-smak" aria-hidden="true"></span><span><strong>SMAK</strong><small>Bientôt</small></span></a></li>
+      </ul>
+    </div>
     <nav class="nav" id="nav" aria-label="Navigation principale">
+      <div class="nav-outils-mobile"><a class="btn btn-blanc" href="recherche.html"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="13"/><path d="M30 30l12 12"/></svg>Rechercher</a><div class="langues" role="group" aria-label="Choix de la langue"><a href="portail.html" lang="fr" aria-current="true"><span class="sr-only">Français</span><span aria-hidden="true">FR</span></a><a href="#na" lang="en" hreflang="en"><span class="sr-only">English</span><span aria-hidden="true">EN</span></a></div></div>
       <ul class="menu">
       <li>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sous-espaces">Espaces<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 18l12 12 12-12"/></svg></button>
@@ -75,7 +98,9 @@
           <li><a href="#na">À propos de pind.fr</a></li>
           <li><a href="#na">Équipe et partenaires</a></li>
           <li><a href="contact.html">Contact et contribution</a></li>
-          <li><a href="#na">Accessibilité</a></li>
+          <li><a href="accessibilite.html">Accessibilité<small>Déclaration : audit en cours</small></a></li>
+          <li><a href="ecoconception.html">Écoconception<small>Démarche et mesures</small></a></li>
+          <li><a href="guide-de-style.html">Guide de style<small>Le système graphique</small></a></li>
         </ul>
       </li>
       </ul>
@@ -83,7 +108,7 @@
     </nav>
     <div class="outils">
       <a class="btn-loupe" href="recherche.html" aria-label="Rechercher dans la plateforme"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="13"/><path d="M30 30l12 12"/></svg></a>
-      <div class="langues" role="group" aria-label="Choix de la langue"><a href="portail.html" lang="fr" aria-current="true"><span class="sr-only">Français</span><span aria-hidden="true">FR</span></a><a href="#na" lang="en" hreflang="en" data-na=""><span class="sr-only">English</span><span aria-hidden="true">EN</span></a></div>
+      <div class="langues" role="group" aria-label="Choix de la langue"><a href="portail.html" lang="fr" aria-current="true"><span class="sr-only">Français</span><span aria-hidden="true">FR</span></a><a href="#na" lang="en" hreflang="en"><span class="sr-only">English</span><span aria-hidden="true">EN</span></a></div>
       <a class="btn" href="contact.html">Contribuer</a>
       <button class="btn-burger" type="button" aria-expanded="false" aria-controls="nav"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 13h34M7 24h34M7 35h34"/></svg><span>Menu</span></button>
     </div>
@@ -94,172 +119,360 @@
 <div class="wrap"><nav class="ariane" aria-label="Fil d’Ariane"><ol><li><a href="portail.html">Accueil</a></li><li><span aria-current="page">Recherche</span></li></ol></nav></div>
 <section class="section grain" style="padding-top:28px" aria-labelledby="titre-rech">
   <div class="wrap">
-    <h1 id="titre-rech" style="font-size:clamp(2.6rem,5.5vw,4.6rem)">Résultats pour <span class="surligne" id="terme">« fanzines »</span></h1>
-    <form class="recherche-grande" action="recherche.html" method="get" role="search" style="margin:18px 0 40px;box-shadow:8px 8px 0 var(--rose)">
+    <h1 id="titre-rech" class="titre-rech" style="font-size:clamp(2.2rem,5vw,4.2rem)"><span id="titre-rech-txt">Résultats pour</span> <span class="surligne" id="terme">«&nbsp;fanzines&nbsp;»</span></h1>
+    <form class="recherche-grande form-q" id="form-q" action="recherche.html" method="get" role="search" style="margin:18px 0 40px;box-shadow:8px 8px 0 var(--rose)">
       <label class="lbl" for="q">Modifier la recherche</label>
-      <div class="recherche-ligne"><input id="q" name="q" type="search" value="fanzines"><button class="btn" type="submit"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="13"/><path d="M30 30l12 12"/></svg>Chercher</button></div>
+      <div class="recherche-ligne"><input id="q" name="q" type="search" value="fanzines" autocomplete="off"><button class="btn" type="submit"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="13"/><path d="M30 30l12 12"/></svg>Chercher</button></div>
     </form>
     <div class="avec-filtres">
       <div>
-        <button class="btn btn-blanc filtres-btn" type="button" aria-expanded="false" aria-controls="filtres" style="margin-bottom:16px">Filtrer les résultats</button>
+        <button class="btn btn-blanc filtres-btn" type="button" aria-expanded="false" aria-controls="filtres" style="margin-bottom:16px">Filtrer les résultats<span data-nb-filtres></span></button>
         <form class="filtres" id="filtres" aria-labelledby="titre-filtres">
           <h2 id="titre-filtres">Filtrer</h2>
-          <fieldset data-groupe="espace" data-total="248"><legend>Espace</legend><label class="case"><input type="checkbox" name="espace" value="pind" data-nb="112" data-l="PIND">PIND<span class="nb" aria-label="112 résultats">112</span></label><label class="case"><input type="checkbox" name="espace" value="cc" data-nb="41" data-l="Contrecultours">Contrecultours<span class="nb" aria-label="41 résultats">41</span></label><label class="case"><input type="checkbox" name="espace" value="psind" data-nb="37" data-l="PSIND">PSIND<span class="nb" aria-label="37 résultats">37</span></label><label class="case"><input type="checkbox" name="espace" value="blog" data-nb="58" data-l="Blog">Blog<span class="nb" aria-label="58 résultats">58</span></label></fieldset>
-          <fieldset data-groupe="type" data-total="248"><legend>Type de contenu</legend><label class="case"><input type="checkbox" name="type" value="evenement" data-nb="22" data-l="Événement">Événement<span class="nb" aria-label="22 résultats">22</span></label><label class="case"><input type="checkbox" name="type" value="production" data-nb="31" data-l="Production">Production<span class="nb" aria-label="31 résultats">31</span></label><label class="case"><input type="checkbox" name="type" value="archive" data-nb="96" data-l="Archive">Archive<span class="nb" aria-label="96 résultats">96</span></label><label class="case"><input type="checkbox" name="type" value="publication" data-nb="37" data-l="Publication">Publication<span class="nb" aria-label="37 résultats">37</span></label><label class="case"><input type="checkbox" name="type" value="blog" data-nb="62" data-l="Article du blog">Article du blog<span class="nb" aria-label="62 résultats">62</span></label></fieldset>
-          <fieldset data-groupe="periode" data-total="248"><legend>Période</legend><label class="case"><input type="checkbox" name="periode" value="1970" data-nb="34" data-l="1976-1979">1976-1979<span class="nb" aria-label="34 résultats">34</span></label><label class="case"><input type="checkbox" name="periode" value="1980" data-nb="88" data-l="Années 1980">Années 1980<span class="nb" aria-label="88 résultats">88</span></label><label class="case"><input type="checkbox" name="periode" value="1990" data-nb="61" data-l="Années 1990">Années 1990<span class="nb" aria-label="61 résultats">61</span></label><label class="case"><input type="checkbox" name="periode" value="2000" data-nb="29" data-l="Années 2000">Années 2000<span class="nb" aria-label="29 résultats">29</span></label><label class="case"><input type="checkbox" name="periode" value="2010" data-nb="36" data-l="2010 à aujourd’hui">2010 à aujourd’hui<span class="nb" aria-label="36 résultats">36</span></label></fieldset>
-          <fieldset data-groupe="ville" data-total="248"><legend><label for="f-ville">Ville</label></legend>
-            <select id="f-ville" name="ville"><option value="">Toutes les villes</option><option value="bordeaux" data-nb="22">Bordeaux (22)</option><option value="bourges" data-nb="9">Bourges (9)</option><option value="lille" data-nb="14">Lille (14)</option><option value="lyon" data-nb="19">Lyon (19)</option><option value="mont-de-marsan" data-nb="6">Mont-de-Marsan (6)</option><option value="paris" data-nb="54">Paris (54)</option><option value="rennes" data-nb="31">Rennes (31)</option><option value="tours" data-nb="27">Tours (27)</option></select>
+          <fieldset data-groupe="espace"><legend>Espace</legend><label class="case"><input type="checkbox" name="espace" value="pind" data-l="PIND">PIND<span class="nb" aria-label="5 résultats">5</span></label><label class="case"><input type="checkbox" name="espace" value="cc" data-l="Contrecultours">Contrecultours<span class="nb" aria-label="3 résultats">3</span></label><label class="case"><input type="checkbox" name="espace" value="psind" data-l="PSIND">PSIND<span class="nb" aria-label="3 résultats">3</span></label><label class="case"><input type="checkbox" name="espace" value="blog" data-l="Blog">Blog<span class="nb" aria-label="3 résultats">3</span></label></fieldset>
+          <fieldset data-groupe="type"><legend>Type de contenu</legend><label class="case"><input type="checkbox" name="type" value="evenement" data-l="Événement">Événement<span class="nb" aria-label="4 résultats">4</span></label><label class="case"><input type="checkbox" name="type" value="production" data-l="Production">Production<span class="nb" aria-label="2 résultats">2</span></label><label class="case"><input type="checkbox" name="type" value="archive" data-l="Archive">Archive<span class="nb" aria-label="2 résultats">2</span></label><label class="case"><input type="checkbox" name="type" value="publication" data-l="Publication">Publication<span class="nb" aria-label="3 résultats">3</span></label><label class="case"><input type="checkbox" name="type" value="blog" data-l="Article du blog">Article du blog<span class="nb" aria-label="3 résultats">3</span></label></fieldset>
+          <fieldset data-groupe="periode"><legend>Période traitée</legend><label class="case"><input type="checkbox" name="periode" value="1970" data-l="1976-1979">1976-1979<span class="nb" aria-label="3 résultats">3</span></label><label class="case"><input type="checkbox" name="periode" value="1980" data-l="Années 1980">Années 1980<span class="nb" aria-label="7 résultats">7</span></label><label class="case"><input type="checkbox" name="periode" value="1990" data-l="Années 1990">Années 1990<span class="nb" aria-label="2 résultats">2</span></label><label class="case zero"><input type="checkbox" name="periode" value="2000" data-l="Années 2000">Années 2000<span class="nb" aria-label="0 résultats">0</span></label><label class="case"><input type="checkbox" name="periode" value="2010" data-l="2010 à aujourd’hui">2010 à aujourd’hui<span class="nb" aria-label="6 résultats">6</span></label></fieldset>
+          <fieldset data-groupe="ville"><legend><label for="f-ville">Ville</label></legend>
+            <select id="f-ville" name="ville"><option value="">Toutes les villes</option><option value="bordeaux" data-l="Bordeaux">Bordeaux (0)</option><option value="bourges" data-l="Bourges">Bourges (1)</option><option value="lille" data-l="Lille">Lille (2)</option><option value="lyon" data-l="Lyon">Lyon (2)</option><option value="mont-de-marsan" data-l="Mont-de-Marsan">Mont-de-Marsan (0)</option><option value="paris" data-l="Paris">Paris (3)</option><option value="rennes" data-l="Rennes">Rennes (3)</option><option value="tours" data-l="Tours">Tours (3)</option></select>
           </fieldset>
-          <fieldset data-groupe="langue" data-total="248"><legend>Langue</legend><label class="case"><input type="checkbox" name="langue" value="fr" data-nb="221" data-l="Français">Français<span class="nb" aria-label="221 résultats">221</span></label><label class="case"><input type="checkbox" name="langue" value="en" data-nb="27" data-l="Anglais">Anglais<span class="nb" aria-label="27 résultats">27</span></label></fieldset>
+          <fieldset data-groupe="langue"><legend>Langue</legend><label class="case"><input type="checkbox" name="langue" value="fr" data-l="Français">Français<span class="nb" aria-label="12 résultats">12</span></label><label class="case"><input type="checkbox" name="langue" value="en" data-l="Anglais">Anglais<span class="nb" aria-label="2 résultats">2</span></label></fieldset>
           <button class="btn btn-contour reinit" type="reset">Effacer les filtres</button>
         </form>
       </div>
       <div>
         <div class="resultats-tete">
-          <h2 class="compteur" style="margin:0;font-family:var(--corps);text-transform:none;font-weight:400;font-size:1.15rem;line-height:1.3"><strong id="compteur-nb">248</strong>résultats</h2>
-          <div class="tri"><label for="tri">Trier par</label><select id="tri"><option>Pertinence</option><option>Date, du plus récent</option><option>Date, du plus ancien</option><option>Titre</option></select></div>
+          <h2 class="compteur"><strong id="compteur-nb">14</strong><span id="compteur-lbl" data-sg="résultat" data-pl="résultats">résultats</span></h2>
+          <div class="tri"><label for="tri">Trier par</label><select id="tri"><option value="pertinence">Pertinence</option><option value="date-desc">Date, du plus récent</option><option value="date-asc">Date, du plus ancien</option><option value="titre">Titre, de A à Z</option></select></div>
         </div>
         <p id="statut-filtres" class="sr-only" role="status"></p>
         <ul class="puces" id="puces" aria-label="Filtres actifs"></ul>
-        <ul class="res-liste" data-filtrable data-total="248">
-        <li class="res" data-item data-type="archive" data-espace="pind" data-periode="1980" data-ville="rennes" data-langue="fr" style="--c:var(--blanc)">
-          <div class="res-vignette" aria-hidden="true"><img src="img/fanzines-uk-640.webp" srcset="img/fanzines-uk-640.webp 640w, img/fanzines-uk-1280.webp 720w" sizes="120px" alt="" width="720" height="960" loading="lazy" decoding="async"></div>
+        <ul class="res-liste" data-filtrable data-pas="10" data-q-defaut="fanzines">
+        <li class="res" data-item data-type="archive" data-espace="pind" data-periode="1980" data-ville="rennes" data-langue="fr" data-date="19830601" data-mots="presse photocopie" style="--c:var(--blanc)">
+          <div class="res-vignette" aria-hidden="true"><picture><source type="image/avif" srcset="img/fanzines-uk-320.avif 320w, img/fanzines-uk-640.avif 640w, img/fanzines-uk-1280.avif 720w" sizes="120px"><img src="img/fanzines-uk-640.webp" srcset="img/fanzines-uk-320.webp 320w, img/fanzines-uk-640.webp 640w, img/fanzines-uk-1280.webp 720w" sizes="120px" alt="" width="720" height="960" loading="lazy" decoding="async"></picture></div>
           <div>
             <div class="res-meta"><span class="tag tag-archive"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 9h38v9H5zM9 18v22h30V18M19 26h10"/></svg>Archive</span><span class="espace-badge c-pind">PIND</span></div>
-            <h3><a href="archive-nakala.html" data-surligne>Fanzine photocopié, numéro 4, Rennes (vers 1983)</a></h3>
-            <p data-surligne>Vingt-quatre pages agrafées : chroniques de concerts, entretiens, petites annonces. Un des fanzines numérisés du fonds.</p>
+            <h3><a href="archive-nakala.html" data-surligne="titre">Fanzine photocopié, numéro 4, Rennes (vers 1983)</a></h3>
+            <p data-surligne="texte">Vingt-quatre pages agrafées&nbsp;: chroniques de concerts, entretiens, petites annonces. Un des fanzines numérisés du fonds.</p>
             <p class="infos"><span>Nakala</span><span>Rennes</span><span>vers 1983</span></p>
           </div>
         </li>
-        <li class="res" data-item data-type="evenement" data-espace="pind" data-periode="2010" data-ville="tours" data-langue="fr" style="--c:var(--rose)">
+        <li class="res" data-item data-type="evenement" data-espace="pind" data-periode="2010" data-ville="tours" data-langue="fr" data-date="20270121" data-mots="journee etude" style="--c:var(--rose)">
           <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="10" width="36" height="31"/><path d="M6 19h36M16 5v9M32 5v9"/><path d="M24 24l2.4 4.6 5 .7-3.7 3.4.9 5-4.6-2.4-4.6 2.4.9-5-3.7-3.4 5-.7z"/></svg></div>
           <div>
             <div class="res-meta"><span class="tag tag-evenement"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="10" width="36" height="31"/><path d="M6 19h36M16 5v9M32 5v9"/><path d="M24 24l2.4 4.6 5 .7-3.7 3.4.9 5-4.6-2.4-4.6 2.4.9-5-3.7-3.4 5-.7z"/></svg>Événement</span><span class="espace-badge c-pind">PIND</span></div>
-            <h3><a href="agenda.html" data-surligne>Journée d’étude « Fanzines et presse punk, 1976-1990 »</a></h3>
-            <p data-surligne>Chercheurs, auteurs de fanzines et collectionneurs autour de la presse photocopiée.</p>
+            <h3><a href="agenda.html" data-surligne="titre">Journée d’étude «&nbsp;Fanzines et presse punk, 1976-1990&nbsp;»</a></h3>
+            <p data-surligne="texte">Chercheurs, auteurs de fanzines et collectionneurs autour de la presse photocopiée.</p>
             <p class="infos"><span>Jeu. 21 janv. 2027</span><span>Tours</span></p>
           </div>
         </li>
-        <li class="res" data-item data-type="publication" data-espace="psind" data-periode="2010" data-ville="paris" data-langue="fr" style="--c:var(--vert)">
+        <li class="res" data-item data-type="publication" data-espace="psind" data-periode="2010" data-ville="paris" data-langue="fr" data-date="20240301" data-mots="methode histoire" style="--c:var(--vert)">
           <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 31h15M17 38h9"/></svg></div>
           <div>
             <div class="res-meta"><span class="tag tag-publication"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 31h15M17 38h9"/></svg>Publication</span><span class="espace-badge c-psind">PSIND</span></div>
-            <h3><a href="publications.html" data-surligne>Le fanzine comme source : méthodes pour une histoire des scènes locales</a></h3>
-            <p data-surligne>Article. Comment dater, situer et citer un fanzine photocopié dans un travail universitaire.</p>
+            <h3><a href="publications.html" data-surligne="titre">Le fanzine comme source&nbsp;: méthodes pour une histoire des scènes locales</a></h3>
+            <p data-surligne="texte">Article. Comment dater, situer et citer un fanzine photocopié dans un travail universitaire.</p>
             <p class="infos"><span>Article</span><span>2024</span><span>Texte intégral</span></p>
           </div>
         </li>
-        <li class="res" data-item data-type="blog" data-espace="blog" data-periode="1980" data-ville="lyon" data-langue="fr" style="--c:var(--gris-clair)">
+        <li class="res" data-item data-type="blog" data-espace="blog" data-periode="1980" data-ville="lyon" data-langue="fr" data-date="20261021" data-mots="scan" style="--c:var(--gris-clair)">
           <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 8h36v25H23l-10 8v-8H6z"/><path d="M13 17h22M13 24h13"/></svg></div>
           <div>
             <div class="res-meta"><span class="tag tag-blog"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 8h36v25H23l-10 8v-8H6z"/><path d="M13 17h22M13 24h13"/></svg>Article du blog</span><span class="espace-badge c-blog">Blog archivesdupunkenfrance</span></div>
-            <h3><a href="blog.html" data-surligne>Scans : trois fanzines lyonnais de 1982</a></h3>
-            <p data-surligne>Article du blog archivesdupunkenfrance, avec les scans de trois numéros et leurs sommaires.</p>
+            <h3><a href="blog.html" data-surligne="titre">Scans&nbsp;: trois fanzines lyonnais de 1982</a></h3>
+            <p data-surligne="texte">Article du blog archivesdupunkenfrance, avec les scans de trois numéros et leurs sommaires.</p>
             <p class="infos"><span>Blog</span><span>Lyon</span><span>1982</span></p>
           </div>
         </li>
-        <li class="res" data-item data-type="production" data-espace="pind" data-periode="2010" data-ville="tours" data-langue="fr" style="--c:var(--jaune)">
-          <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="6"/><path d="M12 17c2-3 5-5 8-6"/></svg></div>
-          <div>
-            <div class="res-meta"><span class="tag tag-production"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="6"/><path d="M12 17c2-3 5-5 8-6"/></svg>Production</span><span class="espace-badge c-pind">PIND</span></div>
-            <h3><a href="production.html" data-surligne>Scènes punk en région, 1976-2000</a></h3>
-            <p data-surligne>Ouvrage collectif issu des journées d’étude ; un chapitre entier est consacré aux fanzines.</p>
-            <p class="infos"><span>Ouvrage</span><span>2026</span></p>
-          </div>
-        </li>
-        <li class="res" data-item data-type="archive" data-espace="cc" data-periode="1990" data-ville="bordeaux" data-langue="fr" style="--c:var(--blanc)">
-          <div class="res-vignette" aria-hidden="true"><img src="img/pogo-couleurs-640.webp" srcset="img/pogo-couleurs-640.webp 640w, img/pogo-couleurs-1280.webp 800w" sizes="120px" alt="" width="800" height="800" loading="lazy" decoding="async"></div>
-          <div>
-            <div class="res-meta"><span class="tag tag-archive"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 9h38v9H5zM9 18v22h30V18M19 26h10"/></svg>Archive</span><span class="espace-badge c-cc">Contrecultours</span></div>
-            <h3><a href="#na" data-surligne>Affiche de concert d’une salle associative (1994)</a></h3>
-            <p data-surligne>Sérigraphie deux couleurs, annonçant trois groupes locaux ; tampon de la salle au dos.</p>
-            <p class="infos"><span>Nakala</span><span>Bordeaux</span><span>1994</span></p>
-          </div>
-        </li>
-        <li class="res" data-item data-type="publication" data-espace="psind" data-periode="2010" data-ville="paris" data-langue="en" style="--c:var(--vert)">
-          <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 31h15M17 38h9"/></svg></div>
-          <div>
-            <div class="res-meta"><span class="tag tag-publication"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 31h15M17 38h9"/></svg>Publication</span><span class="espace-badge c-psind">PSIND</span></div>
-            <h3><a href="publications.html" data-surligne>DIY print cultures and French punk networks</a></h3>
-            <p data-surligne>Article en anglais sur la circulation des fanzines entre la France et le Royaume-Uni.</p>
-            <p class="infos"><span>Article</span><span>2019</span><span>EN</span></p>
-          </div>
-        </li>
-        <li class="res" data-item data-type="blog" data-espace="blog" data-periode="1970" data-ville="paris" data-langue="fr" style="--c:var(--gris-clair)">
+        <li class="res" data-item data-type="blog" data-espace="blog" data-periode="1970" data-ville="paris" data-langue="fr" data-date="20260930" data-mots="inventaire" style="--c:var(--gris-clair)">
           <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 8h36v25H23l-10 8v-8H6z"/><path d="M13 17h22M13 24h13"/></svg></div>
           <div>
             <div class="res-meta"><span class="tag tag-blog"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 8h36v25H23l-10 8v-8H6z"/><path d="M13 17h22M13 24h13"/></svg>Article du blog</span><span class="espace-badge c-blog">Blog archivesdupunkenfrance</span></div>
-            <h3><a href="blog.html" data-surligne>1977 : les premiers fanzines parisiens, inventaire en cours</a></h3>
-            <p data-surligne>Liste des titres repérés, avec appel aux lecteurs pour compléter l’inventaire.</p>
+            <h3><a href="blog.html" data-surligne="titre">1977&nbsp;: les premiers fanzines parisiens, inventaire en cours</a></h3>
+            <p data-surligne="texte">Liste des titres repérés, avec appel aux lecteurs pour compléter l’inventaire.</p>
             <p class="infos"><span>Blog</span><span>Paris</span><span>1977</span></p>
           </div>
         </li>
-        <li class="res" data-item data-type="archive" data-espace="pind" data-periode="1970" data-ville="mont-de-marsan" data-langue="fr" style="--c:var(--blanc)">
-          <div class="res-vignette" aria-hidden="true"><img src="img/fanzines-70-640.webp" srcset="img/fanzines-70-640.webp 640w, img/fanzines-70-1280.webp 960w" sizes="120px" alt="" width="960" height="720" loading="lazy" decoding="async"></div>
+        <li class="res" data-item data-type="publication" data-espace="psind" data-periode="1970 1980 1990" data-ville="tours" data-langue="fr" data-date="20220601" data-mots="these" style="--c:var(--vert)">
+          <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 31h15M17 38h9"/></svg></div>
           <div>
-            <div class="res-meta"><span class="tag tag-archive"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 9h38v9H5zM9 18v22h30V18M19 26h10"/></svg>Archive</span><span class="espace-badge c-pind">PIND</span></div>
-            <h3><a href="#na" data-surligne>Coupures de presse sur le festival de Mont-de-Marsan (1976-1977)</a></h3>
-            <p data-surligne>Dossier de presse régionale et nationale, constitué par un particulier et prêté pour numérisation.</p>
-            <p class="infos"><span>Nakala</span><span>Mont-de-Marsan</span><span>1976-1977</span></p>
+            <div class="res-meta"><span class="tag tag-publication"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 31h15M17 38h9"/></svg>Publication</span><span class="espace-badge c-psind">PSIND</span></div>
+            <h3><a href="publications.html" data-surligne="titre">Écrire la scène&nbsp;: fanzines et autobiographie collective (1977-1995)</a></h3>
+            <p data-surligne="texte">Thèse de doctorat en histoire&nbsp;: le fanzine comme récit à plusieurs voix.</p>
+            <p class="infos"><span>Thèse</span><span>2022</span></p>
           </div>
         </li>
-        <li class="res" data-item data-type="evenement" data-espace="cc" data-periode="2010" data-ville="bourges" data-langue="fr" style="--c:var(--rose)">
+        <li class="res" data-item data-type="evenement" data-espace="pind" data-periode="2010" data-ville="rennes" data-langue="fr" data-date="20270225" data-mots="exposition" style="--c:var(--rose)">
+          <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="10" width="36" height="31"/><path d="M6 19h36M16 5v9M32 5v9"/><path d="M24 24l2.4 4.6 5 .7-3.7 3.4.9 5-4.6-2.4-4.6 2.4.9-5-3.7-3.4 5-.7z"/></svg></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-evenement"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="10" width="36" height="31"/><path d="M6 19h36M16 5v9M32 5v9"/><path d="M24 24l2.4 4.6 5 .7-3.7 3.4.9 5-4.6-2.4-4.6 2.4.9-5-3.7-3.4 5-.7z"/></svg>Événement</span><span class="espace-badge c-pind">PIND</span></div>
+            <h3><a href="agenda.html" data-surligne="titre">Exposition «&nbsp;Photocopies&nbsp;»&nbsp;: 40 couvertures de fanzines</a></h3>
+            <p data-surligne="texte">Une sélection de couvertures tirées des fonds numérisés.</p>
+            <p class="infos"><span>Du 25 févr. au 30 avr. 2027</span><span>Rennes</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="blog" data-espace="blog" data-periode="1980" data-ville="rennes" data-langue="fr" data-date="20261112" data-mots="inventaire" style="--c:var(--gris-clair)">
+          <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 8h36v25H23l-10 8v-8H6z"/><path d="M13 17h22M13 24h13"/></svg></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-blog"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 8h36v25H23l-10 8v-8H6z"/><path d="M13 17h22M13 24h13"/></svg>Article du blog</span><span class="espace-badge c-blog">Blog archivesdupunkenfrance</span></div>
+            <h3><a href="blog.html" data-surligne="titre">Inventaire&nbsp;: les fanzines rennais du début des années 1980</a></h3>
+            <p data-surligne="texte">Un tableau des titres repérés, de leurs dates et de leurs auteurs quand ils sont connus.</p>
+            <p class="infos"><span>Blog</span><span>Rennes</span><span>1980-1984</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="production" data-espace="pind" data-periode="1970 1980 1990" data-ville="tours" data-langue="fr" data-date="20261101" data-mots="livre ouvrage" style="--c:var(--jaune)">
+          <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="6"/><path d="M12 17c2-3 5-5 8-6"/></svg></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-production"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="6"/><path d="M12 17c2-3 5-5 8-6"/></svg>Production</span><span class="espace-badge c-pind">PIND</span></div>
+            <h3><a href="production.html" data-surligne="titre">Scènes punk en région, 1976-2000</a></h3>
+            <p data-surligne="texte">Ouvrage collectif issu des journées d’étude&nbsp;; un chapitre entier est consacré aux fanzines.</p>
+            <p class="infos"><span>Ouvrage</span><span>2026</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="publication" data-espace="psind" data-periode="1980" data-ville="paris" data-langue="en" data-date="20190601" data-mots="zines" style="--c:var(--vert)">
+          <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 31h15M17 38h9"/></svg></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-publication"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 31h15M17 38h9"/></svg>Publication</span><span class="espace-badge c-psind">PSIND</span></div>
+            <h3><a href="publications.html" data-surligne="titre">DIY print cultures and French punk networks</a></h3>
+            <p data-surligne="texte">Article en anglais sur la circulation des fanzines entre la France et le Royaume-Uni.</p>
+            <p class="infos"><span>Article</span><span>2019</span><span>EN</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="evenement" data-espace="cc" data-periode="2010" data-ville="bourges" data-langue="fr" data-date="20270213" data-mots="fanzines bibliotheque" style="--c:var(--rose)" hidden>
           <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="10" width="36" height="31"/><path d="M6 19h36M16 5v9M32 5v9"/><path d="M24 24l2.4 4.6 5 .7-3.7 3.4.9 5-4.6-2.4-4.6 2.4.9-5-3.7-3.4 5-.7z"/></svg></div>
           <div>
             <div class="res-meta"><span class="tag tag-evenement"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="10" width="36" height="31"/><path d="M6 19h36M16 5v9M32 5v9"/><path d="M24 24l2.4 4.6 5 .7-3.7 3.4.9 5-4.6-2.4-4.6 2.4.9-5-3.7-3.4 5-.7z"/></svg>Événement</span><span class="espace-badge c-cc">Contrecultours</span></div>
-            <h3><a href="agenda.html" data-surligne>Rencontre : fanzinothèques et archives associatives</a></h3>
-            <p data-surligne>Comment les fanzinothèques conservent, cataloguent et prêtent leurs fonds.</p>
+            <h3><a href="agenda.html" data-surligne="titre">Rencontre&nbsp;: fanzinothèques et archives associatives</a></h3>
+            <p data-surligne="texte">Comment les fanzinothèques conservent, cataloguent et prêtent leurs fonds.</p>
             <p class="infos"><span>Sam. 13 févr. 2027</span><span>Bourges</span></p>
           </div>
         </li>
-        <li class="res" data-item data-type="production" data-espace="cc" data-periode="2010" data-ville="lille" data-langue="fr" style="--c:var(--jaune)">
+        <li class="res" data-item data-type="production" data-espace="cc" data-periode="2010" data-ville="lille" data-langue="fr" data-date="20250601" data-mots="radio son" style="--c:var(--jaune)" hidden>
           <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="6"/><path d="M12 17c2-3 5-5 8-6"/></svg></div>
           <div>
             <div class="res-meta"><span class="tag tag-production"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="6"/><path d="M12 17c2-3 5-5 8-6"/></svg>Production</span><span class="espace-badge c-cc">Contrecultours</span></div>
-            <h3><a href="#na" data-surligne>Podcast : « Contre-cultures en régions », épisode 2</a></h3>
-            <p data-surligne>Entretiens enregistrés pendant les rencontres, avec des auteurs de fanzines.</p>
+            <h3><a href="#na" data-surligne="titre">Podcast&nbsp;: «&nbsp;Contre-cultures en régions&nbsp;», épisode 2</a></h3>
+            <p data-surligne="texte">Entretiens enregistrés pendant les rencontres, avec des auteurs de fanzines.</p>
             <p class="infos"><span>Podcast</span><span>2025</span></p>
           </div>
         </li>
-        <li class="res" data-item data-type="archive" data-espace="cc" data-periode="1980" data-ville="lille" data-langue="en" style="--c:var(--blanc)">
-          <div class="res-vignette" aria-hidden="true"><img src="img/zines-640.webp" srcset="img/zines-640.webp 640w, img/zines-1280.webp 960w" sizes="120px" alt="" width="960" height="720" loading="lazy" decoding="async"></div>
+        <li class="res" data-item data-type="archive" data-espace="cc" data-periode="1980" data-ville="lille" data-langue="en" data-date="19880701" data-mots="flyers festival" style="--c:var(--blanc)" hidden>
+          <div class="res-vignette" aria-hidden="true"><picture><source type="image/avif" srcset="img/zines-320.avif 320w, img/zines-640.avif 640w, img/zines-1280.avif 960w" sizes="120px"><img src="img/zines-640.webp" srcset="img/zines-320.webp 320w, img/zines-640.webp 640w, img/zines-1280.webp 960w" sizes="120px" alt="" width="960" height="720" loading="lazy" decoding="async"></picture></div>
           <div>
             <div class="res-meta"><span class="tag tag-archive"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 9h38v9H5zM9 18v22h30V18M19 26h10"/></svg>Archive</span><span class="espace-badge c-cc">Contrecultours</span></div>
-            <h3><a href="#na" data-surligne>Flyer bilingue d’un festival transfrontalier (1988)</a></h3>
-            <p data-surligne>Flyer photocopié français / anglais, distribué dans les fanzines de la région.</p>
+            <h3><a href="#na" data-surligne="titre">Flyer bilingue d’un festival transfrontalier (1988)</a></h3>
+            <p data-surligne="texte">Flyer photocopié en français et en anglais, distribué dans les fanzines de la région.</p>
             <p class="infos"><span>Nakala</span><span>Lille</span><span>1988</span></p>
           </div>
         </li>
+        <li class="res" data-item data-type="evenement" data-espace="pind" data-periode="2010" data-ville="lyon" data-langue="fr" data-date="20270415" data-mots="genre rencontre" style="--c:var(--rose)" hidden>
+          <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="10" width="36" height="31"/><path d="M6 19h36M16 5v9M32 5v9"/><path d="M24 24l2.4 4.6 5 .7-3.7 3.4.9 5-4.6-2.4-4.6 2.4.9-5-3.7-3.4 5-.7z"/></svg></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-evenement"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="10" width="36" height="31"/><path d="M6 19h36M16 5v9M32 5v9"/><path d="M24 24l2.4 4.6 5 .7-3.7 3.4.9 5-4.6-2.4-4.6 2.4.9-5-3.7-3.4 5-.7z"/></svg>Événement</span><span class="espace-badge c-pind">PIND</span></div>
+            <h3><a href="agenda.html" data-surligne="titre">Table ronde&nbsp;: femmes dans la scène punk française</a></h3>
+            <p data-surligne="texte">Musiciennes, organisatrices, photographes et autrices de fanzines.</p>
+            <p class="infos"><span>Jeu. 15 avr. 2027</span><span>Lyon</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="archive" data-espace="cc" data-periode="1990" data-ville="bordeaux" data-langue="fr" data-date="19940315" data-mots="affiches serigraphie concert" style="--c:var(--blanc)" hidden>
+          <div class="res-vignette" aria-hidden="true"><picture><source type="image/avif" srcset="img/pogo-couleurs-320.avif 320w, img/pogo-couleurs-640.avif 640w, img/pogo-couleurs-1280.avif 800w" sizes="120px"><img src="img/pogo-couleurs-640.webp" srcset="img/pogo-couleurs-320.webp 320w, img/pogo-couleurs-640.webp 640w, img/pogo-couleurs-1280.webp 800w" sizes="120px" alt="" width="800" height="800" loading="lazy" decoding="async"></picture></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-archive"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 9h38v9H5zM9 18v22h30V18M19 26h10"/></svg>Archive</span><span class="espace-badge c-cc">Contrecultours</span></div>
+            <h3><a href="#na" data-surligne="titre">Affiche de concert d’une salle associative (1994)</a></h3>
+            <p data-surligne="texte">Sérigraphie deux couleurs, annonçant trois groupes locaux&nbsp;; tampon de la salle au dos.</p>
+            <p class="infos"><span>Nakala</span><span>Bordeaux</span><span>1994</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="archive" data-espace="pind" data-periode="1970" data-ville="mont-de-marsan" data-langue="fr" data-date="19760821" data-mots="presse festival" style="--c:var(--blanc)" hidden>
+          <div class="res-vignette" aria-hidden="true"><picture><source type="image/avif" srcset="img/fanzines-70-320.avif 320w, img/fanzines-70-640.avif 640w, img/fanzines-70-1280.avif 960w" sizes="120px"><img src="img/fanzines-70-640.webp" srcset="img/fanzines-70-320.webp 320w, img/fanzines-70-640.webp 640w, img/fanzines-70-1280.webp 960w" sizes="120px" alt="" width="960" height="720" loading="lazy" decoding="async"></picture></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-archive"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 9h38v9H5zM9 18v22h30V18M19 26h10"/></svg>Archive</span><span class="espace-badge c-pind">PIND</span></div>
+            <h3><a href="#na" data-surligne="titre">Coupures de presse sur le festival de Mont-de-Marsan (1976-1977)</a></h3>
+            <p data-surligne="texte">Dossier de presse régionale et nationale, constitué par un particulier et prêté pour numérisation.</p>
+            <p class="infos"><span>Nakala</span><span>Mont-de-Marsan</span><span>1976-1977</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="archive" data-espace="pind" data-periode="1980" data-ville="tours" data-langue="fr" data-date="19850401" data-mots="affiches concert" style="--c:var(--blanc)" hidden>
+          <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 9h38v9H5zM9 18v22h30V18M19 26h10"/></svg></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-archive"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 9h38v9H5zM9 18v22h30V18M19 26h10"/></svg>Archive</span><span class="espace-badge c-pind">PIND</span></div>
+            <h3><a href="#na" data-surligne="titre">Affiches de concerts d’une salle des fêtes, saison 1985</a></h3>
+            <p data-surligne="texte">Neuf affiches sérigraphiées retrouvées dans un grenier et prêtées pour numérisation.</p>
+            <p class="infos"><span>Nakala</span><span>Tours</span><span>1985</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="archive" data-espace="cc" data-periode="1980" data-ville="rennes" data-langue="fr" data-date="19830901" data-mots="radio emission" style="--c:var(--blanc)" hidden>
+          <div class="res-vignette" aria-hidden="true"><picture><source type="image/avif" srcset="img/cassettes-320.avif 320w, img/cassettes-640.avif 640w, img/cassettes-1280.avif 960w" sizes="120px"><img src="img/cassettes-640.webp" srcset="img/cassettes-320.webp 320w, img/cassettes-640.webp 640w, img/cassettes-1280.webp 960w" sizes="120px" alt="" width="960" height="1172" loading="lazy" decoding="async"></picture></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-archive"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 9h38v9H5zM9 18v22h30V18M19 26h10"/></svg>Archive</span><span class="espace-badge c-cc">Contrecultours</span></div>
+            <h3><a href="#na" data-surligne="titre">Grille de programmes d’une radio libre (1983)</a></h3>
+            <p data-surligne="texte">Grille hebdomadaire annotée par un ancien animateur, avec ses émissions rock et punk.</p>
+            <p class="infos"><span>Nakala</span><span>Rennes</span><span>1983</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="archive" data-espace="cc" data-periode="1990" data-ville="paris" data-langue="fr" data-date="19910601" data-mots="cassette son label" style="--c:var(--blanc)" hidden>
+          <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 9h38v9H5zM9 18v22h30V18M19 26h10"/></svg></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-archive"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 9h38v9H5zM9 18v22h30V18M19 26h10"/></svg>Archive</span><span class="espace-badge c-cc">Contrecultours</span></div>
+            <h3><a href="#na" data-surligne="titre">Cassettes de démos et compilations</a></h3>
+            <p data-surligne="texte">Une trentaine de cassettes autoproduites aux jaquettes photocopiées, numérisées face A et face B.</p>
+            <p class="infos"><span>Nakala</span><span>Paris</span><span>années 1990</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="publication" data-espace="psind" data-periode="1980" data-ville="tours" data-langue="fr" data-date="20230501" data-mots="concert salle" style="--c:var(--vert)" hidden>
+          <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 31h15M17 38h9"/></svg></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-publication"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 31h15M17 38h9"/></svg>Publication</span><span class="espace-badge c-psind">PSIND</span></div>
+            <h3><a href="publications.html" data-surligne="titre">Les salles des fêtes, scènes oubliées du rock alternatif</a></h3>
+            <p data-surligne="texte">Chapitre d’ouvrage sur les concerts organisés par les comités des fêtes.</p>
+            <p class="infos"><span>Chapitre</span><span>2023</span><span>Texte intégral</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="publication" data-espace="psind" data-periode="1980" data-ville="paris" data-langue="fr" data-date="20210601" data-mots="radio son" style="--c:var(--vert)" hidden>
+          <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 31h15M17 38h9"/></svg></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-publication"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 31h15M17 38h9"/></svg>Publication</span><span class="espace-badge c-psind">PSIND</span></div>
+            <h3><a href="publications.html" data-surligne="titre">Radios libres et scènes musicales&nbsp;: une écoute des archives sonores</a></h3>
+            <p data-surligne="texte">Article sur les enregistrements d’émissions conservés par les auditeurs.</p>
+            <p class="infos"><span>Article</span><span>2021</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="publication" data-espace="psind" data-periode="2010" data-ville="lyon" data-langue="en" data-date="20250601" data-mots="archives participatives" style="--c:var(--vert)" hidden>
+          <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 31h15M17 38h9"/></svg></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-publication"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 31h15M17 38h9"/></svg>Publication</span><span class="espace-badge c-psind">PSIND</span></div>
+            <h3><a href="publications.html" data-surligne="titre">Collecting punk memories: participatory archives in France</a></h3>
+            <p data-surligne="texte">Article en anglais sur la collecte participative d’archives auprès des acteurs de la scène.</p>
+            <p class="infos"><span>Article</span><span>2025</span><span>EN</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="evenement" data-espace="pind" data-periode="2010" data-ville="rennes" data-langue="fr" data-date="20270318" data-mots="journee etude rural" style="--c:var(--rose)" hidden>
+          <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="10" width="36" height="31"/><path d="M6 19h36M16 5v9M32 5v9"/><path d="M24 24l2.4 4.6 5 .7-3.7 3.4.9 5-4.6-2.4-4.6 2.4.9-5-3.7-3.4 5-.7z"/></svg></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-evenement"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="10" width="36" height="31"/><path d="M6 19h36M16 5v9M32 5v9"/><path d="M24 24l2.4 4.6 5 .7-3.7 3.4.9 5-4.6-2.4-4.6 2.4.9-5-3.7-3.4 5-.7z"/></svg>Événement</span><span class="espace-badge c-pind">PIND</span></div>
+            <h3><a href="agenda.html" data-surligne="titre">Journée d’étude «&nbsp;Scènes punk et territoires ruraux&nbsp;»</a></h3>
+            <p data-surligne="texte">Salles des fêtes, cafés, maisons des jeunes&nbsp;: la scène hors des grandes villes.</p>
+            <p class="infos"><span>Jeu. 18 mars 2027</span><span>Rennes</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="evenement" data-espace="cc" data-periode="2010" data-ville="tours" data-langue="fr" data-date="20270327" data-mots="radio son" style="--c:var(--rose)" hidden>
+          <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="10" width="36" height="31"/><path d="M6 19h36M16 5v9M32 5v9"/><path d="M24 24l2.4 4.6 5 .7-3.7 3.4.9 5-4.6-2.4-4.6 2.4.9-5-3.7-3.4 5-.7z"/></svg></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-evenement"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="10" width="36" height="31"/><path d="M6 19h36M16 5v9M32 5v9"/><path d="M24 24l2.4 4.6 5 .7-3.7 3.4.9 5-4.6-2.4-4.6 2.4.9-5-3.7-3.4 5-.7z"/></svg>Événement</span><span class="espace-badge c-cc">Contrecultours</span></div>
+            <h3><a href="agenda.html" data-surligne="titre">Rencontre&nbsp;: radios libres, écouter les archives</a></h3>
+            <p data-surligne="texte">Séance d’écoute commentée d’enregistrements des années 1980.</p>
+            <p class="infos"><span>Sam. 27 mars 2027</span><span>Tours</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="production" data-espace="pind" data-periode="1980" data-ville="tours" data-langue="fr" data-date="20250901" data-mots="radio emission" style="--c:var(--jaune)" hidden>
+          <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="6"/><path d="M12 17c2-3 5-5 8-6"/></svg></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-production"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="6"/><path d="M12 17c2-3 5-5 8-6"/></svg>Production</span><span class="espace-badge c-pind">PIND</span></div>
+            <h3><a href="#na" data-surligne="titre">Série radio&nbsp;: les scènes punk en région, 6 épisodes</a></h3>
+            <p data-surligne="texte">Entretiens et archives sonores, diffusés sur une radio associative.</p>
+            <p class="infos"><span>Radio</span><span>2025</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="production" data-espace="cc" data-periode="1980" data-ville="bordeaux" data-langue="fr" data-date="20260301" data-mots="film concert" style="--c:var(--jaune)" hidden>
+          <div class="res-vignette" aria-hidden="true"><picture><source type="image/avif" srcset="img/slam-320.avif 320w, img/slam-640.avif 640w, img/slam-1280.avif 1280w" sizes="120px"><img src="img/slam-640.webp" srcset="img/slam-320.webp 320w, img/slam-640.webp 640w, img/slam-1280.webp 1280w" sizes="120px" alt="" width="1280" height="853" loading="lazy" decoding="async"></picture></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-production"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="6"/><path d="M12 17c2-3 5-5 8-6"/></svg>Production</span><span class="espace-badge c-cc">Contrecultours</span></div>
+            <h3><a href="#na" data-surligne="titre">Documentaire&nbsp;: la nuit des salles associatives</a></h3>
+            <p data-surligne="texte">Film de 38 minutes construit à partir de photos et de témoignages.</p>
+            <p class="infos"><span>Film</span><span>2026</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="blog" data-espace="blog" data-periode="1980" data-ville="paris" data-langue="fr" data-date="20261105" data-mots="cassette label son" style="--c:var(--gris-clair)" hidden>
+          <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 8h36v25H23l-10 8v-8H6z"/><path d="M13 17h22M13 24h13"/></svg></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-blog"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 8h36v25H23l-10 8v-8H6z"/><path d="M13 17h22M13 24h13"/></svg>Article du blog</span><span class="espace-badge c-blog">Blog archivesdupunkenfrance</span></div>
+            <h3><a href="blog.html" data-surligne="titre">Une cassette compilation d’un label DIY, face A et face B</a></h3>
+            <p data-surligne="texte">Scans de la jaquette, liste des morceaux et souvenirs du label qui l’a éditée.</p>
+            <p class="infos"><span>Blog</span><span>Cassettes</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="blog" data-espace="blog" data-periode="1990" data-ville="lille" data-langue="fr" data-date="20260923" data-mots="flyers" style="--c:var(--gris-clair)" hidden>
+          <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 8h36v25H23l-10 8v-8H6z"/><path d="M13 17h22M13 24h13"/></svg></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-blog"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 8h36v25H23l-10 8v-8H6z"/><path d="M13 17h22M13 24h13"/></svg>Article du blog</span><span class="espace-badge c-blog">Blog archivesdupunkenfrance</span></div>
+            <h3><a href="blog.html" data-surligne="titre">Flyers photocopiés d’un festival de quartier, 1991</a></h3>
+            <p data-surligne="texte">Huit flyers recto verso, dessinés à la main et tirés à la photocopieuse.</p>
+            <p class="infos"><span>Blog</span><span>Lille</span><span>1991</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="blog" data-espace="blog" data-periode="1970 1980 1990" data-ville="bordeaux" data-langue="fr" data-date="20261014" data-mots="concert billet" style="--c:var(--gris-clair)" hidden>
+          <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 8h36v25H23l-10 8v-8H6z"/><path d="M13 17h22M13 24h13"/></svg></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-blog"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 8h36v25H23l-10 8v-8H6z"/><path d="M13 17h22M13 24h13"/></svg>Article du blog</span><span class="espace-badge c-blog">Blog archivesdupunkenfrance</span></div>
+            <h3><a href="blog.html" data-surligne="titre">Billets de concerts&nbsp;: petite typologie, 1977-1995</a></h3>
+            <p data-surligne="texte">Billets imprimés, tamponnés ou faits main&nbsp;: ce qu’ils disent des lieux et des prix.</p>
+            <p class="infos"><span>Blog</span><span>1977-1995</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="archive" data-espace="pind" data-periode="1980" data-ville="lyon" data-langue="fr" data-date="19840301" data-mots="photo concert" style="--c:var(--blanc)" hidden>
+          <div class="res-vignette" aria-hidden="true"><picture><source type="image/avif" srcset="img/chanteuse-foule-320.avif 320w, img/chanteuse-foule-640.avif 640w, img/chanteuse-foule-1280.avif 1280w" sizes="120px"><img src="img/chanteuse-foule-640.webp" srcset="img/chanteuse-foule-320.webp 320w, img/chanteuse-foule-640.webp 640w, img/chanteuse-foule-1280.webp 1280w" sizes="120px" alt="" width="1280" height="853" loading="lazy" decoding="async"></picture></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-archive"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 9h38v9H5zM9 18v22h30V18M19 26h10"/></svg>Archive</span><span class="espace-badge c-pind">PIND</span></div>
+            <h3><a href="#na" data-surligne="titre">Photos de concert dans une maison des jeunes (1984)</a></h3>
+            <p data-surligne="texte">Planche-contact de douze vues, prêtée par le photographe.</p>
+            <p class="infos"><span>Nakala</span><span>Lyon</span><span>1984</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="archive" data-espace="pind" data-periode="2000" data-ville="paris" data-langue="fr" data-date="20030601" data-mots="web forum internet" style="--c:var(--blanc)" hidden>
+          <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 9h38v9H5zM9 18v22h30V18M19 26h10"/></svg></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-archive"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 9h38v9H5zM9 18v22h30V18M19 26h10"/></svg>Archive</span><span class="espace-badge c-pind">PIND</span></div>
+            <h3><a href="#na" data-surligne="titre">Forum d’une scène locale, archive web (2003)</a></h3>
+            <p data-surligne="texte">Capture des fils de discussion d’un forum consacré aux concerts d’une ville.</p>
+            <p class="infos"><span>Nakala</span><span>Paris</span><span>2003</span></p>
+          </div>
+        </li>
+        <li class="res" data-item data-type="publication" data-espace="psind" data-periode="2000" data-ville="paris" data-langue="fr" data-date="20200601" data-mots="genre" style="--c:var(--vert)" hidden>
+          <div class="res-vignette" aria-hidden="true"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 31h15M17 38h9"/></svg></div>
+          <div>
+            <div class="res-meta"><span class="tag tag-publication"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 4h18l9 9v31H11z"/><path d="M29 4v9h9M17 24h15M17 31h15M17 38h9"/></svg>Publication</span><span class="espace-badge c-psind">PSIND</span></div>
+            <h3><a href="publications.html" data-surligne="titre">Genre et pratiques scéniques dans le punk français</a></h3>
+            <p data-surligne="texte">Chapitre sur la place des femmes et des minorités de genre sur scène.</p>
+            <p class="infos"><span>Chapitre</span><span>2020</span><span>Texte intégral</span></p>
+          </div>
+        </li>
         </ul>
-        <div class="vide" id="vide" hidden><p><strong>Aucun résultat sur cette page avec ces filtres.</strong></p><p style="margin:0">Retirez un filtre ou élargissez la période.</p></div>
-        <nav aria-label="Pagination des résultats"><ul class="pagination">
-          <li><span aria-current="page">1</span></li><li><a href="#na">2</a></li><li><a href="#na">3</a></li><li><span class="ellipse" aria-hidden="true">…</span></li><li><a href="#na">21</a></li><li><a href="#na">Suivant</a></li>
-        </ul></nav>
-        <p class="encadre-note" style="margin-top:28px">Démonstration : les filtres s’appliquent aux douze résultats de cette page et le compteur est recalculé à partir des effectifs d’exemple. Dans la plateforme, la recherche interroge les espaces, Nakala et le blog.</p>
+        <div class="vide" id="vide" hidden>
+          <h2>Aucun résultat avec ces critères</h2>
+          <p>Les filtres actifs sont peut-être trop nombreux. Retirez-en un&nbsp;:</p>
+          <ul data-suggestions></ul>
+          <p style="margin:0">Ou essayez une autre piste&nbsp;: <a href="recherche.html?q=affiches">affiches</a>, <a href="recherche.html?q=radio">radio</a>, <a href="recherche.html?q=cassette">cassettes</a>, <a href="recherche.html?q=Rennes">Rennes</a>, ou <a href="blog.html">les 18 432 articles du blog</a>.</p>
+        </div>
+        <button class="btn btn-blanc voir-plus" id="voir-plus" type="button"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 9v30M9 24h30"/></svg><span>Afficher 4 résultats de plus</span></button>
+        <p class="encadre-note" style="margin-top:28px">Jeu de démonstration&nbsp;: 32 notices fictives réparties dans les quatre espaces. Recherche, facettes, compteurs, tri et surlignage sont calculés en direct dans le navigateur. Dans la plateforme, la même interface interroge l’index commun (espaces, Nakala et blog).</p>
       </div>
     </div>
   </div>
 </section>
 </main>
 <footer class="pied">
-  <div class="onde" aria-hidden="true"></div>
+  <div class="onde-bloc">
+  <div class="onde" aria-hidden="true"><div class="onde-piste"><i class="og og1"></i><i class="og og2"></i><i class="og og3"></i><i class="og og4"></i><i class="og og5"></i><i class="og og6"></i></div></div>
+  <button class="onde-pause" type="button" hidden data-pause="Pause" data-lecture="Lecture" data-lbl-pause="Mettre en pause l’animation" data-lbl-lecture="Relancer la lecture de l’animation" aria-label="Mettre en pause l’animation"><svg class="ico i-pause" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M16 9v30M32 9v30"/></svg><svg class="ico i-lecture" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M13 8v32l27-16z"/></svg><span>Pause</span></button>
+</div>
   <div class="wrap">
     <div class="pied-grille">
       <div>
         <a class="logo" href="portail.html"><span class="logo-mot">PIND</span><span class="logo-tld">.fr</span><span class="sr-only">, accueil</span></a>
-        <p class="doux" style="margin-top:22px;max-width:36ch">Plateforme fédératrice des programmes de recherche sur la scène punk et les contre-cultures en France, portée par le CESR (Université de Tours).</p>
+        <p class="doux pied-intro">Plateforme fédératrice des programmes de recherche sur la scène punk et les contre-cultures en France, portée par le CESR (Université de Tours).</p>
       </div>
       <div><h2>Espaces</h2><ul><li><a href="pind.html">PIND</a></li><li><a href="contrecultours.html">Contrecultours</a></li><li><a href="publications.html">PSIND</a></li><li><a href="#na">SMAK (bientôt)</a></li></ul></div>
       <div><h2>Ressources</h2><ul><li><a href="recherche.html">Recherche</a></li><li><a href="archive-nakala.html">Archives sur Nakala</a></li><li><a href="blog.html">Blog archivesdupunkenfrance</a></li><li><a href="agenda.html">Agenda</a></li><li><a href="production.html">Productions</a></li></ul></div>
-      <div><h2>Le projet</h2><ul><li><a href="#na">À propos</a></li><li><a href="contact.html?sujet=archives#archives">Confier des archives</a></li><li><a href="contact.html">Contact</a></li><li><a href="#na">Lettre d’information</a></li></ul></div>
-      <div><h2>Informations</h2><ul><li><a href="#na">Accessibilité : partiellement conforme</a></li><li><a href="#na">Mentions légales</a></li><li><a href="#na">Données personnelles</a></li><li><a href="#na">Plan du site</a></li></ul></div>
+      <div><h2>Le projet</h2><ul><li><a href="#na">À propos</a></li><li><a href="contact.html?sujet=archives#archives">Confier des archives</a></li><li><a href="contact.html">Contact</a></li><li><a href="#na">Lettre d’information</a></li><li><a href="guide-de-style.html">Guide de style</a></li></ul></div>
+      <div><h2>Informations</h2><ul><li><a href="accessibilite.html">Accessibilité : audit en cours</a></li><li><a href="ecoconception.html">Écoconception</a></li><li><a href="#na">Mentions légales</a></li><li><a href="#na">Données personnelles</a></li><li><a href="#na">Plan du site</a></li></ul></div>
     </div>
     <div class="pied-bas">
-      <p style="margin:0">Maquette de démonstration, réalisée pour la consultation 2026-080.</p>
-      <details class="credits"><summary>Crédits photographiques</summary><ul style="list-style:disc;padding-left:20px;margin-top:8px;display:grid;gap:4px"><li>[][tatu], <a href="https://commons.wikimedia.org/wiki/File:Moshpit2.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.fr">CC BY 2.0</a>, recadrée et passée en noir et blanc</li><li>Jake (Manchester), <a href="https://commons.wikimedia.org/wiki/File:1970s_fanzines_(21224199545).jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.fr">CC BY 2.0</a>, recadrée et passée en noir et blanc</li><li>Dgnews, <a href="https://commons.wikimedia.org/wiki/File:A_Selection_of_UK_Punk_Fanzines.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.fr">CC0</a>, recadrée et passée en bichromie</li><li>Burn_the_asylum, <a href="https://commons.wikimedia.org/wiki/File:UK_and_US_zines.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr">CC BY-SA 3.0</a>, recadrée et passée en noir et blanc</li></ul></details>
+      <p>Maquette de démonstration, réalisée pour la consultation 2026-080.</p>
+      <p class="poids" id="poids-page"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M9 39C9 18 22 8 41 7c0 20-11 33-32 32z"/><path d="M9 39 27 21"/></svg><span>Poids de cette page&nbsp;: <strong data-poids>calcul en cours…</strong></span> <a href="ecoconception.html">Comment c’est mesuré</a></p>
+      <details class="credits"><summary>Crédits photographiques</summary><ul><li>Xi WEG, <a href="https://commons.wikimedia.org/wiki/File:Duchess_Says_-_Less_Playboy_is_More_Cowboy_5_-_Le_Confort_Moderne,_Poitiers_(2014-05-29_02.06.04_by_Xi_WEG).jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.fr">CC BY 2.0</a>, recadrée et passée en noir et blanc</li><li>Tyler Savitski, <a href="https://commons.wikimedia.org/wiki/File:Girl_Crowdsurfing_at_Rock_Concert.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr">CC BY-SA 4.0</a>, recadrée et passée en bichromie</li><li>[][tatu], <a href="https://commons.wikimedia.org/wiki/File:Moshpit2.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.fr">CC BY 2.0</a>, recadrée et passée en noir et blanc</li><li>Jake (Manchester), <a href="https://commons.wikimedia.org/wiki/File:1970s_fanzines_(21224199545).jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.fr">CC BY 2.0</a>, recadrée et passée en noir et blanc</li><li>Dgnews, <a href="https://commons.wikimedia.org/wiki/File:A_Selection_of_UK_Punk_Fanzines.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.fr">CC0</a>, recadrée et passée en bichromie</li><li>Burn_the_asylum, <a href="https://commons.wikimedia.org/wiki/File:UK_and_US_zines.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr">CC BY-SA 3.0</a>, recadrée et passée en noir et blanc</li><li>Hmvh, <a href="https://commons.wikimedia.org/wiki/File:Heap_of_tapes.jpg">Wikimedia Commons</a>, <a href="https://commons.wikimedia.org/wiki/Commons:Public_domain">domaine public</a>, recadrée et passée en bichromie</li></ul></details>
     </div>
   </div>
 </footer>
+<script type="application/json" id="annotations">[{"cible":"#form-q","titre":"Une requête modifiable sans recharger","texte":"La recherche porte sur le titre, le résumé et les mots-clés, sans tenir compte des accents ni des majuscules. L’adresse de la page garde la requête et les filtres : on peut la partager.","besoin":"Recherche transversale sur les 4 espaces.","criteres":["Architecture"]},{"cible":"#filtres","titre":"Des facettes avec compteurs","texte":"Espace, type, période, ville, langue. Chaque compteur dit combien de résultats on obtiendrait en cochant la valeur, compte tenu des autres filtres. Chaque groupe est un champ avec sa légende, utilisable au clavier.","besoin":"Filtres par espace, type, période, ville et langue.","criteres":["Architecture","RGAA 11 : groupes de champs"]},{"cible":".resultats-tete","titre":"Le nombre de résultats est annoncé","texte":"Le compteur change à chaque filtre et une zone de statut l’annonce aux lecteurs d’écran, sans déplacer le focus. Le tri (pertinence, date, titre) réordonne réellement la liste.","besoin":"","criteres":["RGAA 7.5 : messages de statut","Architecture"]},{"cible":"#puces","titre":"Les filtres actifs se retirent en un geste","texte":"Chaque filtre actif devient une étiquette. Le libellé lu par les lecteurs d’écran est explicite : « Retirer le filtre : PIND ».","besoin":"","criteres":["Ergonomie","RGAA 6 et 11 : libellés explicites"]},{"cible":".res-liste","titre":"Des résultats de types mélangés","texte":"Archive, événement, publication, production, article de blog : chaque type a sa couleur, son picto et son étiquette texte, et l’espace d’origine est rappelé. Les mots cherchés sont surlignés.","besoin":"","criteres":["Pistes graphiques","RGAA 3.1"]},{"cible":"#voir-plus","titre":"Afficher plus, à la demande","texte":"Dix résultats d’abord, dix de plus sur demande : moins d’images chargées pour rien. Le focus va sur le premier nouveau résultat.","besoin":"","criteres":["Écoconception","RGAA 12 : navigation"]}]</script>
 <script src="js/site.js" defer></script>
 </body>
 </html>
