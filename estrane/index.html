@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Estrane</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Cpath d=%27M67.94 82.36A37 37 0 1 1 86.91 47.42C87.40 54.40 80.96 58.62 77 56.5C69.08 52.27 60 48.2 50 48.2C39 48.2 23 52.5 16 64.5%27 fill=%27none%27 stroke=%27%230E8C8C%27 stroke-width=%2712%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650&family=Outfit:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -362,6 +363,7 @@ body.mini .sec2 span,body.mini .sec2 i{display:none}body.mini .sec2{height:1px;p
 .sw.off{background:#CCCCCC}.sw.off::after{left:2px}
 .note{padding:10px 16px 14px;font-size:12.5px;color:var(--mut)}
 </style>
+<style>#stip{position:fixed;z-index:200;background:#1A1A1A;color:#fff;font:500 12px Inter;padding:5px 8px;border-radius:7px;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-3px,-50%);transition:opacity .12s,transform .12s;box-shadow:0 4px 12px rgba(0,0,0,.25)}#stip.on{opacity:1;transform:translate(0,-50%)}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="elogo" viewBox="0 0 100 100"><path d="M67.94 82.36A37 37 0 1 1 86.91 47.42C87.40 54.40 80.96 58.62 77 56.5C69.08 52.27 60 48.2 50 48.2C39 48.2 23 52.5 16 64.5" fill="none" stroke="currentColor" stroke-width="12" stroke-linejoin="round"/></symbol><linearGradient id="mzg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FC4BC"/><stop offset="1" stop-color="#0E8C8C"/></linearGradient>
@@ -652,7 +654,7 @@ const PRN=[{n:'Zebra ZD421',poste:'Atelier · expédition',li:'USB',rl:72,ok:1},
 const TPL=[{k:'std',n:'Sanitaire standard',d:'100 × 65 mm, toutes les mentions'},{k:'gms',n:'Grande distribution',d:'Avec code EAN-128 pour les centrales'},{k:'mar',n:'Marché',d:'Petit format, pour la Zebra portable'},{k:'exp',n:'Export',d:'Mentions en anglais et en espagnol'}];
 let tplSel='std',OPT={qr:1,logo:1,ean:0,sig:1};
 
-let online=false,cur='accueil',NAVH=[],pick={};
+let online=false,cur='etiqueter',NAVH=[],pick={};
 
 /* réseau */
 function net(){$('#net').className='pill '+(online?'on':'off');$('#nettx').textContent=online?'En ligne · synchronisé':'Hors ligne · tout fonctionne';$('#mst').textContent=online?'disponible':'fonctionne hors ligne';$('#net').dataset.tip=online?'Cliquer pour simuler une coupure':'Cliquer pour simuler le retour du réseau'}
@@ -885,13 +887,19 @@ $('#pq').addEventListener('input',()=>{mzLook(-2+Math.random()*4,3)});
 mzFill();
 $('#btog').onclick=()=>document.body.classList.toggle('nobibi');$('#phide').onclick=()=>document.body.classList.add('nobibi');
 $('#pnew').onclick=()=>{delete $('#pbody').dataset.talk;intro()};
-$('#mini').onclick=()=>document.body.classList.toggle('mini');
+$('#mini').onclick=()=>{document.body.classList.toggle('mini');stipHide()};
+const stip=document.createElement('div');stip.id='stip';stip.setAttribute('role','tooltip');document.body.appendChild(stip);
+function stipHide(){stip.classList.remove('on')}
+function stipLabel(b){if(b.id==='mini')return document.body.classList.contains('mini')?'Déplier la barre':'';if(b.id==='sopen')return 'Rechercher';if(b.classList.contains('me'))return b.querySelector('b').textContent;const s=b.querySelector('span');return s?s.textContent.trim():''}
+function stipShow(e){const b=e.target.closest&&e.target.closest('.side .ni,.side .search,.side .me,#mini');const mini=document.body.classList.contains('mini')||matchMedia('(max-width:900px)').matches;if(!b||!mini){stipHide();return}const t=stipLabel(b);if(!t){stipHide();return}const r=b.getBoundingClientRect(),side=$('.side').getBoundingClientRect();stip.textContent=t;stip.style.left=(side.right+6)+'px';stip.style.top=(r.top+r.height/2)+'px';stip.classList.add('on')}
+$('.side').addEventListener('mouseover',stipShow);$('.side').addEventListener('focusin',stipShow);
+$('.side').addEventListener('mouseleave',stipHide);$('.side').addEventListener('focusout',stipHide);$('.side').addEventListener('click',stipHide);
 $('#sopen').onclick=()=>{go('trace');setTimeout(()=>$('#tq').focus(),50)};
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#sopen').click()}if(e.key==='Escape')closeM()});
 document.addEventListener('keydown',e=>{const s=e.target.closest&&e.target.closest('.sw');if(s&&(e.key===' '||e.key==='Enter')){e.preventDefault();s.click()}});
 function say(t){const el=$('#toast');el.querySelector('span').textContent=t;el.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>el.classList.remove('on'),2600)}
 
-net();render();go('accueil',false);
+net();render();go('etiqueter',false);
 }
 
 </script>
