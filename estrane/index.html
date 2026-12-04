@@ -652,7 +652,7 @@ const PRN=[{n:'Zebra ZD421',poste:'Atelier · expédition',li:'USB',rl:72,ok:1},
 const TPL=[{k:'std',n:'Sanitaire standard',d:'100 × 65 mm, toutes les mentions'},{k:'gms',n:'Grande distribution',d:'Avec code EAN-128 pour les centrales'},{k:'mar',n:'Marché',d:'Petit format, pour la Zebra portable'},{k:'exp',n:'Export',d:'Mentions en anglais et en espagnol'}];
 let tplSel='std',OPT={qr:1,logo:1,ean:0,sig:1};
 
-let online=false,cur='etiqueter',NAVH=[],pick={};
+let online=false,cur='accueil',NAVH=[],pick={};
 
 /* réseau */
 function net(){$('#net').className='pill '+(online?'on':'off');$('#nettx').textContent=online?'En ligne · synchronisé':'Hors ligne · tout fonctionne';$('#mst').textContent=online?'disponible':'fonctionne hors ligne';$('#net').dataset.tip=online?'Cliquer pour simuler une coupure':'Cliquer pour simuler le retour du réseau'}
@@ -891,7 +891,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 document.addEventListener('keydown',e=>{const s=e.target.closest&&e.target.closest('.sw');if(s&&(e.key===' '||e.key==='Enter')){e.preventDefault();s.click()}});
 function say(t){const el=$('#toast');el.querySelector('span').textContent=t;el.classList.add('on');clearTimeout(say.t);say.t=setTimeout(()=>el.classList.remove('on'),2600)}
 
-net();render();go('etiqueter',false);
+net();render();go('accueil',false);
 }
 
 </script>
