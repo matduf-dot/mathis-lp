@@ -408,7 +408,7 @@
         o.classList.toggle('joue',joue);
         var b=$('.onde-pause',o); b.hidden=false;
         b.setAttribute('aria-label',b.getAttribute(joue?'data-lbl-pause':'data-lbl-lecture'));
-        $('span',b).textContent=b.getAttribute(joue?'data-pause':'data-lecture');
+        b.setAttribute('aria-pressed',String(!joue));
         b.classList.toggle('en-pause',!joue);
       });
     }

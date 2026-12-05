@@ -166,7 +166,7 @@
         <li><a class="btn est-actif" href="#na" tabindex="-1">Contribuer</a><small>Clic</small></li>
         <li><button class="btn" type="button" disabled>Contribuer</button><small>Désactivé</small></li>
       </ul>
-      <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:26px"><a class="btn btn-noir" href="#na">Noir</a><a class="btn btn-rose" href="#na">Rose</a><a class="btn" style="background:var(--vert)" href="#na">Vert PSIND</a><a class="btn btn-contour" href="#na">Contour</a><button class="btn btn-petit" type="button">Petit</button></div>
+      <div class="variantes-btn"><a class="btn btn-noir" href="#na">Noir</a><a class="btn btn-rose" href="#na">Rose</a><a class="btn" style="background:var(--vert)" href="#na">Vert PSIND</a><a class="btn btn-contour" href="#na">Contour</a><button class="btn btn-petit" type="button">Petit</button></div>
       <p class="prose" style="margin-top:26px">Onglets, bascules et pagination&nbsp;:</p>
       <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;background:var(--noir);color:#fff;padding:18px">
         <div class="filtres-onglets" role="group" aria-label="Exemple d’onglets"><button type="button" aria-pressed="true">Tout</button><button type="button" aria-pressed="false">Événements</button><button type="button" aria-pressed="false">Archives</button></div>
@@ -204,8 +204,8 @@
         <div class="champ"><label for="g-mail">Adresse e-mail</label><span class="aide" id="g-mail-aide">Format&nbsp;: nom@exemple.fr</span><input id="g-mail" type="email" aria-describedby="g-mail-aide g-mail-err" aria-invalid="true" value="nom@"><span class="erreur" id="g-mail-err">Indiquez une adresse e-mail valide, par exemple nom@exemple.fr.</span></div>
         <div class="champ"><label for="g-esp" id="g-esp-lbl">Espace concerné</label><div class="liste" data-liste="g-esp"><select id="g-esp" class="liste-natif" tabindex="-1" aria-hidden="true"><option>PIND</option><option>Contrecultours</option><option>PSIND</option><option>SMAK (bientôt)</option></select><div class="liste-cb" id="g-esp-cb" role="combobox" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-controls="g-esp-lb" aria-labelledby="g-esp-lbl"><span class="liste-val">PIND</span><svg class="liste-fleche" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8l8 8 8-8"/></svg></div><ul class="liste-lb" id="g-esp-lb" role="listbox" aria-labelledby="g-esp-lbl" tabindex="-1" hidden></ul></div></div>
         <div class="champ"><label for="g-date">Date de l’événement</label><input id="g-date" type="date" value="2027-01-21"></div>
-        <fieldset class="champ"><legend>Type de documents</legend><label class="case"><input type="checkbox" checked>Fanzines</label><label class="case"><input type="checkbox">Affiches</label><label class="case"><input type="checkbox" disabled>Vidéos (désactivé)</label></fieldset>
-        <fieldset class="champ"><legend>Format de citation</legend><label class="case"><input type="radio" name="g-fmt" checked>APA</label><label class="case"><input type="radio" name="g-fmt">BibTeX</label><label class="case"><input type="radio" name="g-fmt">RIS</label></fieldset>
+        <fieldset class="champ"><legend>Type de documents</legend><label class="case"><input type="checkbox" checked>Fanzines</label><label class="case"><input type="checkbox">Affiches</label><label class="case"><input type="checkbox" disabled>Vidéos (bientôt)</label></fieldset>
+        <fieldset class="champ"><legend>Format de citation</legend><label class="case"><input type="radio" name="g-fmt" checked>APA</label><label class="case"><input type="radio" name="g-fmt">BibTeX</label><label class="case"><input type="radio" name="g-fmt">RIS</label><label class="case"><input type="radio" name="g-fmt" disabled>EndNote (bientôt)</label></fieldset>
         <div class="champ"><label for="g-off">Identifiant Nakala</label><input id="g-off" type="text" value="10.34847/nkl.exemple" disabled></div>
       </form>
       <p class="prose" style="margin-top:26px">États de la liste déroulante&nbsp;:</p>
@@ -228,7 +228,7 @@
       <p class="prose">L’onde reprend celle de pind.univ-tours.fr&nbsp;: un trait rose de 1 px tous les 5 px, centré, amplitude alternée par groupes de 18 traits. Elle est sous le haut de page du portail et des espaces, et en pied de chaque page. Défilement continu (boucle de 360 px sans saut) et pulsation décalée des traits, animés uniquement en <code class="code">transform</code>. Les autres effets de leur site sont repris de la même façon&nbsp;: glitch du titre (une rafale de 4 s au chargement, rejouée au survol, un seul par écran), clin d’œil, têtes qui secouent, pictos qui tournent, cadres qui se dessinent. Bouton visible «&nbsp;Mettre en pause l’animation&nbsp;» (RGAA 13.8), arrêt automatique hors de l’écran et quand l’onglet est caché, pause d’office si le système demande de réduire les animations. La bande elle-même est masquée aux lecteurs d’écran.</p>
       <div class="demo-zone"><div class="onde-bloc">
   <div class="onde" aria-hidden="true"><div class="onde-piste"><i class="og og1"></i><i class="og og2"></i><i class="og og3"></i><i class="og og4"></i><i class="og og5"></i><i class="og og6"></i></div></div>
-  <button class="onde-pause" type="button" hidden data-pause="Pause" data-lecture="Lecture" data-lbl-pause="Mettre en pause l’animation" data-lbl-lecture="Relancer la lecture de l’animation" aria-label="Mettre en pause l’animation"><svg class="ico i-pause" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M16 9v30M32 9v30"/></svg><svg class="ico i-lecture" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M13 8v32l27-16z"/></svg><span>Pause</span></button>
+  <button class="onde-pause" type="button" hidden data-pause="Pause" data-lecture="Lecture" data-lbl-pause="Mettre en pause l’animation" data-lbl-lecture="Relancer l’animation" aria-label="Mettre en pause l’animation" aria-pressed="false"><svg class="ico i-pause" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M16 9v30M32 9v30"/></svg><svg class="ico i-lecture" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M13 8v32l27-16z"/></svg></button>
 </div></div>
     </div>
   </div>
@@ -237,7 +237,7 @@
 <footer class="pied">
   <div class="onde-bloc">
   <div class="onde" aria-hidden="true"><div class="onde-piste"><i class="og og1"></i><i class="og og2"></i><i class="og og3"></i><i class="og og4"></i><i class="og og5"></i><i class="og og6"></i></div></div>
-  <button class="onde-pause" type="button" hidden data-pause="Pause" data-lecture="Lecture" data-lbl-pause="Mettre en pause l’animation" data-lbl-lecture="Relancer la lecture de l’animation" aria-label="Mettre en pause l’animation"><svg class="ico i-pause" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M16 9v30M32 9v30"/></svg><svg class="ico i-lecture" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M13 8v32l27-16z"/></svg><span>Pause</span></button>
+  <button class="onde-pause" type="button" hidden data-pause="Pause" data-lecture="Lecture" data-lbl-pause="Mettre en pause l’animation" data-lbl-lecture="Relancer l’animation" aria-label="Mettre en pause l’animation" aria-pressed="false"><svg class="ico i-pause" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M16 9v30M32 9v30"/></svg><svg class="ico i-lecture" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M13 8v32l27-16z"/></svg></button>
 </div>
   <div class="wrap">
     <div class="pied-grille">
