@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><title>Auto Casse Thiebault · Accueil · Esquisse</title>
+<style>
+:root{--green:#1d6b45;--green-d:#14512f;--green-l:#e8f2ec;--ink:#1f2428;--grey:#5d666d;--line:#e3e7e5;--bg:#f5f7f6;--blue:#2f97dc;--blue-d:#1f7fc1;--blue-l:#e6f3fc;--white:#fff;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Inter",sans-serif;color:var(--ink);background:var(--white);width:1200px;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Display","Inter",sans-serif;letter-spacing:-.02em;line-height:1.1}
+.wrap{padding:0 48px}
+a{color:inherit;text-decoration:none}
+/* topbar */
+.top{background:var(--ink);color:#d9dee1;font-size:12.5px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:36px}
+.top b{color:#fff;font-weight:600}
+.top .l span{margin-right:26px}
+.top .r span{margin-left:22px}
+/* header */
+header{border-bottom:1px solid var(--line);background:#fff}
+header .wrap{display:flex;align-items:center;height:76px;gap:34px}
+.logo{display:flex;align-items:center;gap:11px}
+.logo .mk{width:40px;height:40px;border-radius:9px;background:var(--green);color:#fff;display:grid;place-items:center;font-family:"Inter Display";font-weight:800;font-size:14px;letter-spacing:.02em}
+.logo .tx{font-family:"Inter Display";font-weight:700;font-size:17px;line-height:1.05;color:var(--ink)}
+.logo .tx small{display:block;font-family:"Inter";font-weight:500;font-size:11px;color:var(--grey);letter-spacing:.04em;text-transform:uppercase;margin-top:3px}
+nav{display:flex;gap:24px;font-weight:500;font-size:14px;flex:1;white-space:nowrap}
+nav a.on{color:var(--green)}
+.hico{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:10px;font-weight:600;font-size:14.5px;padding:11px 18px;border:1px solid transparent}
+.btn.ghost{border-color:var(--line);background:#fff}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.green{background:var(--green);color:#fff}
+.badge{background:var(--blue);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;margin-left:2px}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--bg),#fff);padding:46px 0 34px}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:stretch}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--green);background:var(--green-l);padding:6px 12px;border-radius:99px}
+.hero h1{font-size:44px;font-weight:700;margin:16px 0 12px}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p.sub{font-size:17px;color:var(--grey);max-width:520px}
+.search{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 30px -18px rgba(20,40,30,.35);padding:18px}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs span{font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:9px;color:var(--grey)}
+.tabs span.on{background:var(--ink);color:#fff}
+.srow{display:flex;gap:12px}
+.plate{flex:1;display:flex;height:62px;border:2.5px solid var(--ink);border-radius:9px;overflow:hidden;background:#fff}
+.plate .eu{width:44px;background:#1a47b8;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:7px;font-weight:700;font-size:16px}
+.plate .eu i{display:block;width:20px;height:20px;border-radius:50%;border:2px dotted #f5d200;margin-bottom:5px}
+.plate .num{flex:1;display:flex;align-items:center;justify-content:center;font-family:"Inter Display";font-weight:700;font-size:30px;letter-spacing:.12em;color:#b8bec2}
+.plate .dep{width:44px;background:#1a47b8;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:7px;font-weight:700;font-size:14px}
+.plate .dep i{display:block;width:22px;height:18px;border-radius:4px;background:rgba(255,255,255,.25);margin-bottom:6px}
+.btn.big{height:62px;padding:0 26px;font-size:16px;border-radius:10px}
+.alt{display:flex;flex-direction:column;gap:4px;margin-top:12px;font-size:13px;color:var(--grey)}
+.alt b{color:var(--ink);font-weight:600}
+.trust{display:flex;gap:26px;margin-top:22px}
+.trust div{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--grey);line-height:1.3}
+.trust b{display:block;color:var(--ink);font-size:15px}
+.trust svg{flex:none}
+/* visual placeholder */
+.vis{position:relative;border-radius:18px;overflow:hidden;background:
+ radial-gradient(120% 90% at 80% 10%,#dfe7e3 0%,transparent 60%),
+ repeating-linear-gradient(135deg,#e9eeeb 0 14px,#e3e9e6 14px 28px);border:1px solid var(--line);display:flex;align-items:flex-end}
+.vis .cap{margin:16px;background:rgba(255,255,255,.92);border-radius:10px;padding:10px 13px;font-size:12px;color:var(--grey);line-height:1.4;max-width:88%}
+.vis .cap b{display:block;color:var(--ink);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.vis .ic{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);opacity:.35}
+.hero .vis{min-height:470px}
+.float{position:absolute;top:22px;left:22px;background:#fff;border-radius:12px;padding:11px 14px;box-shadow:0 10px 24px -14px rgba(0,0,0,.4);font-size:12.5px;line-height:1.35}
+.float b{font-size:20px;font-family:"Inter Display";display:block;color:var(--green)}
+/* sections */
+section{padding:56px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px}
+.sh h2{font-size:32px;font-weight:700}
+.sh p{color:var(--grey);margin-top:6px}
+.sh a{font-weight:600;color:var(--blue-d);font-size:14.5px}
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cat{border:1px solid var(--line);border-radius:14px;padding:18px 16px;background:#fff;display:flex;flex-direction:column;gap:12px}
+.cat .pi{width:46px;height:46px;border-radius:11px;background:var(--green-l);display:grid;place-items:center}
+.cat b{font-size:15px}
+.cat span{font-size:12.5px;color:var(--grey)}
+/* steps */
+.how{background:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.step .n{font-family:"Inter Display";font-weight:700;font-size:15px;color:#fff;background:var(--green);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;margin-bottom:14px}
+.step h3{font-size:19px;margin-bottom:6px}
+.step p{color:var(--grey);font-size:14px}
+/* products */
+.prods{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.prod{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.prod .im{height:170px;background:repeating-linear-gradient(135deg,#eef2f0 0 12px,#e8edea 12px 24px);position:relative}
+.prod .im em{position:absolute;left:10px;bottom:10px;font-style:normal;font-size:10.5px;color:var(--grey);background:rgba(255,255,255,.9);padding:3px 7px;border-radius:6px}
+.prod .st{position:absolute;top:10px;left:10px;background:#fff;color:var(--green);font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:99px;border:1px solid var(--green-l)}
+.prod .bd{padding:14px 15px 16px}
+.prod h3{font-family:"Inter";font-size:15px;font-weight:600;letter-spacing:0;line-height:1.3}
+.prod .veh{font-size:12.5px;color:var(--grey);margin:4px 0 10px}
+.prod .seller{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--grey);border-top:1px solid var(--line);padding-top:10px}
+.prod .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.prod .price{font-family:"Inter Display";font-weight:700;font-size:22px}
+.prod .price small{font-family:"Inter";font-size:11px;color:var(--grey);font-weight:500;display:block;margin-top:-2px}
+.add{width:40px;height:40px;border-radius:10px;background:var(--blue);display:grid;place-items:center}
+/* request band */
+.req{background:var(--green);color:#fff;border-radius:22px;padding:36px 40px;display:grid;grid-template-columns:1fr 1.05fr;gap:36px;align-items:center}
+.req h2{font-size:30px}
+.req p{color:#cfe4d8;margin-top:10px}
+.req .form{background:#fff;border-radius:16px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld{border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--grey);font-size:13px}
+.fld small{display:block;font-size:10.5px;color:#8b9399;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.fld b{color:var(--ink);font-weight:500}
+.req .form .btn{grid-column:1/-1;justify-content:center}
+/* vehicles */
+.vehs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.veh-c{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.veh-c .im{height:190px;background:repeating-linear-gradient(135deg,#eef2f0 0 12px,#e8edea 12px 24px);position:relative}
+.veh-c .im em{position:absolute;left:10px;bottom:10px;font-style:normal;font-size:10.5px;color:var(--grey);background:rgba(255,255,255,.9);padding:3px 7px;border-radius:6px}
+.veh-c .bd{padding:15px 16px}
+.veh-c h3{font-family:"Inter";font-size:16px;font-weight:600;letter-spacing:0}
+.tags{display:flex;gap:6px;margin:8px 0 12px;flex-wrap:wrap}
+.tags span{font-size:11.5px;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:3px 8px;color:var(--grey)}
+/* about */
+.about{background:var(--ink);color:#fff}
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.about h2{font-size:34px}
+.about p{color:#b9c1c6;margin:14px 0 22px;font-size:15.5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{border:1px solid #3a4248;border-radius:14px;padding:16px}
+.stat b{font-family:"Inter Display";font-size:30px;display:block;color:#fff}
+.stat span{font-size:12.5px;color:#9aa3a9}
+.about .vis{min-height:400px;background:radial-gradient(120% 90% at 80% 10%,#3a4349 0%,transparent 60%),repeating-linear-gradient(135deg,#2b3236 0 14px,#283034 14px 28px);border-color:#3a4248}
+.about .vis .cap{background:rgba(255,255,255,.94)}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev{border:1px solid var(--line);border-radius:16px;padding:20px}
+.rev .who{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.rev .av{width:34px;height:34px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.ln{height:9px;border-radius:5px;background:#eceff0;margin-bottom:8px}
+.gbadge{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.gbadge b{font-family:"Inter Display";font-size:26px}
+/* casses */
+.casses{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.casse{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+.casse .pin{width:38px;height:38px;border-radius:10px;background:var(--blue-l);display:grid;place-items:center;flex:none}
+.casse b{display:block;font-size:14.5px}
+.casse span{font-size:12.5px;color:var(--grey)}
+footer{background:#161a1d;color:#9aa3a9;font-size:13px;padding:40px 0 30px;margin-top:20px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+footer b{color:#fff;display:block;margin-bottom:10px;font-size:14px}
+footer li{list-style:none;margin-bottom:6px}
+.legal{border-top:1px solid #2a3034;margin-top:28px;padding-top:16px;font-size:12px;grid-column:1/-1;display:flex;justify-content:space-between}
+</style></head>
+<body>
+
+<div class="top"><div class="wrap">
+  <div class="l"><span><b>03 25 71 53 53</b> · des techniciens-vendeurs vous répondent</span><span>Livraison dans toute la France</span></div>
+  <div class="r"><span>Avis clients</span><span>Demande de pièce</span><span>Espace pro</span></div>
+</div></div>
+
+<header><div class="wrap">
+  <div class="logo"><div class="mk">ACT</div><div class="tx">Auto Casse Thiebault<small>Pièces auto d'occasion</small></div></div>
+  <nav><a class="on">Pièces d'occasion</a><a>Véhicules accidentés</a><a>Demande de pièce</a><a>Nos casses</a><a>Contact</a></nav>
+  <div class="hico">
+    <a class="btn ghost" style="padding:11px 13px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f2428" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+    <a class="btn ghost"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f2428" stroke-width="1.8"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>Panier <span class="badge">2</span></a>
+  </div>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1d6b45" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>4 casses réunies, un seul site</span>
+    <h1>La bonne pièce d'occasion,<br>trouvée à partir<br>de <em>votre plaque</em>.</h1>
+    <p class="sub">Saisissez votre immatriculation : on affiche uniquement les pièces compatibles avec votre véhicule, en stock dans nos 4 casses.</p>
+    <div class="search">
+      <div class="tabs"><span class="on">Par plaque</span><span>Marque, modèle, pièce</span><span>Par référence</span></div>
+      <div class="srow">
+        <div class="plate"><div class="eu"><i></i>F</div><div class="num">AB-123-CD</div><div class="dep"><i></i>10</div></div>
+        <a class="btn blue big">Trouver mes pièces<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="alt"><span>Pas votre plaque sous la main ? <b>Choisir marque, modèle et pièce</b></span><span>Garagiste ? <b>Chercher par référence constructeur</b></span></div>
+    </div>
+    <div class="trust">
+      <div><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#e8f2ec"/><path d="M17 9l2.4 5 5.4.6-4 3.7 1.1 5.3L17 21l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z" fill="#1d6b45"/></svg><span><b>823 avis</b>clients Google</span></div>
+      <div><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#e8f2ec"/><circle cx="17" cy="17" r="7" fill="none" stroke="#1d6b45" stroke-width="2"/><path d="M17 13v4l3 2" stroke="#1d6b45" stroke-width="2" fill="none"/></svg><span><b>40 ans</b>d'expérience</span></div>
+      <div><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#e8f2ec"/><path d="M9 13h11v8H9zM20 16h3l2 2.5V21h-5" fill="none" stroke="#1d6b45" stroke-width="2" stroke-linejoin="round"/><circle cx="12.5" cy="22.5" r="1.6" fill="#1d6b45"/><circle cx="21.5" cy="22.5" r="1.6" fill="#1d6b45"/></svg><span><b>Livraison</b>partout en France</span></div>
+    </div>
+  </div>
+  <div class="vis">
+    <div class="float"><b>4 casses</b>un stock commun,<br>une seule commande</div>
+    <svg class="ic" width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#1f2428" stroke-width="1.2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg>
+    <div class="cap"><b>Visuel principal</b>Un technicien en tenue de travail tient une optique de phare dans un entrepôt de pièces étiquetées, lumière naturelle, tons verts et gris, cadrage serré façon reportage.</div>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <div class="sh"><div><h2>Les pièces les plus recherchées</h2><p>Classées comme on les cherche, pas comme on les range.</p></div><a>Toutes les catégories →</a></div>
+  <div class="cats">
+    <div class="cat"><div class="pi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d6b45" stroke-width="1.6" stroke-linejoin="round"><path d="M4 10h3l2-2h6v3h2l1 2h2v5h-2l-1 2H9l-2-2H4z"/><path d="M9 8V6h5v2"/></svg></div><b>Moteur et boîte</b><span>Moteurs, boîtes, turbos</span></div>
+    <div class="cat"><div class="pi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d6b45" stroke-width="1.6" stroke-linejoin="round"><path d="M3 15l2-5 3-3h7l4 3 2 1v4z"/><circle cx="7.5" cy="16" r="2"/><circle cx="17" cy="16" r="2"/></svg></div><b>Carrosserie</b><span>Portes, capots, pare-chocs</span></div>
+    <div class="cat"><div class="pi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d6b45" stroke-width="1.6"><path d="M13 6c4 0 7 2.7 7 6s-3 6-7 6H9V6z"/><path d="M5 9h3M4 12h4M5 15h3"/></svg></div><b>Optiques et feux</b><span>Phares, feux arrière</span></div>
+    <div class="cat"><div class="pi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d6b45" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg></div><b>Freinage</b><span>Disques, étriers</span></div>
+    <div class="cat"><div class="pi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d6b45" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="8" width="18" height="11" rx="2"/><path d="M7 8V6h3v2M14 8V6h3v2M7 13.5h3M15.5 12v3M14 13.5h3"/></svg></div><b>Électricité</b><span>Batteries, alternateurs</span></div>
+    <div class="cat"><div class="pi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d6b45" stroke-width="1.6" stroke-linejoin="round"><path d="M8 3h5l1 9H8z"/><path d="M6 12h10l1 5H7z"/><path d="M8 17v3M15 17v3"/></svg></div><b>Intérieur</b><span>Sièges, tableaux de bord</span></div>
+    <div class="cat"><div class="pi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d6b45" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 3.5V8M12 16v4.5M3.5 12H8M16 12h4.5"/></svg></div><b>Jantes et roues</b><span>Jantes alu, tôle</span></div>
+    <div class="cat"><div class="pi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d6b45" stroke-width="1.6" stroke-linejoin="round"><path d="M3 10h9a3 3 0 0 1 3 3v0a3 3 0 0 0 3 3h3v3h-3a6 6 0 0 1-6-6v0H3z"/></svg></div><b>Échappement</b><span>Silencieux, catalyseurs</span></div>
+    <div class="cat"><div class="pi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d6b45" stroke-width="1.6"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 5v14M12 5v14M16 5v14"/></svg></div><b>Refroidissement</b><span>Radiateurs, ventilateurs</span></div>
+    <div class="cat"><div class="pi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1d6b45" stroke-width="1.6"><path d="M4 18c2-6 6-10 16-12-2 10-6 14-12 16"/><path d="M8 16l4-4"/></svg></div><b>Vitrage et rétros</b><span>Rétroviseurs, vitres</span></div>
+  </div>
+</div></section>
+
+<section class="how"><div class="wrap">
+  <div class="sh"><div><h2>Votre pièce en trois étapes</h2><p>Simple pour un particulier, rapide pour un garagiste.</p></div></div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Votre plaque</h3><p>On identifie votre véhicule et on n'affiche que les pièces qui lui correspondent.</p></div>
+    <div class="step"><div class="n">2</div><h3>La bonne pièce</h3><p>Photos réelles, état, véhicule d'origine et casse qui la vend : vous savez exactement ce que vous achetez.</p></div>
+    <div class="step"><div class="n">3</div><h3>Livrée chez vous</h3><p>Paiement sécurisé et livraison dans toute la France. Une question ? Un technicien vous répond.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh"><div><h2>Nouvelles pièces en stock</h2><p>Les dernières pièces démontées dans nos 4 casses.</p></div><a>Voir toutes les nouveautés →</a></div>
+  <div class="prods">
+    <div class="prod"><div class="im"><span class="st">Très bon état</span><em>Photo réelle de la pièce</em></div><div class="bd"><h3>Phare avant droit</h3><div class="veh">Peugeot 208 · 2019 · 1.2 PureTech</div><div class="seller"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5d666d" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Casse de Rosières · Aube</div><div class="row"><div class="price">89 €<small>Prix TTC</small></div><div class="add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></div></div></div></div>
+    <div class="prod"><div class="im"><span class="st">Bon état</span><em>Photo réelle de la pièce</em></div><div class="bd"><h3>Boîte de vitesses manuelle</h3><div class="veh">Renault Clio IV · 2016 · 1.5 dCi</div><div class="seller"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5d666d" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Casse partenaire · Ville</div><div class="row"><div class="price">390 €<small>Prix TTC</small></div><div class="add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></div></div></div></div>
+    <div class="prod"><div class="im"><span class="st">Très bon état</span><em>Photo réelle de la pièce</em></div><div class="bd"><h3>Rétroviseur gauche électrique</h3><div class="veh">Volkswagen Golf VII · 2015</div><div class="seller"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5d666d" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Casse partenaire · Ville</div><div class="row"><div class="price">65 €<small>Prix TTC</small></div><div class="add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></div></div></div></div>
+    <div class="prod"><div class="im"><span class="st">Bon état</span><em>Photo réelle de la pièce</em></div><div class="bd"><h3>Alternateur</h3><div class="veh">Citroën C3 · 2017 · 1.6 BlueHDi</div><div class="seller"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5d666d" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Casse de Rosières · Aube</div><div class="row"><div class="price">120 €<small>Prix TTC</small></div><div class="add"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg></div></div></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:8px"><div class="wrap">
+  <div class="req">
+    <div><h2>Vous ne trouvez pas votre pièce ?</h2><p>Dites-nous ce qu'il vous faut. Un technicien-vendeur la cherche pour vous dans nos 4 casses et vous rappelle.</p></div>
+    <div class="form">
+      <div class="fld"><small>Immatriculation</small><b>AB-123-CD</b></div>
+      <div class="fld"><small>Pièce recherchée</small><b>Pare-chocs avant</b></div>
+      <div class="fld"><small>Nom</small>Votre nom</div>
+      <div class="fld"><small>Téléphone</small>06 00 00 00 00</div>
+      <a class="btn blue">Envoyer ma demande</a>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap">
+  <div class="sh"><div><h2>Véhicules accidentés à vendre</h2><p>Pour réparer, ou pour récupérer les pièces.</p></div><a>Tous les véhicules →</a></div>
+  <div class="vehs">
+    <div class="veh-c"><div class="im"><em>Photo réelle du véhicule</em></div><div class="bd"><h3>Peugeot 3008 · 2020</h3><div class="tags"><span>Diesel</span><span>78 000 km</span><span>Choc avant</span><span>Roulant</span></div><div class="row" style="display:flex;justify-content:space-between;align-items:center"><div class="price" style="font-family:'Inter Display';font-weight:700;font-size:22px">6 900 €</div><a class="btn ghost" style="padding:8px 14px;font-size:13.5px">Voir le véhicule</a></div></div></div>
+    <div class="veh-c"><div class="im"><em>Photo réelle du véhicule</em></div><div class="bd"><h3>Renault Captur · 2018</h3><div class="tags"><span>Essence</span><span>95 000 km</span><span>Choc latéral</span></div><div class="row" style="display:flex;justify-content:space-between;align-items:center"><div class="price" style="font-family:'Inter Display';font-weight:700;font-size:22px">3 500 €</div><a class="btn ghost" style="padding:8px 14px;font-size:13.5px">Voir le véhicule</a></div></div></div>
+    <div class="veh-c"><div class="im"><em>Photo réelle du véhicule</em></div><div class="bd"><h3>Citroën C4 · 2017</h3><div class="tags"><span>Diesel</span><span>120 000 km</span><span>Choc arrière</span><span>Roulant</span></div><div class="row" style="display:flex;justify-content:space-between;align-items:center"><div class="price" style="font-family:'Inter Display';font-weight:700;font-size:22px">2 900 €</div><a class="btn ghost" style="padding:8px 14px;font-size:13.5px">Voir le véhicule</a></div></div></div>
+  </div>
+</div></section>
+
+<section class="about"><div class="wrap">
+  <div class="vis"><svg class="ic" width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/></svg><div class="cap"><b>Visuel équipe</b>L'équipe devant le hangar de Rosières-près-Troyes, en fin de journée, lumière chaude, portrait de groupe naturel et souriant.</div></div>
+  <div>
+    <h2>40 ans de métier, et des gens qui connaissent vraiment les pièces.</h2>
+    <p>Chez Auto Casse Thiebault, ce sont des techniciens-vendeurs qui vous répondent, pas un service client anonyme. Ils connaissent chaque pièce qu'ils vous vendent.</p>
+    <div class="stats"><div class="stat"><b>40 ans</b><span>d'expérience</span></div><div class="stat"><b>823</b><span>avis clients Google</span></div><div class="stat"><b>4</b><span>casses réunies</span></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh"><div><h2>Ce que nos clients en disent</h2><p>Les avis Google, affichés en direct sur le site.</p></div><div class="gbadge"><b>823</b><span style="font-size:13px;color:var(--grey);line-height:1.3">avis clients<br>sur Google</span></div></div>
+  <div class="revs">
+    <div class="rev"><div class="who"><div class="av"></div><div style="flex:1"><div class="ln" style="width:40%"></div><div class="ln" style="width:25%;margin:0"></div></div></div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:70%"></div><p style="font-size:11.5px;color:#8b9399;margin-top:10px">Avis Google réel, intégré automatiquement</p></div>
+    <div class="rev"><div class="who"><div class="av"></div><div style="flex:1"><div class="ln" style="width:45%"></div><div class="ln" style="width:22%;margin:0"></div></div></div><div class="ln"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:60%"></div><p style="font-size:11.5px;color:#8b9399;margin-top:10px">Avis Google réel, intégré automatiquement</p></div>
+    <div class="rev"><div class="who"><div class="av"></div><div style="flex:1"><div class="ln" style="width:35%"></div><div class="ln" style="width:28%;margin:0"></div></div></div><div class="ln"></div><div class="ln"></div><div class="ln" style="width:50%"></div><p style="font-size:11.5px;color:#8b9399;margin-top:10px">Avis Google réel, intégré automatiquement</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <div class="sh"><div><h2>Nos 4 casses</h2><p>Un stock commun, quatre équipes près de chez vous.</p></div></div>
+  <div class="casses">
+    <div class="casse"><div class="pin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f7fc1" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Auto Casse Thiebault</b><span>Rosières-près-Troyes · Aube</span></div></div>
+    <div class="casse"><div class="pin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f7fc1" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Casse partenaire 2</b><span>Ville · Département</span></div></div>
+    <div class="casse"><div class="pin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f7fc1" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Casse partenaire 3</b><span>Ville · Département</span></div></div>
+    <div class="casse"><div class="pin"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f7fc1" stroke-width="2"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><b>Casse partenaire 4</b><span>Ville · Département</span></div></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><div class="logo"><div class="mk">ACT</div><div class="tx" style="color:#fff">Auto Casse Thiebault<small style="color:#9aa3a9">Pièces auto d'occasion</small></div></div><p style="margin-top:14px;max-width:300px">Rosières-près-Troyes (10430) · 03 25 71 53 53</p></div>
+  <div><b>Pièces</b><ul><li>Toutes les catégories</li><li>Nouvelles pièces</li><li>Demande de pièce</li></ul></div>
+  <div><b>Véhicules</b><ul><li>Véhicules accidentés</li><li>Nos casses</li><li>À propos</li></ul></div>
+  <div><b>Aide</b><ul><li>Livraison</li><li>Paiement sécurisé</li><li>Contact</li></ul></div>
+  <div class="legal"><span>Mentions légales · CGV · Confidentialité</span><span>Esquisse de la page d'accueil · Mathis Dufour · décembre 2026</span></div>
+</div></footer>
+</body></html>
