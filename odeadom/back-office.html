@@ -15,26 +15,40 @@
   <div class="note">Modification enregistrée en brouillon. Elle sera publiée après validation par un administrateur.</div>
   <div>
    <div class="bo__box"><div class="in">
-    <label>Titre de la fiche</label><div class="fld big">Aide aux producteurs de bananes</div>
+    <label for="bo-title">Titre de la fiche</label><input class="fld big" id="bo-title" value="Aide aux producteurs de bananes">
     <label>Résumé <span class="hint">(affiché en haut de la fiche et dans les résultats de recherche)</span></label>
-    <div class="fld area">Aide européenne versée par l’Office aux producteurs de bananes des Antilles, dans le cadre du programme POSEI France.</div>
+    <textarea class="fld area" id="bo-sum" rows="3">Aide européenne versée par l’Office aux producteurs de bananes des Antilles, dans le cadre du programme POSEI France.</textarea>
    </div></div>
    <div class="bo__box"><h2>Classement</h2><div class="in">
-    <label>Territoires concernés</label><div class="chips"><span>Guadeloupe ✕</span><span>Martinique ✕</span></div>
+    <label id="bo-terr-l">Territoires concernés</label><div class="chips bo-terr" role="group" aria-labelledby="bo-terr-l"><button type="button" aria-pressed="true">Guadeloupe</button><button type="button" aria-pressed="true">Martinique</button><button type="button" aria-pressed="false">Guyane</button><button type="button" aria-pressed="false">La Réunion</button><button type="button" aria-pressed="false">Mayotte</button><button type="button" aria-pressed="false">Saint-Pierre-et-Miquelon</button></div>
     <label>Filières</label><div class="chips"><span>Banane ✕</span></div>
     <label>Programme</label><div class="fld">POSEI France ▾</div>
     <p class="hint" style="margin-top:.6rem">Ces trois champs alimentent automatiquement les filtres du catalogue, les pages territoire et filière, et la recherche.</p>
    </div></div>
    <div class="bo__box"><h2>Textes applicables</h2><div class="in">
     <table><thead><tr><th>Texte</th><th>Statut</th><th>Remplacé par</th><th></th></tr></thead><tbody>
-     <tr><td>Décision technique 2025-GC07</td><td><span class="st ok">En vigueur</span></td><td>Aucun</td><td>Modifier</td></tr>
-     <tr><td>Programme POSEI France 2025, tome banane</td><td><span class="st ok">En vigueur</span></td><td>Aucun</td><td>Modifier</td></tr>
-     <tr><td>Circonstances exceptionnelles, sécheresse 2020-2021</td><td><span class="st old">Abrogé</span></td><td>Aucun</td><td>Modifier</td></tr>
+     <tr><td>Décision technique 2025-GC07</td><td><select class="bo-st" aria-label="Statut du texte"><option selected>En vigueur</option><option>Abrogé</option><option>Remplacé</option></select></td><td>Aucun</td><td>Modifier</td></tr>
+     <tr><td>Programme POSEI France 2025, tome banane</td><td><select class="bo-st" aria-label="Statut du texte"><option selected>En vigueur</option><option>Abrogé</option><option>Remplacé</option></select></td><td>Aucun</td><td>Modifier</td></tr>
+     <tr><td>Circonstances exceptionnelles, sécheresse 2020-2021</td><td><select class="bo-st" aria-label="Statut du texte"><option>En vigueur</option><option selected>Abrogé</option><option>Remplacé</option></select></td><td>Aucun</td><td>Modifier</td></tr>
     </tbody></table>
     <p style="margin-top:.8rem"><span class="btn">+ Ajouter un texte</span><span class="hint">Le statut choisi s’affiche sur la fiche publique.</span></p>
    </div></div>
   </div>
   <div>
+   <div class="bo__box bo-live"><h2>Aperçu en direct <span class="bo-live__tag">mis à jour à chaque frappe</span></h2><div class="in">
+    <div class="bo-live__frame" aria-live="polite">
+     <div class="bo-live__bar"><i></i><i></i><i></i><span>odeadom.fr/aides/aide-producteurs-bananes</span></div>
+     <div class="bo-live__page">
+      <p class="bo-live__crumb">Accueil › Aides et dispositifs</p>
+      <ul class="fr-badges-group" id="lv-badges"></ul>
+      <h3 class="bo-live__h" id="lv-title"></h3>
+      <p class="bo-live__sum" id="lv-sum"></p>
+      <p class="bo-live__k">Textes applicables</p>
+      <ul class="bo-live__texts" id="lv-texts"></ul>
+     </div>
+    </div>
+    <p class="hint" style="margin-top:.6rem">Modifiez un champ à gauche : la fiche change ici, telle que le visiteur la verra. Rien n’est publié avant la validation.</p>
+   </div></div>
    <div class="bo__box"><h2>Publication</h2><div class="in">
     <div class="row"><span>État</span><b>Brouillon</b></div><div class="row"><span>Visibilité</span><b>Publique</b></div>
     <div class="row"><span>Publier le</span><b>Immédiatement</b></div><div class="row"><span>Dépublier le</span><b>Non programmé</b></div>

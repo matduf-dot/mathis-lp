@@ -265,8 +265,9 @@
     'back-office': [
       ['.bo .note', P2, 'Gestion des droits des utilisateurs à plusieurs niveaux : le contributeur propose, l’administrateur publie.'],
       ['.bo__box', P2, 'Création, modification et suppression de contenus, sans compétence technique particulière.'],
-      ['.bo__main > div:last-child > .bo__box:nth-child(1)', P2, 'Publication et dépublication des contenus.'],
-      ['.bo__main > div:last-child > .bo__box:nth-child(2)', P2, 'Gestion des documents.']
+      ['.bo-live', P2, 'Administration en autonomie : chaque modification est vue telle qu’elle apparaîtra, avant publication.'],
+      ['.bo__main > div:last-child > .bo__box:nth-child(2)', P2, 'Publication et dépublication des contenus.'],
+      ['.bo__main > div:last-child > .bo__box:nth-child(3)', P2, 'Gestion des documents.']
     ]
   };
   var page = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
@@ -300,4 +301,36 @@
   t.querySelector('button').addEventListener('click', function () { set(!on); });
   set(on);
   }
+})();
+
+/* Back-office : aperçu en direct de la fiche */
+(function () {
+  var bo = document.querySelector('.bo'); if (!bo) return;
+  var t = document.getElementById('bo-title'), s = document.getElementById('bo-sum');
+  var terr = bo.querySelectorAll('.bo-terr button'), sts = bo.querySelectorAll('select.bo-st');
+  var lvT = document.getElementById('lv-title'), lvS = document.getElementById('lv-sum'), lvB = document.getElementById('lv-badges'), lvX = document.getElementById('lv-texts');
+  if (!t || !lvT) return;
+  function flash(el) { el.classList.remove('bo-flash'); void el.offsetWidth; el.classList.add('bo-flash'); }
+  function esc(x) { var d = document.createElement('div'); d.textContent = x; return d.innerHTML; }
+  function badges() {
+    var h = '';
+    terr.forEach(function (b) { if (b.getAttribute('aria-pressed') === 'true') h += '<li><p class="fr-badge fr-badge--sm fr-badge--blue-ecume">' + esc(b.textContent) + '</p></li>'; });
+    h += '<li><p class="fr-badge fr-badge--sm fr-badge--green-emeraude">Banane</p></li><li><p class="fr-badge fr-badge--sm">POSEI France</p></li>';
+    lvB.innerHTML = h;
+  }
+  function texts() {
+    var h = '';
+    sts.forEach(function (sel) {
+      var name = sel.closest('tr').cells[0].textContent, v = sel.value;
+      var cls = v === 'En vigueur' ? 'fr-badge--success' : (v === 'Remplacé' ? 'fr-badge--warning' : '');
+      h += '<li class="' + (v === 'En vigueur' ? '' : 'is-old') + '"><span>' + esc(name) + '</span><p class="fr-badge fr-badge--sm fr-badge--no-icon ' + cls + '">' + esc(v) + '</p></li>';
+    });
+    lvX.innerHTML = h;
+  }
+  function all() { lvT.textContent = t.value || 'Titre de la fiche'; lvS.textContent = s.value; badges(); texts(); }
+  t.addEventListener('input', function () { lvT.textContent = t.value || 'Titre de la fiche'; flash(lvT); });
+  s.addEventListener('input', function () { lvS.textContent = s.value; flash(lvS); });
+  terr.forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); badges(); flash(lvB); }); });
+  sts.forEach(function (sel) { sel.addEventListener('change', function () { texts(); flash(lvX); }); });
+  all();
 })();
