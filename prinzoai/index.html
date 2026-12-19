@@ -390,8 +390,21 @@ h1 em{font-style:normal;position:relative}
 @media (max-width:700px){.abc{padding:26px 22px}.abc .ft2 a{margin-left:0}.ab .hd2 h2{font-size:30px}}
 
 .of{padding:110px 0 40px}
-.ofs{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:56px;align-items:center;padding:0 8px}
-.ofl h2{margin-top:20px;text-wrap:balance;font:600 38px/1.08 "Inter Tight",Inter,sans-serif;letter-spacing:-.033em}
+.ofs{display:grid;grid-template-columns:minmax(0,1fr) 660px;gap:48px;align-items:center;padding:0 8px}
+.pcs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.pcs .pc{display:flex;flex-direction:column}
+.pcs .pc ul{flex:1}
+.pc.pt{background:#111214;color:#fff;box-shadow:0 0 0 1px #111214,0 30px 60px -30px rgba(16,17,20,.55)}
+.pc.pt .tp b,.pc.pt .pr2 strong{color:#fff}
+.pc.pt li{color:#c9cad1}.pc.pt li svg{color:#fff}
+.pc.pt .pr2 small,.pc.pt .pr2 s{color:#8b8d96}
+.pc.pt .cta{background:#fff;color:#111214;box-shadow:none}
+.pc .tag2{font:600 11.5px Inter;color:var(--ink3);margin-top:4px}
+.pc.pt .tag2{color:#8b8d96}
+.pc .plus{font:600 12.5px Inter;color:#fff;margin-top:18px;padding-top:14px;border-top:1px solid #26272c}
+.pc.pt ul{border-top:0;margin-top:6px;padding-top:0}
+.ofnote{grid-column:1/-1;text-align:center;font-size:12.5px;color:var(--ink3);margin-top:4px}
+.ofl h2{margin-top:20px;text-wrap:balance;font:600 34px/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.033em}
 .ofl h2 span{color:var(--ink3)}
 .ofl>p{margin-top:18px;font-size:16.5px;line-height:1.6;color:var(--ink2);max-width:460px}
 .stp{list-style:none;margin-top:30px;max-width:460px}
@@ -407,7 +420,7 @@ h1 em{font-style:normal;position:relative}
 .pc .seats i{display:flex;gap:4px}
 .pc .seats i span{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#7fd3f0,#e98bc6 60%,#f3e58a)}
 .pc .pr2{display:flex;align-items:baseline;gap:10px;margin-top:22px}
-.pc .pr2 strong{font:600 54px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.04em}
+.pc .pr2 strong{font:600 46px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.04em}
 .pc .pr2 small{font-size:14px;color:var(--ink3)}
 .pc .pr2 s{font:500 17px Inter;color:var(--ink3);text-decoration-thickness:1.5px}
 .pc .life{display:inline-flex;margin-top:12px;height:26px;align-items:center;padding:0 10px;border-radius:8px;background:#eef0ff;color:#3d4fd9;font:600 12.5px Inter;box-shadow:0 0 0 1px #d6dbff}
@@ -417,7 +430,8 @@ h1 em{font-style:normal;position:relative}
 .pc .cta{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:22px;height:46px;border-radius:12px;background:var(--ink);color:#fff;font:600 14.5px Inter;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
 .pc .cta:hover{transform:translateY(-1px)}
 .pc .note{margin-top:12px;text-align:center;font-size:12.5px;color:var(--ink3)}
-@media (max-width:1000px){.ofs{grid-template-columns:1fr;padding:36px 22px;gap:36px}.ofl h2{font-size:32px}}
+@media (max-width:1000px){.ofs{grid-template-columns:1fr;padding:36px 22px;gap:36px}.ofl h2{font-size:32px}.pcs{max-width:680px;margin:0 auto;width:100%}.ofs .pcs .pc{max-width:none}}
+@media (max-width:640px){.pcs{grid-template-columns:minmax(0,1fr)}}
 
 .fin{padding:120px 0 90px;text-align:center}
 .fin h2{margin-top:20px;font:600 50px/1.04 "Inter Tight",Inter,sans-serif;letter-spacing:-.038em}
@@ -918,20 +932,32 @@ h1 em{font-style:normal;position:relative}
 
 <section class="of" id="fondateurs"><div class="wrap"><div class="ofs">
  <div class="ofl"><span class="pill"><b>Éditeurs fondateurs</b>5 places</span>
-  <h2>Construisez Prinzo avec nous.<br><span>Gardez le prix fondateur à vie.</span></h2>
-  <p>Je cherche cinq éditeurs pour faire grandir Prinzo à partir de leurs vraies publications. Vous l’utilisez pour vos numéros, vous me dites ce qui marche et ce qui manque, et votre tarif ne bouge plus jamais.</p>
+  <h2>Construisez Prinzo avec nous.<br><span>Gardez le prix fondateur&nbsp;à&nbsp;vie.</span></h2>
+  <p>Je cherche cinq éditeurs pour faire grandir Prinzo à partir de leurs vraies publications. Vous choisissez votre formule : Prinzo en autonomie, ou Prinzo avec moi qui produis vos numéros. Dans les deux cas, votre tarif ne bouge plus jamais.</p>
   <ol class="stp">
    <li><b>1</b><span>Vous m’écrivez sur WhatsApp<em>Un message suffit, je vous réponds moi-même.</em></span></li>
    <li><b>2</b><span>On regarde ensemble votre publication<em>Votre charte, vos rubriques, votre façon de travailler.</em></span></li>
-   <li><b>3</b><span>Prinzo compose votre prochain numéro<em>Et vous gardez 190 € par mois, à vie.</em></span></li>
+   <li><b>3</b><span>Prinzo compose votre prochain numéro<em>Et vous gardez votre tarif fondateur, à vie.</em></span></li>
   </ol></div>
- <div class="pc">
-  <div class="tp"><b>Éditeur fondateur</b><span class="seats"><i><span></span><span></span><span></span><span></span><span></span></i>5 places</span></div>
-  <div class="pr2"><strong>190 €</strong><small>HT / mois</small><s>300 €</s></div>
-  <span class="life">Prix bloqué à vie</span>
-  <ul><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Prinzo pour toutes vos publications</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Votre charte installée avec vous, page par page</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Une ligne directe avec moi sur WhatsApp</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Vos demandes passent en priorité dans le produit</span></li></ul>
-  <a class="cta" href="https://wa.me/33626353491?text=Bonjour%20Mathis%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20une%20place%20d%27%C3%A9diteur%20fondateur%20Prinzo." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>Devenir éditeur fondateur</a>
-  <p class="note">Ensuite, le prix public passe à 300 € HT par mois.</p>
+ <div class="pcs">
+  <div class="pc">
+   <div class="tp"><b>Autonomie</b></div>
+   <p class="tag2">Vous mettez en page avec Prinzo</p>
+   <div class="pr2"><strong>190 €</strong><small>HT / mois</small><s>300 €</s></div>
+   <span class="life">Prix bloqué à vie</span>
+   <ul><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Le logiciel Prinzo pour toutes vos publications</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Vos magazines générés dans votre charte</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Chaque page se corrige en parlant</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Fichiers prêts pour votre imprimeur</span></li></ul>
+   <a class="cta" href="https://wa.me/33626353491?text=Bonjour%20Mathis%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20une%20place%20d%27%C3%A9diteur%20fondateur%20Prinzo%2C%20offre%20Autonomie." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>Choisir Autonomie</a>
+  </div>
+  <div class="pc pt">
+   <div class="tp"><b>Partner</b><span class="seats" style="color:#c9cad1">Le plus complet</span></div>
+   <p class="tag2">Je produis vos numéros avec Prinzo</p>
+   <div class="pr2"><strong>500 €</strong><small>HT / mois</small><s>750 €</s></div>
+   <span class="life">Prix bloqué à vie</span>
+   <p class="plus">Tout Autonomie, et en plus :</p>
+   <ul><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Je réalise vos numéros avec Prinzo, sur votre compte</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Relecture et contrôle graphique humain</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Votre logiciel de gestion, construit avec vous</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Vos tâches répétitives automatisées</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Vos demandes développées en priorité</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Une ligne directe avec moi sur WhatsApp</span></li></ul>
+   <a class="cta" href="https://wa.me/33626353491?text=Bonjour%20Mathis%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20une%20place%20d%27%C3%A9diteur%20fondateur%20Prinzo%2C%20offre%20Partner." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>Choisir Partner</a>
+  </div>
+  <p class="ofnote">5 places fondateurs au total, toutes formules confondues. Ensuite, les prix publics passent à 300 € et 750 € HT par mois.</p>
  </div>
 </div></div></section>
 
