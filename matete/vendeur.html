@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matete, espace vendeur</title>
+<meta name="claude:search" content="Maquette cliquable de l’espace vendeur d’une place de marché agricole B2B, affichée dans un cadre de téléphone. On navigue entre l’accueil du jour, le stock, les fiches produits, les commandes, les demandes d’achat des cantines et le compte, avec des données fictives. Style application mobile verte, jaune et bleue, prototype d’interface.">
+<script src="common.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--page:#F7F7F5;--pink:#1A1D1A;--pmuted:#6E736C;--pline:#E7E8E4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--pink);font:14px/1.5 'Inter',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.vtop{background:#fff;border-bottom:1px solid var(--pline);position:sticky;top:0;z-index:40}
+.vtop .in{max-width:1160px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.vtop nav{display:flex;gap:2px;flex:1;flex-wrap:wrap}
+.vtop nav a{padding:6px 10px;border-radius:7px;text-decoration:none;color:#41463F;font-weight:500;font-size:13.5px}
+.vtop nav a:hover{background:#F6F7F4}.vtop nav a[aria-current=page]{background:#F0F1ED;color:#1A1D1A}
+.wrap{max-width:1160px;margin:0 auto;padding:28px 24px 48px;display:flex;gap:40px;align-items:flex-start}
+.phonecol{position:sticky;top:76px;flex:none}
+.side{flex:1;min-width:0;display:flex;flex-direction:column;gap:20px}
+.side h1{font-size:22px;line-height:1.2;margin:0;letter-spacing:-.4px;font-weight:600}
+.side .lead{margin:4px 0 0;color:var(--pmuted);font-size:14px;max-width:560px}
+.now{background:#fff;border:1px solid var(--pline);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.now .k{font-size:12px;font-weight:500;color:var(--pmuted)}
+.now b{font-size:15px;font-weight:600}.now p{margin:0;font-size:13.5px;color:#41463F}
+.now .rl{display:none;flex-direction:column;gap:4px;border-top:1px solid #F0F1ED;padding-top:10px;margin-top:6px}
+html.reps .now .rl{display:flex}
+.now .rl div{font-size:12.5px;color:var(--pmuted)}.now .rl span{display:inline-block;font-size:11px;font-weight:500;color:#0B6378;background:#E8F6FA;border-radius:5px;padding:0 6px;margin-right:6px;line-height:18px}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 24px}
+.grp h2{font-size:12px;font-weight:500;color:var(--pmuted);margin:0 0 6px;letter-spacing:0}
+.grp .lst{background:#fff;border:1px solid var(--pline);border-radius:10px;overflow:hidden}
+.jb{display:flex;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid #F0F1ED;background:#fff;padding:10px 14px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.jb:first-child{border-top:0}
+.jb:hover{background:#F6F7F4}
+.jb b{display:block;font-size:13.5px;font-weight:500}.jb small{display:block;font-size:12.5px;color:var(--pmuted);line-height:1.35}
+.jb .ar{margin-left:auto;color:#9A9E97;flex:none}
+.jb[aria-current=true]{background:#F2F7E4;box-shadow:inset 3px 0 0 #94C122}
+.jb:focus-visible,.screen button:focus-visible,.screen a:focus-visible{outline:2px solid #3BBCDA;outline-offset:-2px}
+.note{font-size:12.5px;color:var(--pmuted)}
+.reptog2{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;color:var(--pmuted);border:0;background:transparent;border-radius:7px;height:30px;padding:0 6px;cursor:pointer}
+.reptog2 .tg{width:28px;height:16px;border-radius:8px;background:#D3D5CF;position:relative;transition:background .15s}.reptog2 .tg::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:6px;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.reptog2[aria-pressed=true] .tg{background:#94C122}.reptog2[aria-pressed=true] .tg::after{transform:translateX(12px)}
+*{scrollbar-width:thin;scrollbar-color:#D4D6D0 transparent}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+html.inframe:not(:has(body.embed)) .vtop nav{display:none}
+body.embed{background:#F5F6F2;overflow:hidden}body.embed .vtop,body.embed .side{display:none}body.embed .wrap{padding:0;margin:0;max-width:none;display:block}body.embed .phonecol{position:static}body.embed .phone{width:390px;height:844px;padding:0;border-radius:0;box-shadow:none;background:none}body.embed .screen{border-radius:0}body.embed .island{display:none}
+@media (max-width:980px){.menu{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.wrap{flex-direction:column;align-items:center}.phonecol{position:static}.side{width:100%;max-width:560px}}
+.gbtn{position:absolute;right:16px;bottom:96px;z-index:25;width:46px;height:46px;border-radius:23px;border:0;background:#fff;color:#18201B;box-shadow:0 6px 18px rgba(20,30,20,.18),0 0 0 1px rgba(20,30,20,.06);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gbtn[hidden]{display:none}
+.glayer{position:absolute;inset:0;z-index:60}.glayer[hidden]{display:none}
+.gdim{position:absolute;inset:0;background:rgba(15,20,15,.45)}
+.gsheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:10px 20px 30px;display:flex;flex-direction:column;gap:14px;animation:up .22s ease-out}
+.gsheet .grip{width:40px;height:5px;border-radius:3px;background:#DADFD5;align-self:center}
+.gav{width:42px;height:42px;border-radius:14px;background:#EEF6DB;color:#4A6E0F;display:flex;align-items:center;justify-content:center;flex:none}
+.gask{display:flex;gap:8px;background:#F5F6F2;border-radius:16px;padding:6px 6px 6px 14px;align-items:center}
+.gask input{flex:1;border:0;outline:0;background:transparent;font-size:16px;font-family:inherit;min-width:0}
+.gsend{width:40px;height:40px;border-radius:13px;border:0;background:#94C122;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.glist{display:flex;flex-direction:column;background:#F5F6F2;border-radius:18px;overflow:hidden}
+.glist button{display:flex;align-items:center;gap:10px;border:0;border-top:1px solid #E8EBE4;background:none;padding:14px 16px;font:inherit;font-size:15px;font-weight:700;text-align:left;cursor:pointer;color:inherit}
+.glist button:first-child{border-top:0}
+.gspot{position:absolute;border-radius:16px;box-shadow:0 0 0 2000px rgba(15,20,15,.55),0 0 0 3px #94C122;transition:all .25s ease;pointer-events:none}
+.gtip{position:absolute;left:14px;right:14px;background:#fff;border-radius:20px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 14px 34px rgba(0,0,0,.25);animation:up .2s ease-out}
+.gtip b{font-size:16.5px}.gtip p{margin:0;font-size:14px;color:#4A544C;line-height:1.45}
+.gstep{font-size:12px;font-weight:800;color:#4A6E0F;display:inline-flex;gap:5px;align-items:center}
+.glink{border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:#5C675F;cursor:pointer;padding:4px}
+.phone{flex:none;width:414px;height:868px;border-radius:60px;background:#0E120F;padding:12px;box-shadow:0 30px 80px rgba(20,30,20,.35),inset 0 0 0 2px #2A302B}
+.screen{position:relative;width:390px;height:844px;border-radius:48px;overflow:hidden;background:#F5F6F2;color:#18201B;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color-scheme:light}
+.status{position:absolute;top:0;left:0;right:0;height:46px;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font-size:15px;font-weight:700;pointer-events:none}
+.island{position:absolute;top:11px;left:50%;width:120px;height:34px;margin-left:-60px;background:#0E120F;border-radius:20px;z-index:31}
+@media (max-width:480px){.wrap{padding:0;gap:0}.phonecol{width:100%}.phone{width:100%;height:100dvh;border-radius:0;padding:0;box-shadow:none}.screen{width:100%;height:100%;border-radius:0}.island{display:none}.side{padding:24px 16px 40px}}
+</style>
+
+<header class="vtop"><div class="in">
+<a href="index.html"><img src="img/logo-h.png" alt="Matete" style="height:28px;display:block"></a>
+<nav aria-label="Espaces de la démo"><a href="index.html">Démo</a><a href="vendeur.html" aria-current="page">Vendeur</a><a href="cantine.html">Cantine</a><a href="carte.html">Carte publique</a><a href="sac.html">Back-office SAC</a></nav>
+<button class="reptog2" data-reptog aria-pressed="true"><span class="tg"></span>Repères du cahier des charges</button>
+</div></header>
+<div class="wrap">
+<div class="phonecol"><div class="phone"><div class="screen" id="screen">
+<div class="island"></div>
+<div class="status" id="status"><span>9:41</span><span style="display:flex;gap:6px;align-items:center"><svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg width="26" height="13" viewBox="0 0 26 13" aria-hidden="true"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="16" height="9" rx="2" fill="currentColor"/><rect x="23.5" y="4" width="2" height="5" rx="1" fill="currentColor" opacity=".45"/></svg></span></div>
+<div id="app"></div>
+</div></div>
+
+</div><aside class="side">
+<div><h1>L’espace vendeur, sur téléphone</h1><p class="lead">Un groupement de producteurs de Taravao. Choisissez un écran à droite ou cliquez directement dans le téléphone : tout fonctionne.</p></div>
+<div class="now" id="now"></div>
+<div class="menu" id="jump"></div>
+<div class="note">Maquette cliquable. Toutes les données, noms et montants sont fictifs. Photos : avocat, Ivar Leidus, CC BY-SA 4.0 ; œufs, Evan-Amos, domaine public (Wikimedia Commons).</div>
+</aside>
+</div>
+
+<style>
+#app{position:absolute;inset:0}
+.sc{position:absolute;top:0;left:0;right:0;bottom:80px;overflow-y:auto;scrollbar-width:none}
+.sc.full{bottom:0}.sc::-webkit-scrollbar{display:none}
+.pad{padding:12px 16px 28px;display:flex;flex-direction:column;gap:20px}
+.top{background:#94C122;border-radius:0 0 28px 28px;padding:58px 16px 44px;display:flex;flex-direction:column;gap:14px}
+.bar{padding:54px 12px 4px;display:flex;align-items:center;gap:10px}
+.bar h1{margin:0;font-size:20px;font-weight:800;flex:1;letter-spacing:-.3px}
+.ttl{margin:0;font-size:26px;font-weight:800;letter-spacing:-.6px;line-height:1.15}
+.h2{margin:0;font-size:16.5px;font-weight:800}
+.sub{font-size:12.5px;color:#5C675F}
+.card{background:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.lift{box-shadow:0 8px 24px rgba(24,32,27,.08)}
+.chip{font-size:11.5px;font-weight:800;border-radius:8px;padding:5px 9px;display:inline-block;white-space:nowrap}
+.cb{color:#0E6A80;background:#DFF3F8}.cg{color:#3F5A12;background:#EEF6DB}.cy{color:#6B5300;background:#FFF4BF}.cn{color:#4A544C;background:#EEF0EC}
+.btn{height:46px;border-radius:14px;border:0;font-size:14px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.bg{background:#94C122;color:#18201B}.bd{background:#18201B;color:#fff}.bl{background:#fff;border:1.5px solid #E3E7DF;color:#18201B;font-weight:700}.by{background:#FFD500;color:#18201B}.bs{background:#EEF6DB;color:#2C3D0B}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.r{display:flex;align-items:center;gap:12px}
+.f1{flex:1;min-width:0}
+.tile{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+.tile img{width:40px;height:40px;object-fit:contain;mix-blend-mode:multiply}
+.av{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex:none}
+.nm{font-size:15.5px;font-weight:800}
+.qty{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.qty small{font-size:12.5px;font-weight:600;color:#5C675F}
+.list{background:#fff;border-radius:20px;overflow:hidden}
+.li{width:100%;border:0;background:transparent;padding:14px 16px;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;color:#18201B}
+.li+.li{border-top:1px solid #EEF0EA}
+.chev{flex:none;color:#8A948C}
+.ib{width:44px;height:44px;border-radius:22px;border:0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;color:#18201B}
+.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.seg button{flex:none;height:38px;padding:0 14px;border-radius:19px;border:0;background:#fff;font-size:13.5px;font-weight:700;cursor:pointer;color:#18201B}
+.seg button[aria-pressed=true]{background:#18201B;color:#fff}
+.origin{font-size:12.5px;line-height:1.45;color:#4A544C;background:#F5F6F2;border-radius:12px;padding:9px 11px}
+.empty{padding:22px 16px;text-align:center;font-size:14px;color:#5C675F;background:#fff;border-radius:20px}
+</style>
+
+<style>
+nav.nb{position:absolute;left:0;right:0;bottom:0;height:80px;background:#fff;border-top:1px solid #E8EBE4;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;padding:8px 6px 0;z-index:5}
+nav.nb button{height:52px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;position:relative;color:#5C675F;font-size:11px;font-weight:600}
+nav.nb button[aria-current=page]{color:#3F5A12;font-weight:800}
+nav.nb .ic{height:26px;display:flex;align-items:center}
+.ph,.ph-bold,.ph-fill,.ph-duotone{display:inline-block}
+nav.nb .plus{width:50px;height:50px;border-radius:25px;background:#94C122;color:#18201B;margin-top:1px}
+.badge{position:absolute;top:2px;right:14px;min-width:16px;height:16px;border-radius:8px;background:#3BBCDA;color:#0B2730;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.ov{position:absolute;inset:0;background:rgba(24,32,27,.42);display:flex;flex-direction:column;justify-content:flex-end;z-index:20}
+.ov>.x{flex:1;border:0;background:transparent;cursor:pointer}
+.sh{background:#fff;border-radius:28px 28px 0 0;padding:10px 20px 30px;display:flex;flex-direction:column;gap:16px;max-height:88%;overflow-y:auto;animation:up .22s ease-out}
+.grab{width:40px;height:5px;border-radius:3px;background:#DDE2D9;align-self:center;flex:none}
+.sh h2{margin:0;font-size:20px;font-weight:800}
+.step{display:flex;align-items:center;justify-content:space-between}
+.step .n{font-size:36px;font-weight:800;letter-spacing:-.8px;font-variant-numeric:tabular-nums;text-align:center;line-height:1.1}
+.step .n small{font-size:17px;color:#5C675F;font-weight:700}
+.rb{width:56px;height:56px;border-radius:28px;border:1.5px solid #E3E7DF;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#18201B}
+.kv{border:1.5px solid #E8EBE4;border-radius:16px;overflow:hidden}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;font-size:14px}
+.kv div+div{border-top:1px solid #EEF0EA}
+.kv span:first-child{color:#5C675F;font-weight:600}.kv span:last-child{font-weight:800;text-align:right}
+.kv .hl{background:#EEF6DB}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills button{height:40px;padding:0 14px;border-radius:20px;border:1.5px solid #E3E7DF;background:#fff;font-size:13.5px;font-weight:700;cursor:pointer;color:#18201B}
+.pills button[aria-pressed=true]{border-color:#94C122;background:#EEF6DB}
+.act{width:100%;border:0;border-radius:18px;padding:14px;display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;background:#F5F6F2;color:#18201B}
+.ai{display:flex;align-items:center;justify-content:center;flex:none}.act .ai{width:46px;height:46px;border-radius:15px;background:#fff}.sh.still{animation:none}
+.toast{position:absolute;left:16px;right:16px;bottom:94px;background:#fff;border-radius:16px;padding:13px 14px;font-size:13.5px;font-weight:600;line-height:1.4;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(24,32,27,.2);z-index:40;animation:up .2s ease-out}
+.toast.hi{bottom:24px}
+.sw{width:46px;height:28px;border-radius:14px;background:#D5DAD1;position:relative;flex:none;border:0;cursor:pointer;transition:background .15s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .15s}
+.sw[aria-checked=true]{background:#94C122}.sw[aria-checked=true]::after{transform:translateX(18px)}
+.tl{display:flex;flex-direction:column}
+.tl div{display:flex;gap:12px;font-size:13.5px;padding:8px 0}
+.tl i{width:10px;height:10px;border-radius:5px;background:#94C122;margin-top:5px;flex:none}
+.tl .off i{background:#D5DAD1}.tl .off{color:#6B756D}
+.bubble{max-width:80%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.4}
+.bars div{display:flex;align-items:center;gap:10px;font-size:13px;padding:5px 0}
+.bars b{display:block;height:10px;border-radius:5px;background:#94C122}
+@keyframes up{from{transform:translateY(24px);opacity:.5}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(148,193,34,.5)}70%{box-shadow:0 0 0 18px rgba(148,193,34,0)}100%{box-shadow:0 0 0 0 rgba(148,193,34,0)}}
+.mic{width:88px;height:88px;border-radius:44px;border:0;background:#94C122;display:flex;align-items:center;justify-content:center;cursor:pointer;animation:pulse 1.8s ease-out infinite;align-self:center}
+</style>
+
+<script>
+{
+const IMG = {
+  logo: 'img/logo.png', avocat: 'img/avocat.webp', manioc: 'img/manioc.webp', potiron: 'img/potiron.webp',
+  banane: 'img/banane.webp', gingembre: 'img/gingembre.webp', ananas: 'img/ananas.webp', oeufs: 'img/oeufs.webp'
+};
+const ic = (n, s = 20, w = 2) => { const k = typeof w === 'string' ? w : w >= 2.4 ? 'bold' : 'regular'; return `<i class="${k === 'regular' ? 'ph' : 'ph-' + k} ph-${n}" style="font-size:${s}px;line-height:1" aria-hidden="true"></i>`; };
+const P = {
+  box: 'package', bag: 'receipt', msg: 'chat-circle-text', ask: 'megaphone-simple', user: 'user-circle',
+  plus: 'plus', minus: 'minus', back: 'caret-left', chev: 'caret-right', x: 'x', bell: 'bell', search: 'magnifying-glass',
+  check: 'check', mic: 'microphone', truck: 'truck', eye: 'eye', sale: 'hand-coins', leaf: 'basket', trash: 'trash',
+  count: 'scales', chart: 'chart-bar', users: 'users-three', store: 'storefront', globe: 'globe-hemisphere-west',
+  help: 'lifebuoy', doc: 'file-text', pause: 'pause', send: 'paper-plane-right', plant: 'plant', tag: 'tag', calendar: 'calendar-blank', school: 'graduation-cap', pin: 'map-pin', star: 'seal-check'
+};
+const TONE = { g: ['#EEF6DB', '#4A6E0F'], b: ['#DFF3F8', '#0E6A80'], y: ['#FFF4BF', '#8A6A00'], n: ['#EEF0EC', '#4A544C'] };
+const itile = (n, t = 'g', s = 46) => `<span class="ai" style="width:${s}px;height:${s}px;border-radius:${Math.round(s / 3)}px;background:${TONE[t][0]};color:${TONE[t][1]}">${ic(n, Math.round(s * .52), 'duotone')}</span>`;
+const TINT = { culture: '#EEF6DB', elevage: '#FFF4BF', peche: '#DFF3F8' };
+const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202F');
+const U = { kg: 'kg', plateaux: 'plat.', pieces: 'pc' };
+const ULONG = { kg: 'kg', plateaux: 'plateaux', pieces: 'pièces' };
+const age = d => d === 0 ? 'compté aujourd’hui' : d === 1 ? 'compté hier' : 'compté il y a ' + d + ' j';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function seed() {
+  return {
+    view: 'today', id: null, stack: [], sheet: null, sh: {}, toast: null, seg: 'todo', filt: 'match', q: '',
+    rev: { i: 0, yes: 0, no: 0 }, np: { step: 1, name: 'Taro', qty: 30, price: 250 },
+    su: { step: 1, num: 'C 48 21 07', prof: 'vend', sms: true }, cy: { step: 1, sel: { manioc: true, avocat: true, banane: true, oeufs: true }, close: 'Jeudi 18 h', day: 'Mardi matin', places: { Taravao: true, Papara: true, Teahupoo: false }, who: 'Tous les acheteurs', repeat: true, empty: false, promo: true },
+    alerts: { lexpol: true, demandes: true, rappel: true },
+    products: [
+      { id: 'manioc', name: 'Manioc', cat: 'culture', unit: 'kg', step: 5, price: 200, prices: [['Cantine scolaire', 180], ['Restaurant', 220], ['Grossiste', 170]], qty: 88, age: 12, paused: false,
+        hist: [['14/12', 'Vendu sur Matete, cantine de Taravao', -12], ['08/12', 'Compté', 100]] },
+      { id: 'potiron', name: 'Potiron', cat: 'culture', unit: 'kg', step: 20, price: 180, prices: [['Cantine scolaire', 160], ['Grossiste', 150]], qty: 400, age: 21, paused: false,
+        hist: [['29/11', 'Compté', 400]] },
+      { id: 'avocat', name: 'Avocat', cat: 'culture', unit: 'kg', step: 2, price: 450, prices: [['Hôtel', 480], ['Restaurant', 460]], qty: 36, age: 2, paused: false,
+        hist: [['19/12', 'Vendu sur Matete, hôtel Le Lagon', -12], ['18/12', 'Compté', 48]] },
+      { id: 'oeufs', name: 'Œufs plein air', cat: 'elevage', unit: 'plateaux', step: 1, price: 1200, prices: [['Cantine scolaire', 1150]], qty: 18, age: 2, paused: false,
+        hist: [['19/12', 'Abonnement, cantine de Teahupoo', -6], ['18/12', 'Compté', 24]] },
+      { id: 'banane', name: 'Banane plantain', cat: 'culture', unit: 'kg', step: 10, price: 250, prices: [['Cantine scolaire', 230]], qty: 120, age: 1, paused: false,
+        hist: [['19/12', 'Récolte', 80], ['15/12', 'Compté', 40]] },
+      { id: 'gingembre', name: 'Gingembre', cat: 'culture', unit: 'kg', step: 1, price: 900, prices: [['Traiteur', 850]], qty: 15, age: 3, paused: false,
+        hist: [['17/12', 'Compté', 15]] },
+      { id: 'ananas', name: 'Ananas', cat: 'culture', unit: 'pieces', step: 10, price: 350, prices: [], qty: 0, age: 4, paused: false, next: 'Prochaine récolte prévue mi-janvier',
+        hist: [['16/12', 'Vendu hors Matete, marché de Taravao', -40], ['10/12', 'Compté', 40]] }
+    ],
+    orders: [
+      { id: '1042', who: 'snack', items: [['manioc', 20, 4000]], status: 'new', when: 'il y a 25 min', deliv: 'Demain matin, Taravao', pay: 'Espèces à la livraison' },
+      { id: '1039', who: 'lagon', items: [['avocat', 12, 5400], ['banane', 10, 2500]], status: 'deliver', when: '19/12', deliv: 'Mardi 22/12 au matin, Taravao', pay: 'Carte, déjà payée' },
+      { id: '1036', who: 'taravao', items: [['banane', 40, 10000]], status: 'invoice', when: 'hier', deliv: 'Lundi 28/12, cantine de Taravao', pay: 'Virement à 30 jours', note: 'Consultation gagnée, bon de commande signé' },
+      { id: '1025', who: 'teahupoo', items: [['oeufs', 18, 21600]], status: 'unpaid', when: '30/11', deliv: 'Livré le 07/12', pay: 'Virement à 30 jours' },
+      { id: '1031', who: 'teahupoo', items: [['oeufs', 6, 7200]], status: 'done', when: '14/12', deliv: 'Livré le 14/12', pay: 'Virement, payé', note: 'Abonnement, chaque lundi' },
+      { id: '1027', who: 'hinano', items: [['gingembre', 5, 4500]], status: 'done', when: '12/12', deliv: 'Livré le 13/12', pay: 'Carte, payée' }
+    ],
+    clients: {
+      snack: { name: 'Snack Mana', ini: 'SM', kind: 'Snack à Taravao', n: 6, ca: 22400, last: '20/12', note: 'Livrer avant 9 h, entrée par l’arrière.', tag: 'Client habituel' },
+      lagon: { name: 'Hôtel Le Lagon', ini: 'HL', kind: 'Hôtel à Taravao', n: 4, ca: 31600, last: '19/12', note: 'Factures au service comptable.', tag: '' },
+      taravao: { name: 'Cantine scolaire de Taravao', ini: 'CT', kind: 'Cantine scolaire, commune pilote', n: 5, ca: 48600, last: '18/12', note: 'Paie par virement à 30 jours, livraison 6 h 30 à 8 h.', tag: '' },
+      teahupoo: { name: 'Cantine de Teahupoo', ini: 'CT', kind: 'Cantine scolaire, commune pilote', n: 14, ca: 118000, last: '19/12', note: 'Abonnement œufs le lundi.', tag: 'Abonnement' },
+      hinano: { name: 'Traiteur Hinano', ini: 'TH', kind: 'Traiteur à Papeete', n: 2, ca: 9000, last: '12/12', note: '', tag: '' },
+      part: { name: 'Ventes hors Matete', ini: 'HM', kind: 'Particuliers et marché', n: 9, ca: 32200, last: '16/12', note: 'Notées à la main ou à la voix.', tag: '' }
+    },
+    demands: [
+      { id: 'd1', type: 'conso', who: 'Cantine de Taravao', what: '30 kg de manioc toutes les 2 semaines', pid: 'manioc', qty: 30, n: 12, deliv: 'Mardi 05/01, entre 6 h 30 et 8 h', where: 'Cuisine de l’école primaire, Taravao', close: 'Clôture dans 2 j', closeDate: '22/12', dist: '4 km', offers: 2, match: true, crit: 'Prix, régularité, proximité', pay: 'Virement à 30 jours (mandat administratif)', answered: false,
+        recur: 'Toutes les 2 semaines, de janvier à juin : 12 livraisons', total: '360 kg',
+        buyer: { name: 'Cantine scolaire de Taravao', place: 'Commune de Taiarapu-Est · commune pilote du projet', meals: '320', orders: '5', trust: 'Acheteur vérifié, paie dans les délais', contact: 'Tehani, gestionnaire' },
+        spec: [['Quantité', '30 kg par livraison'], ['Conditionnement', 'Caisses de 10 kg'], ['Qualité', 'Calibre moyen, lavé, sans traitement après récolte'], ['Bio', 'Apprécié, pas obligatoire']],
+        weights: [['Prix', 40], ['Régularité', 30], ['Proximité', 30]],
+        steps: [['Clôture des offres', '22/12'], ['Choix de la cantine', '23/12'], ['Bon de commande signé en ligne', '23/12']],
+        need: 'Il te faudra environ 360 kg d’ici juin : ta prévision de récolte en annonce 420.' },
+      { id: 'd2', type: 'conso', who: 'Hôtel Le Lagon', what: '15 kg d’avocats chaque semaine', pid: 'avocat', qty: 15, deliv: 'Chaque mardi, janvier à mars', close: 'Clôture le 27/12', closeDate: '27/12', dist: '2 km', offers: 1, match: true, crit: 'Qualité, régularité', pay: 'Carte à la commande', answered: false },
+      { id: 'd4', type: 'lexpol', who: 'Commune de Taiarapu-Est', what: 'Fruits et légumes pour les cantines 2027', lot: 'Lot 2 « tubercules » : manioc, taro, patate douce', close: 'Avant le 12/01', match: true },
+      { id: 'd5', type: 'conso', who: 'Magasin Fare Rau', what: '20 kg de taro', pid: null, qty: 20, deliv: 'Le 08/01', close: 'Clôture le 30/12', closeDate: '30/12', dist: '11 km', offers: 0, match: false, crit: 'Prix', pay: 'Virement à 15 jours', answered: false },
+      { id: 'd3', type: 'conso', who: 'Restaurant Te Moana', what: '10 kg de mahi-mahi', pid: null, qty: 10, deliv: 'Le 23/12', close: 'Clôture demain', closeDate: '21/12', dist: '7 km', offers: 3, match: false, crit: 'Fraîcheur', pay: 'Espèces', answered: false }
+    ],
+    chat: [['in', 'Ia ora na ! Possible de livrer avant 9 h demain ?']]
+  };
+}
+let S = seed();
+const app = document.getElementById('app');
+const prod = id => S.products.find(p => p.id === id);
+const order = id => S.orders.find(o => o.id === id);
+const dem = id => S.demands.find(d => d.id === id);
+const total = o => o.items.reduce((a, i) => a + i[2], 0);
+const tile = p => `<span class="tile" style="background:${TINT[p.cat]}">${IMG[p.id] ? `<img src="${IMG[p.id]}" alt="">` : `<b style="font-size:18px;color:#4A6E0F">${esc(p.name[0])}</b>`}</span>`;
+const itemsTxt = o => o.items.map(i => i[1] + ' ' + U[prod(i[0]).unit] + ' ' + prod(i[0]).name.toLowerCase()).join(', ');
+const backBar = (t, right = '') => `<div class="bar"><button class="ib" data-a="back" aria-label="Retour">${ic(P.back)}</button><h1>${t}</h1>${right}</div>`;
+const STATUS = { new: ['À accepter', 'cb'], invoice: ['Facture à envoyer', 'cg'], deliver: ['À livrer', 'cy'], unpaid: ['Paiement attendu', 'cy'], done: ['Terminée', 'cn'] };
+
+/* ---------- Écrans ---------- */
+const V = {};
+
+V.today = () => {
+  const todo = S.orders.filter(o => o.status === 'new' || o.status === 'invoice');
+  const opp = [S.demands.find(d => d.match && !d.answered && d.type === 'conso'), S.demands.find(d => d.type === 'lexpol')].filter(Boolean);
+  const check = S.products.filter(p => p.qty > 0 && p.age > 7);
+  const deliv = S.orders.filter(o => o.status === 'deliver');
+  const unpaid = S.orders.filter(o => o.status === 'unpaid');
+  const head = todo.length === 0 ? 'Tout est traité, bonne journée' : todo.length === 1 ? '1 chose à traiter aujourd’hui' : todo.length + ' choses à traiter aujourd’hui';
+  const oc = o => {
+    const c = S.clients[o.who];
+    if (o.status === 'new') return `<div class="card lift">
+      <div class="r" style="justify-content:space-between"><span class="chip cb">Nouvelle commande</span><span class="sub" style="font-weight:600">${o.when}</span></div>
+      <div class="r"><span class="av cb">${c.ini}</span><button class="f1" data-a="go" data-v="client" data-id="${o.who}" style="border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit"><span class="r" style="gap:6px"><span class="nm">${c.name}</span>${c.tag ? `<span class="chip cg" style="font-size:10.5px;padding:2px 6px">${c.tag}</span>` : ''}</span><span class="sub" style="display:block">${c.kind} · ${c.n} commandes depuis mars</span></button>
+      <button class="ib" style="border:1.5px solid #E3E7DF;border-radius:14px" data-a="sheet" data-s="chat" aria-label="Écrire à ${c.name}">${ic(P.msg, 18)}</button></div>
+      <button class="r" data-a="go" data-v="order" data-id="${o.id}" style="background:#F5F6F2;border:0;border-radius:14px;padding:10px 12px;cursor:pointer;color:inherit;text-align:left"><span class="r f1" style="gap:10px">${IMG[o.items[0][0]] ? `<img src="${IMG[o.items[0][0]]}" alt="" style="width:34px;height:34px;object-fit:contain;mix-blend-mode:multiply">` : ''}<b style="font-size:14px">${itemsTxt(o)}</b></span><b style="font-size:14px">${fmt(total(o))} XPF</b></button>
+      <div class="sub r" style="gap:6px;color:#4A544C">${ic(P.truck, 14)}${o.deliv} · ${o.pay}</div>
+      <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:8px"><button class="btn bl" data-a="refuse" data-id="${o.id}">Refuser</button><button class="btn bg" data-a="accept" data-id="${o.id}">Accepter</button></div></div>`;
+    return `<div class="card lift">
+      <div class="r" style="justify-content:space-between"><span class="chip cg">Tu as été choisi</span><span class="sub" style="font-weight:600">${o.when}</span></div>
+      <div class="r"><span class="av cg">${c.ini}</span><div class="f1"><div class="nm">${c.name}</div><div class="sub">${itemsTxt(o)} · ${fmt(total(o))} XPF</div></div></div>
+      <div class="sub" style="color:#4A544C">${o.note}. Il reste à envoyer ta facture.</div>
+      <button class="btn bd" data-a="invoice" data-id="${o.id}">Envoyer la facture</button></div>`;
+  };
+  const dc = d => d.type === 'lexpol' ? `<div class="card">
+      <div class="r" style="justify-content:space-between"><span class="chip cy">Marché public · Lexpol</span><span class="sub" style="font-weight:700">${d.close}</span></div>
+      <div class="nm" style="line-height:1.35">${d.who} : ${d.what}</div><div class="sub" style="color:#4A544C">${d.lot}</div>
+      <button class="btn bl" data-a="go" data-v="demand" data-id="${d.id}">Voir le marché</button></div>`
+    : `<div class="card">
+      <div class="r" style="justify-content:space-between"><span class="chip cb">${d.who.startsWith('Cantine') ? 'Consultation d’une cantine' : 'Demande d’achat'}</span><span class="sub" style="font-weight:700;color:#7A5F00">${d.close}</span></div>
+      <div class="nm" style="line-height:1.35">${d.who} cherche ${d.what}</div>${d.total ? `<span class="chip cg" style="align-self:flex-start">${d.n} livraisons, ${d.total} au total</span>` : ''}
+      <div class="sub" style="color:#4A544C">${d.deliv} · à ${d.dist} · ${d.offers ? d.offers + ' offre' + (d.offers > 1 ? 's' : '') + ' déjà reçue' + (d.offers > 1 ? 's' : '') : 'aucune offre pour l’instant'}<br>Tu en as ≈ ${fmt(prod(d.pid).qty)} ${U[prod(d.pid).unit]} en stock</div>
+      <div class="g2"><button class="btn bl" data-a="go" data-v="demand" data-id="${d.id}">Détails</button><button class="btn bg" data-a="sheet" data-s="offer" data-id="${d.id}">Faire une offre</button></div></div>`;
+  const week = [];
+  if (deliv.length) week.push(['MAR\n22', 'cb', deliv.length + ' livraison' + (deliv.length > 1 ? 's' : '') + ' à préparer', deliv.map(o => S.clients[o.who].name).join(', '), 'orders', 'run']);
+  week.push(['JEU\n24', 'cg', 'Ta vente de la semaine ferme', 'Jeudi 18 h · commandes ouvertes à tous tes clients', 'stock', '']);
+  if (unpaid.length) week.push(['XPF', 'cy', unpaid.length + ' facture en attente de paiement', unpaid.map(o => S.clients[o.who].name + ' · ' + fmt(total(o)) + ' XPF').join(', '), 'orders', 'run']);
+  return `<div class="top">
+    <div class="r"><button data-a="home" aria-label="Accueil" style="border:0;background:none;padding:0;cursor:pointer;display:flex"><img src="${IMG.logo}" alt="" style="width:40px;height:40px;border-radius:12px;border:2px solid #fff;object-fit:cover"></button>
+    <div class="f1"><div style="font-size:15px;font-weight:800">Ia ora na, Teva</div><div style="font-size:12.5px;font-weight:600;color:#2C3D0B">Dimanche 20 décembre</div></div>
+    <button class="ib" data-a="toast" data-t="3 notifications : la commande de Snack Mana, la consultation de Taravao et le marché Lexpol." aria-label="Notifications">${ic(P.bell, 19, 1.9)}</button></div>
+    <h1 class="ttl">${head}</h1></div>
+    <div class="pad" style="margin-top:-30px">
+    ${todo.length ? todo.map(oc).join('') : `<div class="card lift r"><span class="av cg">${ic(P.check, 18, 2.6)}</span><b>Aucune commande en attente.</b></div>`}
+    <section style="display:flex;flex-direction:column;gap:10px"><h2 class="h2">Pour toi</h2>${opp.length ? opp.map(dc).join('') : '<div class="empty">Tu as répondu à toutes les demandes qui te correspondent.</div>'}</section>
+    ${check.length ? `<button data-a="go" data-v="review" class="card r" style="border:0;cursor:pointer;text-align:left;flex-direction:row;box-shadow:inset 0 0 0 1.5px #F4E08A;color:inherit"><span class="av cy">${ic(P.box, 19)}</span><span class="f1"><span class="nm" style="display:block;font-size:14.5px">${check.length} produit${check.length > 1 ? 's' : ''} à vérifier</span><span class="sub">${check.map(p => p.name).join(' et ')}, pas comptés depuis une semaine</span></span><span class="chev">${ic(P.chev, 18)}</span></button>` : ''}
+    <section style="display:flex;flex-direction:column;gap:10px"><h2 class="h2">Cette semaine</h2><div class="list">
+    ${week.map(w => `<button class="li" data-a="tab" data-v="${w[4]}" ${w[5] ? 'data-seg="run"' : ''}><span class="av ${w[1]}" style="width:38px;height:38px;border-radius:12px;font-size:11px;line-height:1.05;text-align:center;white-space:pre-line">${w[0]}</span><span class="f1"><span style="display:block;font-size:14px;font-weight:800">${w[2]}</span><span class="sub">${w[3]}</span></span><span class="chev">${ic(P.chev, 16)}</span></button>`).join('')}
+    </div></section></div>`;
+};
+
+V.stock = () => {
+  const q = S.q.trim().toLowerCase();
+  const all = S.products.filter(p => !q || p.name.toLowerCase().includes(q));
+  const check = all.filter(p => p.qty > 0 && p.age > 7 && !p.paused);
+  const sale = all.filter(p => p.qty > 0 && p.age <= 7 && !p.paused);
+  const paused = all.filter(p => p.paused && p.qty > 0);
+  const out = all.filter(p => p.qty === 0);
+  const row = p => `<button class="li" data-a="go" data-v="product" data-id="${p.id}">${tile(p)}<span class="f1"><span class="nm" style="display:block">${p.name}</span><span class="sub">${fmt(p.price)} XPF / ${p.unit === 'kg' ? 'kg' : p.unit === 'plateaux' ? 'plateau' : 'pièce'}</span></span><span class="qty">≈ ${fmt(p.qty)} <small>${U[p.unit]}</small><span class="sub" style="display:block;font-size:11.5px;font-weight:700;color:${p.age > 7 ? '#7A5F00' : '#3F5A12'}">${age(p.age)}</span></span></button>`;
+  return `<div class="bar" style="padding-bottom:0"><button data-a="home" aria-label="Accueil" style="border:0;background:none;padding:0;cursor:pointer;display:flex"><img src="${IMG.logo}" alt="" style="width:38px;height:38px;border-radius:11px;object-fit:cover"></button><h1 style="font-size:24px">Stock</h1></div>
+  <div class="pad">
+  <label class="r" style="height:48px;background:#fff;border-radius:15px;padding:0 14px;gap:10px;color:#5C675F">${ic(P.search, 18)}<input id="q" value="${esc(S.q)}" placeholder="Chercher un produit" aria-label="Chercher un produit" style="flex:1;border:0;outline:0;background:transparent;font-size:16px;color:#18201B"></label>
+  <div class="card" style="gap:10px"><div class="r"><span class="av cg">${ic('calendar-check', 22, 'duotone')}</span><div class="f1"><b style="display:block;font-size:14.5px">Vente de la semaine ouverte</b><span class="sub">Commandes jusqu’à jeudi 18 h · livraison mardi · 3 commandes</span></div></div><div class="g2"><button class="btn bl" data-a="toast" data-t="La vente en cours se modifie ici : produits, dates, lieux.">Modifier</button><button class="btn bs" data-a="sheet" data-s="cycle">Ouvrir une vente</button></div></div>
+  <div id="stocklist" style="display:flex;flex-direction:column;gap:20px">
+  ${check.length ? `<section style="display:flex;flex-direction:column;gap:10px"><div class="r" style="justify-content:space-between"><div><h2 class="h2">À vérifier</h2><div class="sub">Pas comptés depuis plus d’une semaine</div></div><button class="btn by" style="height:40px;padding:0 14px" data-a="go" data-v="review">Vérifier</button></div><div class="list" style="box-shadow:inset 0 0 0 1.5px #F4E08A">${check.map(row).join('')}</div></section>` : ''}
+  <section style="display:flex;flex-direction:column;gap:10px"><h2 class="h2">En vente</h2>${sale.length ? `<div class="list">${sale.map(row).join('')}</div>` : '<div class="empty">Aucun produit.</div>'}</section>
+  ${paused.length ? `<section style="display:flex;flex-direction:column;gap:10px"><h2 class="h2">En pause <span class="sub" style="font-weight:600">· invisibles pour les acheteurs</span></h2><div class="list">${paused.map(row).join('')}</div></section>` : ''}
+  ${out.length ? `<section style="display:flex;flex-direction:column;gap:10px"><h2 class="h2">Épuisés</h2><div class="list">${out.map(p => `<button class="li" data-a="go" data-v="product" data-id="${p.id}"><span style="opacity:.55">${tile(p)}</span><span class="f1"><span class="nm" style="display:block;color:#5C675F">${p.name}</span><span class="sub">${p.next || 'Plus de stock'}</span></span><span class="chev">${ic(P.chev, 16)}</span></button>`).join('')}</div></section>` : ''}
+  <button class="btn bl" data-a="sheet" data-s="np">${ic(P.plus, 18, 2.4)}Ajouter un produit</button>
+  </div></div>`;
+};
+
+V.product = () => {
+  const p = prod(S.id);
+  const unitWord = p.unit === 'kg' ? 'kg' : p.unit === 'plateaux' ? 'plateau' : 'pièce';
+  return backBar(p.name) + `<div class="pad" style="padding-top:8px">
+  <div style="background:${TINT[p.cat]};border-radius:24px;height:200px;display:flex;align-items:center;justify-content:center;position:relative">${IMG[p.id] ? `<img src="${IMG[p.id]}" alt="" style="width:150px;height:150px;object-fit:contain;mix-blend-mode:multiply">` : `<b style="font-size:72px;color:#4A6E0F">${esc(p.name[0])}</b>`}
+  <span class="chip ${p.paused ? 'cn' : p.qty === 0 ? 'cn' : 'cg'}" style="position:absolute;top:14px;left:14px;background:#fff">${p.paused ? 'En pause' : p.qty === 0 ? 'Épuisé' : 'En vente'}</span></div>
+  <div class="card">
+    <div class="r" style="justify-content:space-between;align-items:flex-end"><div><div class="sub" style="font-weight:700">Stock estimé</div><div style="font-size:34px;font-weight:800;letter-spacing:-.8px;line-height:1.1">≈ ${fmt(p.qty)} <span style="font-size:17px;color:#5C675F">${ULONG[p.unit]}</span></div></div><span class="chip ${p.age > 7 ? 'cy' : 'cg'}">${age(p.age)}</span></div>
+    <div class="tl">${p.hist.slice(0, 4).map(h => `<div><i style="background:${h[2] < 0 ? '#3BBCDA' : '#94C122'}"></i><span class="f1">${h[1]}</span><b style="font-variant-numeric:tabular-nums">${h[1] === 'Compté' ? '' : h[2] > 0 ? '+' : ''}${fmt(h[2])} ${U[p.unit]}</b><span class="sub" style="width:42px;text-align:right">${h[0]}</span></div>`).join('')}</div>
+    <button class="btn bg" data-a="sheet" data-s="update" data-id="${p.id}">Mettre à jour le stock</button>
+  </div>
+  <div class="card">
+    <div class="r" style="justify-content:space-between"><h2 class="h2">Prix</h2><button class="btn bl" style="height:36px;padding:0 12px;font-size:13px" data-a="toast" data-t="Les prix se modifient ici, par type d’acheteur.">Modifier</button></div>
+    <div class="kv"><div><span>Prix de base</span><span>${fmt(p.price)} XPF / ${unitWord}</span></div>${p.prices.map(x => `<div><span>${x[0]}</span><span>${fmt(x[1])} XPF</span></div>`).join('')}</div>
+  </div>
+  <div class="card">
+    <div class="r"><span class="f1"><span class="nm" style="display:block;font-size:15px">Visible par les acheteurs</span><span class="sub">Coupe pour mettre en pause sans toucher au stock (réservé, vacances).</span></span><button class="sw" role="switch" aria-checked="${!p.paused && p.qty > 0}" aria-label="Visible par les acheteurs" data-a="pause" data-id="${p.id}"></button></div>
+    <div class="origin r" style="gap:8px">${ic(P.eye, 16)}<span>Les acheteurs voient : ${p.qty > 0 && !p.paused ? '≈ ' + fmt(p.qty) + ' ' + ULONG[p.unit] + ', ' + age(p.age) : 'rien, le produit est masqué'}</span></div>
+  </div></div>`;
+};
+
+V.review = () => {
+  const list = S.products.filter(p => p.qty > 0 || S.rev.done?.includes(p.id)).slice().sort((a, b) => b.age - a.age);
+  if (!S.rev.list) S.rev.list = list.map(p => ({ id: p.id, est: p.qty, qty: p.qty }));
+  const L = S.rev.list, i = S.rev.i, n = L.length;
+  const segs = L.map((_, k) => `<span style="flex:1;height:5px;border-radius:3px;background:${k < i ? '#94C122' : k === i ? '#18201B' : '#E8EBE4'}"></span>`).join('');
+  const head = `<div style="padding:54px 16px 0;display:flex;flex-direction:column;gap:14px"><div class="r" style="justify-content:space-between"><button class="ib" style="background:#F3F5F0" data-a="back" aria-label="Fermer">${ic(P.x, 18, 2.2)}</button><b style="font-size:15px">Vérifier le stock</b><span class="sub" style="width:44px;text-align:right;font-size:14px;font-weight:700">${Math.min(i + 1, n)} / ${n}</span></div><div style="display:flex;gap:4px">${segs}</div></div>`;
+  if (i >= n) return head + `<div style="padding:36px 20px;display:flex;flex-direction:column;gap:18px">
+    <span style="width:92px;height:92px;border-radius:46px;background:#94C122;display:flex;align-items:center;justify-content:center">${ic(P.check, 44, 2.6)}</span>
+    <h1 class="ttl" style="font-size:30px">Ton stock<br>est à jour</h1>
+    <p style="margin:0;color:#4A544C;font-size:15px">${n} produits vérifiés. Les acheteurs voient maintenant les vraies quantités, datées d’aujourd’hui.</p>
+    <div class="g2"><div class="card" style="background:#EEF6DB"><b style="font-size:28px">${S.rev.yes}</b><span class="sub" style="font-weight:700;color:#3F5A12">en vente</span></div><div class="card" style="background:#EEF0EC"><b style="font-size:28px">${S.rev.no}</b><span class="sub" style="font-weight:700">épuisés, masqués</span></div></div>
+    <div class="card r" style="flex-direction:row;background:#fff"><span class="av" style="background:#F5F6F2">${ic(P.bell, 18, 1.9)}</span><div><b style="font-size:14px">Prochain rappel lundi 28/12, 6 h</b><div class="sub">Par notification, ou par SMS sans l’appli</div></div></div>
+    <button class="btn bd" style="height:56px" data-a="home">Revenir à l’accueil</button></div>`;
+  const it = L[i], p = prod(it.id);
+  return head + `<div style="padding:18px 16px 22px;display:flex;flex-direction:column;gap:16px;min-height:calc(100% - 120px)">
+    <h1 class="ttl">Il te reste<br>combien ?</h1>
+    <div style="background:${TINT[p.cat]};border-radius:28px;height:270px;position:relative;display:flex;align-items:center;justify-content:center">
+      <span class="chip ${p.age > 7 ? 'cy' : 'cg'}" style="position:absolute;top:14px;left:14px;background:#fff">${age(p.age)}</span>
+      ${IMG[p.id] ? `<img src="${IMG[p.id]}" alt="" style="width:160px;height:160px;object-fit:contain;mix-blend-mode:multiply;margin-top:-24px">` : ''}
+      <div class="r" style="position:absolute;left:18px;right:18px;bottom:16px;justify-content:space-between;align-items:flex-end"><b style="font-size:25px;letter-spacing:-.4px">${p.name}</b><span style="background:#fff;border-radius:12px;padding:7px 11px;font-weight:800;font-size:14.5px">${fmt(p.price)} XPF</span></div></div>
+    <div class="step"><button class="rb" data-a="rev-dec" aria-label="Moins">${ic(P.minus, 18, 2.6)}</button><div class="n" data-live="n">${fmt(it.qty)} <small>${U[p.unit]}</small><div class="sub" style="font-size:12.5px;font-weight:600;letter-spacing:0">on estime ≈ ${fmt(it.est)} ${U[p.unit]}</div></div><button class="rb" data-a="rev-inc" aria-label="Plus">${ic(P.plus, 18, 2.6)}</button></div>
+    <div class="origin">${p.hist.slice().reverse().map(h => h[1] === 'Compté' ? fmt(h[2]) + ' ' + U[p.unit] + ' comptés le ' + h[0] : (h[2] > 0 ? '+' : '') + fmt(h[2]) + ' ' + U[p.unit] + ' (' + h[1].toLowerCase() + ')').join(', puis ')}</div>
+    <div data-live="revbtn" style="margin-top:auto;display:grid;grid-template-columns:1fr 1.5fr;gap:10px"><button class="btn bl" style="height:58px;border-radius:20px" data-a="rev-no">Plus rien</button><button class="btn bg" style="height:58px;border-radius:20px" data-a="rev-yes">${ic(P.check, 18, 2.8)}Valider ${fmt(it.qty)} ${U[p.unit]}</button></div></div>`;
+};
+
+V.orders = () => {
+  const groups = { todo: ['new', 'invoice'], run: ['deliver', 'unpaid'], done: ['done'] };
+  const cnt = k => S.orders.filter(o => groups[k].includes(o.status)).length;
+  const list = S.orders.filter(o => groups[S.seg].includes(o.status));
+  return `<div class="bar" style="padding-bottom:0"><button data-a="home" aria-label="Accueil" style="border:0;background:none;padding:0;cursor:pointer;display:flex"><img src="${IMG.logo}" alt="" style="width:38px;height:38px;border-radius:11px;object-fit:cover"></button><h1 style="font-size:24px">Commandes</h1></div>
+  <div class="pad"><div class="seg">${[['todo', 'À traiter'], ['run', 'En cours'], ['done', 'Terminées']].map(s => `<button aria-pressed="${S.seg === s[0]}" data-a="seg" data-k="${s[0]}">${s[1]} ${cnt(s[0])}</button>`).join('')}</div>
+  ${list.length ? `<div class="list">${list.map(o => { const c = S.clients[o.who], st = STATUS[o.status]; return `<button class="li" data-a="go" data-v="order" data-id="${o.id}"><span class="av ${st[1]}">${c.ini}</span><span class="f1"><span class="r" style="justify-content:space-between;gap:8px"><span class="nm" style="font-size:14.5px">${c.name}</span><b style="font-size:14px;white-space:nowrap">${fmt(total(o))} XPF</b></span><span class="sub" style="display:block;margin:2px 0 6px">${itemsTxt(o)}</span><span class="chip ${st[1]}">${st[0]}</span> <span class="sub">${o.deliv}</span></span></button>`; }).join('')}</div>` : '<div class="empty">Rien ici pour l’instant.</div>'}
+  </div>`;
+};
+
+V.order = () => {
+  const o = order(S.id), c = S.clients[o.who], st = STATUS[o.status];
+  const steps = [['Commande reçue', o.when, true], ['Acceptée', '', o.status !== 'new'], ['Livrée', '', ['unpaid', 'done'].includes(o.status) || (o.status === 'invoice' && false)], ['Payée', '', o.status === 'done']];
+  const actions = {
+    new: `<div style="display:grid;grid-template-columns:1fr 1.6fr;gap:8px"><button class="btn bl" data-a="refuse" data-id="${o.id}">Refuser</button><button class="btn bg" data-a="accept" data-id="${o.id}">Accepter</button></div>`,
+    invoice: `<button class="btn bd" data-a="invoice" data-id="${o.id}">Envoyer la facture</button>`,
+    deliver: `<button class="btn bg" data-a="deliver" data-id="${o.id}">${ic(P.truck, 18)}Marquer comme livrée</button>`,
+    unpaid: `<div class="g2"><button class="btn bl" data-a="toast" data-t="Relance envoyée à ${c.name}, avec la facture en pièce jointe.">Relancer</button><button class="btn bg" data-a="paid" data-id="${o.id}">Paiement reçu</button></div>`,
+    done: `<button class="btn bl" data-a="toast" data-t="La facture s’ouvre en PDF.">${ic(P.doc, 18)}Voir la facture</button>`
+  }[o.status];
+  return backBar('Commande ' + o.id, `<span class="chip ${st[1]}">${st[0]}</span>`) + `<div class="pad" style="padding-top:8px">
+  <div class="card"><div class="r"><span class="av cb">${c.ini}</span><button class="f1" data-a="go" data-v="client" data-id="${o.who}" style="border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit"><span class="nm" style="display:block">${c.name}</span><span class="sub">${c.kind} · ${c.n} commandes</span></button><button class="ib" style="border:1.5px solid #E3E7DF;border-radius:14px" data-a="sheet" data-s="chat" aria-label="Écrire">${ic(P.msg, 18)}</button></div>
+  ${c.note ? `<div class="origin">Ta note : ${c.note}</div>` : ''}</div>
+  <div class="card"><h2 class="h2">Produits</h2>${o.items.map(i => { const p = prod(i[0]); return `<div class="r">${tile(p)}<span class="f1"><b style="display:block">${p.name}</b><span class="sub">${i[1]} ${ULONG[p.unit]}</span></span><b>${fmt(i[2])} XPF</b></div>`; }).join('')}
+  <div class="kv"><div class="hl"><span>Total</span><span>${fmt(total(o))} XPF</span></div><div><span>Livraison</span><span>${o.deliv}</span></div><div><span>Paiement</span><span>${o.pay}</span></div>${o.note ? `<div><span>Origine</span><span>${o.note}</span></div>` : ''}</div></div>
+  <div class="card"><h2 class="h2">Suivi</h2><div class="tl">${steps.map(s => `<div class="${s[2] ? '' : 'off'}"><i></i><span class="f1">${s[0]}</span><span class="sub">${s[1]}</span></div>`).join('')}</div></div>
+  ${actions}</div>`;
+};
+
+V.demands = () => {
+  const list = S.demands.filter(d => S.filt === 'all' || (S.filt === 'match' && d.match) || (S.filt === 'lexpol' && d.type === 'lexpol'));
+  return `<div class="bar" style="padding-bottom:0"><button data-a="home" aria-label="Accueil" style="border:0;background:none;padding:0;cursor:pointer;display:flex"><img src="${IMG.logo}" alt="" style="width:38px;height:38px;border-radius:11px;object-fit:cover"></button><h1 style="font-size:24px">Demandes</h1></div>
+  <div class="pad"><div class="sub" style="margin-top:-12px">Ce que les acheteurs cherchent en ce moment</div>
+  <div class="seg">${[['match', 'Pour toi'], ['all', 'Toutes'], ['lexpol', 'Marchés publics']].map(s => `<button aria-pressed="${S.filt === s[0]}" data-a="filt" data-k="${s[0]}">${s[1]}</button>`).join('')}</div>
+  <div class="list">${list.map(d => `<button class="li" data-a="go" data-v="demand" data-id="${d.id}"><span class="av ${d.type === 'lexpol' ? 'cy' : d.match ? 'cb' : 'cn'}" style="font-size:11px">${d.type === 'lexpol' ? 'MP' : d.who.split(' ').map(w => w[0]).filter(x => /[A-Z]/.test(x)).slice(0, 2).join('')}</span><span class="f1"><span class="nm" style="display:block;font-size:14.5px;line-height:1.3">${d.type === 'lexpol' ? d.what : d.what}</span><span class="sub" style="display:block">${d.who}${d.dist ? ' · ' + d.dist : ''}</span><span class="r" style="gap:6px;margin-top:6px">${d.answered ? '<span class="chip cg">Offre envoyée</span>' : d.match ? '<span class="chip cg">Dans ton catalogue</span>' : ''}<span class="sub" style="font-weight:700;color:#7A5F00">${d.close}</span></span></span><span class="chev">${ic(P.chev, 16)}</span></button>`).join('')}</div>
+  <div class="origin r" style="gap:8px;background:#fff">${ic(P.bell, 16, 1.9)}<span>Tu es prévenu dès qu’une demande correspond à tes produits. Réglage dans Compte, Mes alertes.</span></div>
+  </div>`;
+};
+
+V.demand = () => {
+  const d = dem(S.id);
+  if (d.type === 'lexpol') return backBar('Marché public') + `<div class="pad" style="padding-top:8px"><div class="card"><span class="chip cy" style="align-self:flex-start">Repéré sur Lexpol</span><h2 class="ttl" style="font-size:21px">${d.who} : ${d.what}</h2><div class="sub" style="color:#4A544C">${d.lot}</div>
+  <div class="kv"><div><span>Date limite</span><span>12/01/2027</span></div><div><span>Pourquoi toi</span><span>Tu vends du manioc et du potiron</span></div><div><span>Forme</span><span>Marché public, dossier à déposer</span></div></div>
+  <a class="btn bg" href="https://lexpol.cloud.pf" style="text-decoration:none">Ouvrir sur Lexpol</a><button class="btn bl" data-a="toast" data-t="Le SAC de la CAPL peut t’aider à monter le dossier. Demande envoyée.">Demander de l’aide à la CAPL</button></div></div>`;
+  const p = d.pid ? prod(d.pid) : null;
+  const B = d.buyer || {};
+  const crit = (d.weights || []).map(w => `<div><span style="width:92px;flex:none">${w[0]}</span><span class="f1"><b style="width:${w[1]}%"></b></span><span style="width:40px;text-align:right;font-weight:700">${w[1]} %</span></div>`).join('');
+  return backBar(d.who.startsWith('Cantine') ? 'Consultation' : 'Demande d’achat') + `<div class="pad" style="padding-top:8px">
+  <div class="card">
+    <span class="chip ${d.match ? 'cb' : 'cn'}" style="align-self:flex-start">${d.who.startsWith('Cantine') ? 'Consultation d’une cantine' : 'Demande d’achat'} · ${d.close}</span>
+    <h2 class="ttl" style="font-size:22px">${d.who} cherche ${d.what}</h2>
+    ${d.recur ? `<div class="origin" style="background:#EEF6DB;color:#2C3D0B"><b>${d.recur}</b>${d.total ? ', soit ' + d.total + ' au total' : ''}</div>` : ''}
+  </div>
+  ${B.name ? `<div class="card"><h2 class="h2">L’acheteur</h2>
+    <div class="r"><span class="av cb">${ic(P.school, 22, 'duotone')}</span><div class="f1"><div class="nm">${B.name}</div><div class="sub">${B.place}</div></div></div>
+    <div class="g2"><div class="origin"><b style="display:block;font-size:18px;color:#18201B">${B.meals}</b>repas par jour</div><div class="origin"><b style="display:block;font-size:18px;color:#18201B">${B.orders}</b>achats sur Matete</div></div>
+    <div class="r sub" style="gap:6px;color:#3F5A12;font-weight:700">${ic(P.star, 16, 'fill')}${B.trust}</div>
+    <div class="r" style="justify-content:space-between"><span class="sub">Contact : ${B.contact}</span><button class="btn bl" style="height:38px;padding:0 12px;font-size:13px" data-a="sheet" data-s="ask" data-id="${d.id}">Poser une question</button></div>
+  </div>` : ''}
+  <div class="card"><h2 class="h2">Le besoin</h2>
+    <div class="kv"><div><span>Produit</span><span>${d.what.split(' toutes')[0]}</span></div>${(d.spec || []).map(x => `<div><span>${x[0]}</span><span>${x[1]}</span></div>`).join('')}</div></div>
+  <div class="card"><h2 class="h2">Livraison et paiement</h2>
+    <div class="kv"><div><span>Première livraison</span><span>${d.deliv}</span></div>${d.where ? `<div><span>Lieu</span><span>${d.where}</span></div>` : ''}<div><span>Distance</span><span>${d.dist} de chez toi</span></div><div><span>Paiement</span><span>${d.pay}</span></div></div></div>
+  ${crit ? `<div class="card"><h2 class="h2">Comment la cantine choisit</h2><div class="bars">${crit}</div>
+    <div class="tl">${(d.steps || []).map(x => `<div><i></i><span class="f1">${x[0]}</span><span class="sub">${x[1]}</span></div>`).join('')}</div>
+    <div class="sub">${d.offers} offre${d.offers > 1 ? 's' : ''} déjà reçue${d.offers > 1 ? 's' : ''}. Les prix des autres restent cachés.</div></div>` : ''}
+  ${p ? `<div class="origin" style="background:#fff">Tu as ≈ ${fmt(p.qty)} ${ULONG[p.unit]} de ${p.name.toLowerCase()}, ${age(p.age)}.${d.need ? ' ' + d.need : ''}</div>` : `<div class="origin" style="background:#fff">Ce produit n’est pas dans ton catalogue. Tu peux quand même proposer, ou l’ajouter.</div>`}
+  ${d.answered ? '<div class="btn bs">Offre envoyée · choix le 23/12</div>' : `<button class="btn bg" style="height:52px" data-a="sheet" data-s="offer" data-id="${d.id}">Faire une offre</button>`}
+  </div>`;
+};
+
+V.account = () => {
+  const rows = [
+    [P.store, 'g', 'Ma vitrine', 'Ce que voient les acheteurs sur ta page', 'toast', 'Ta vitrine publique : description, photos, lieux de livraison, produits.'],
+    [P.users, 'b', 'Mes clients', '5 clients, dont 1 abonnement', 'go', 'clients'],
+    [P.chart, 'y', 'Tableau de bord et rapports', 'Ventes, prévisions, export', 'go', 'dashboard'],
+    [P.plant, 'g', 'Mon exploitation', 'Surfaces, calendrier de culture, récoltes prévues', 'toast', 'Module d’exploitation : surfaces, calendrier, prévisions de récolte, devis et factures.'],
+    [P.globe, 'b', 'Langue', 'Français · Reo Tahiti · English', 'toast', 'Choix de la langue de l’application.'],
+    [P.help, 'n', 'Aide', 'Écrire au SAC de la CAPL', 'toast', 'Le chat avec le SAC de la CAPL s’ouvre ici.']
+  ];
+  return `<div class="bar" style="padding-bottom:0"><button data-a="home" aria-label="Accueil" style="border:0;background:none;padding:0;cursor:pointer;display:flex"><img src="${IMG.logo}" alt="" style="width:38px;height:38px;border-radius:11px;object-fit:cover"></button><h1 style="font-size:24px">Compte</h1></div>
+  <div class="pad">
+  <div class="card"><div class="r"><span class="av cg" style="width:56px;height:56px;border-radius:18px;font-size:18px">GT</span><div class="f1"><div class="nm" style="font-size:17px">Groupement Taravao Bio</div><div class="sub">Teva, gérant · Taravao, Tahiti</div></div></div>
+  <div class="kv"><div><span>Numéro Tahiti</span><span>Vérifié avec l’ISPF ✓</span></div><div><span>Activité</span><span>Culture de légumes et tubercules</span></div><div><span>Profil</span><span>Vendeur, boutique multi-producteurs</span></div></div></div>
+  <div class="card"><h2 class="h2">Mes alertes</h2>
+  ${[['lexpol', 'Marchés publics alimentaires', 'Te AriAri et Lexpol'], ['demandes', 'Demandes d’achat', 'Manioc, potiron, banane, avocat'], ['rappel', 'Rappel du lundi', 'Vérifier mon stock à 6 h']].map(a => `<div class="r"><span class="f1"><b style="display:block;font-size:14.5px">${a[1]}</b><span class="sub">${a[2]}</span></span><button class="sw" role="switch" aria-checked="${S.alerts[a[0]]}" aria-label="${a[1]}" data-a="alert" data-k="${a[0]}"></button></div>`).join('')}</div>
+  <div class="list">${rows.map(r => `<button class="li" data-a="${r[4]}" ${r[4] === 'go' ? `data-v="${r[5]}"` : `data-t="${r[5]}"`}>${itile(r[0], r[1], 42)}<span class="f1"><b style="display:block;font-size:14.5px">${r[2]}</b><span class="sub">${r[3]}</span></span><span class="chev">${ic(P.chev, 16)}</span></button>`).join('')}</div>
+  <button class="btn bl" data-a="reset">Se déconnecter (remet la démo à zéro)</button></div>`;
+};
+
+V.clients = () => backBar('Mes clients') + `<div class="pad" style="padding-top:8px"><div class="list">${Object.entries(S.clients).map(([k, c]) => `<button class="li" data-a="go" data-v="client" data-id="${k}"><span class="av ${k === 'part' ? 'cn' : 'cb'}">${c.ini}</span><span class="f1"><span class="r" style="gap:6px"><b style="font-size:14.5px">${c.name}</b>${c.tag ? `<span class="chip cg" style="font-size:10.5px;padding:2px 6px">${c.tag}</span>` : ''}</span><span class="sub" style="display:block">${c.n} ${k === 'part' ? 'ventes' : 'commandes'} · ${fmt(c.ca)} XPF · dernière le ${c.last}</span></span><span class="chev">${ic(P.chev, 16)}</span></button>`).join('')}</div>
+<div class="origin" style="background:#fff">Les ventes notées hors Matete (à la voix ou à la main) arrivent ici aussi, avec le client.</div></div>`;
+
+V.client = () => {
+  const c = S.clients[S.id];
+  const os = S.orders.filter(o => o.who === S.id);
+  return backBar(c.name) + `<div class="pad" style="padding-top:8px"><div class="card"><div class="r"><span class="av cb" style="width:56px;height:56px;border-radius:18px">${c.ini}</span><div class="f1"><div class="nm" style="font-size:17px">${c.name}</div><div class="sub">${c.kind}</div></div></div>
+  <div class="g2"><div class="origin"><b style="display:block;font-size:20px;color:#18201B">${c.n}</b>${S.id === 'part' ? 'ventes' : 'commandes'}</div><div class="origin"><b style="display:block;font-size:20px;color:#18201B">${fmt(c.ca)}</b>XPF au total</div></div>
+  ${c.note ? `<div class="origin"><b>Note privée :</b> ${c.note}</div>` : ''}
+  ${S.id !== 'part' ? `<button class="btn bl" data-a="sheet" data-s="chat">${ic(P.msg, 18)}Écrire</button>` : ''}</div>
+  ${os.length ? `<h2 class="h2">Commandes</h2><div class="list">${os.map(o => `<button class="li" data-a="go" data-v="order" data-id="${o.id}"><span class="f1"><b style="display:block;font-size:14px">${itemsTxt(o)}</b><span class="sub">${o.deliv}</span></span><span class="chip ${STATUS[o.status][1]}">${STATUS[o.status][0]}</span></button>`).join('')}</div>` : ''}</div>`;
+};
+
+V.dashboard = () => {
+  const byP = [['Banane plantain', 41200], ['Œufs plein air', 36000], ['Avocat', 22800], ['Manioc', 15600], ['Gingembre', 12800]];
+  const mx = byP[0][1];
+  return backBar('Tableau de bord') + `<div class="pad" style="padding-top:8px">
+  <div class="card"><div class="sub" style="font-weight:700">Décembre, jusqu’ici</div><div style="font-size:34px;font-weight:800;letter-spacing:-.8px">128 400 XPF</div>
+  <div style="display:flex;height:12px;border-radius:6px;overflow:hidden"><span style="width:75%;background:#94C122"></span><span style="width:25%;background:#3BBCDA"></span></div>
+  <div class="r sub" style="gap:14px;font-weight:600"><span class="r" style="gap:5px"><i style="width:8px;height:8px;border-radius:2px;background:#94C122"></i>Sur Matete 96 200</span><span class="r" style="gap:5px"><i style="width:8px;height:8px;border-radius:2px;background:#3BBCDA"></i>Hors Matete 32 200</span></div></div>
+  <div class="g2"><div class="card" style="gap:2px"><b style="font-size:24px">21</b><span class="sub">commandes</span></div><div class="card" style="gap:2px"><b style="font-size:24px">4</b><span class="sub">offres gagnées</span></div></div>
+  <div class="card"><h2 class="h2">Par produit</h2><div class="bars">${byP.map(b => `<div><span style="width:110px;flex:none">${b[0]}</span><span class="f1"><b style="width:${(b[1] / mx * 100).toFixed(0)}%"></b></span><span style="width:58px;text-align:right;font-weight:700">${fmt(Math.round(b[1] / 100) / 10).toString().replace('.', ',')} k</span></div>`).join('')}</div></div>
+  <div class="card"><h2 class="h2">Rapports</h2><div class="sub">Choisis la période et les données, le rapport se prépare en PDF ou en tableur.</div><div class="g2"><button class="btn bl" data-a="toast" data-t="Rapport PDF préparé pour décembre.">PDF</button><button class="btn bl" data-a="toast" data-t="Fichier tableur préparé pour décembre.">Tableur</button></div></div>
+  <div class="sub">Données fictives.</div></div>`;
+};
+
+V.signup = () => {
+  const s = S.su, n = 5;
+  const head = `<div style="padding:54px 16px 0;display:flex;flex-direction:column;gap:14px"><div class="r" style="justify-content:space-between"><button class="ib" style="background:#F3F5F0" data-a="${s.step > 1 && s.step < 5 ? 'su-back' : 'home'}" aria-label="Retour">${ic(s.step > 1 && s.step < 5 ? P.back : P.x, 18, 2.2)}</button><b style="font-size:15px">Créer mon compte</b><span class="sub" style="width:44px;text-align:right;font-weight:700">${Math.min(s.step, 4)} / 4</span></div><div style="display:flex;gap:4px">${[1, 2, 3, 4].map(k => `<span style="flex:1;height:5px;border-radius:3px;background:${k < s.step ? '#94C122' : k === s.step ? '#18201B' : '#E8EBE4'}"></span>`).join('')}</div></div>`;
+  let body = '';
+  if (s.step === 1) body = `<h1 class="ttl">Ton numéro Tahiti</h1><p class="sub" style="font-size:14.5px;margin:0">On vérifie ton entreprise auprès de l’ISPF et on remplit ta fiche à ta place.</p>
+    <label class="card" style="gap:6px"><span class="sub" style="font-weight:700">Numéro Tahiti</span><input id="sunum" value="${esc(s.num)}" style="border:0;outline:0;font-size:24px;font-weight:800;letter-spacing:1px;background:transparent;color:#18201B" inputmode="text" autocomplete="off"></label>
+    <button class="btn bg" style="height:54px;margin-top:auto" data-a="su-check">Vérifier</button>
+    <button class="btn bl" data-a="toast" data-t="Demande d’aide envoyée au SAC de la CAPL : un agent te rappelle.">Je n’y arrive pas, aidez-moi</button>`;
+  if (s.step === 2) body = `<h1 class="ttl">C’est bien toi ?</h1><div class="r sub" style="gap:6px;color:#3F5A12;font-weight:700">${ic('seal-check', 16, 'fill')}Trouvé auprès de l’ISPF</div>
+    <div class="kv"><div><span>Nom</span><span>Moana Teriitahi</span></div><div><span>Activité</span><span>Culture de légumes et tubercules</span></div><div><span>Code APE</span><span>01.13Z</span></div><div><span>Commune</span><span>Mataiea, Tahiti</span></div><div><span>Numéro Tahiti</span><span>${esc(s.num)}</span></div></div>
+    <div class="origin r" style="gap:8px;background:#EEF6DB;color:#2C3D0B">${ic('check-circle', 18, 'fill')}<span>Activité agricole reconnue : tu peux vendre sur Matete.</span></div>
+    <div style="margin-top:auto;display:grid;grid-template-columns:1fr 1.6fr;gap:8px"><button class="btn bl" style="height:54px" data-a="su-back">Non</button><button class="btn bg" style="height:54px" data-a="su-next">Oui, c’est moi</button></div>`;
+  if (s.step === 3) body = `<h1 class="ttl">Tu veux surtout…</h1>${[['vend', 'Vendre mes produits', 'Une boutique, des ventes, des réponses aux cantines', 'storefront', 'g'], ['achete', 'Acheter des produits locaux', 'Publier mes besoins, commander', 'shopping-cart', 'b'], ['vitrine', 'Être visible, sans vendre en ligne', 'Une vitrine, et vendre via une boutique voisine', 'eye', 'y']].map(o => `<button class="act" style="background:#fff;border:2px solid ${s.prof === o[0] ? '#94C122' : '#EEF0EA'}" data-a="su-prof" data-k="${o[0]}">${itile(o[3], o[4], 46)}<span class="f1"><b style="display:block;font-size:15.5px">${o[1]}</b><span class="sub">${o[2]}</span></span>${s.prof === o[0] ? `<span style="color:#4A6E0F">${ic('check-circle', 22, 'fill')}</span>` : ''}</button>`).join('')}
+    <button class="btn bg" style="height:54px;margin-top:auto" data-a="su-next">Continuer</button>`;
+  if (s.step === 4) body = `<h1 class="ttl">Comment te joindre ?</h1>
+    <label class="card" style="gap:6px"><span class="sub" style="font-weight:700">Téléphone</span><input value="87 12 34 56" style="border:0;outline:0;font-size:18px;font-weight:700;background:transparent;color:#18201B" inputmode="tel"></label>
+    <label class="card" style="gap:6px"><span class="sub" style="font-weight:700">E-mail (facultatif)</span><input value="moana.teriitahi@mail.pf" style="border:0;outline:0;font-size:16px;font-weight:600;background:transparent;color:#18201B" inputmode="email"></label>
+    <div class="card r" style="flex-direction:row"><span class="f1"><b style="display:block;font-size:14.5px">Alertes par SMS</b><span class="sub">Pour ceux qui n’ouvrent pas l’appli : commandes, demandes, rappel du lundi</span></span><button class="sw" role="switch" aria-checked="${s.sms}" aria-label="Alertes par SMS" data-a="su-sms"></button></div>
+    <button class="btn bg" style="height:54px;margin-top:auto" data-a="su-next">Envoyer ma demande</button>`;
+  if (s.step === 5) body = `<span style="width:92px;height:92px;border-radius:46px;background:#94C122;display:flex;align-items:center;justify-content:center;margin-top:20px">${ic('paper-plane-right', 40, 'fill')}</span><h1 class="ttl" style="font-size:30px">Demande envoyée</h1><p style="margin:0;color:#4A544C;font-size:15px">Le SAC de la CAPL valide ton compte, en général sous 24 heures. Tu reçois un SMS avec le guide pour bien démarrer.</p>
+    <div class="card r" style="flex-direction:row"><span class="av cb">${ic('lifebuoy', 20, 'duotone')}</span><span class="f1"><b style="display:block;font-size:14px">Une question ?</b><span class="sub">Le SAC répond dans l’appli, en direct.</span></span></div>
+    <button class="btn bd" style="height:56px;margin-top:auto" data-a="home">Découvrir l’application</button>`;
+  return head + `<div style="padding:22px 16px 22px;display:flex;flex-direction:column;gap:16px;min-height:calc(100% - 120px)">${body}</div>`;
+};
+const VIEWS = {
+  today: { r: V.today, tab: null }, stock: { r: V.stock, tab: 'stock' }, product: { r: V.product, tab: 'stock' }, review: { r: V.review, full: true },
+  orders: { r: V.orders, tab: 'orders' }, order: { r: V.order, tab: 'orders' }, demands: { r: V.demands, tab: 'demands' }, demand: { r: V.demand, tab: 'demands' },
+  account: { r: V.account, tab: 'account' }, signup: { r: V.signup, full: true }, clients: { r: V.clients, tab: 'account' }, client: { r: V.client, tab: 'account' }, dashboard: { r: V.dashboard, tab: 'account' }
+};
+
+/* ---------- Barre du bas, panneaux, messages ---------- */
+function nav(tab) {
+  const newO = S.orders.filter(o => o.status === 'new' || o.status === 'invoice').length;
+  const newD = S.demands.filter(d => d.match && !d.answered).length;
+  const b = (k, label, icon, badge) => `<button data-a="tab" data-v="${k}" ${tab === k ? 'aria-current="page"' : ''}><span class="ic">${ic(icon, 24, tab === k ? 'fill' : 'regular')}</span>${label}${badge ? `<span class="badge">${badge}</span>` : ''}</button>`;
+  return `<nav class="nb" aria-label="Navigation">${b('stock', 'Stock', P.box)}${b('orders', 'Commandes', P.bag, newO)}<div style="height:52px;display:flex;align-items:center;justify-content:center"><button class="plus" data-a="sheet" data-s="plus" aria-label="Noter un changement ou ajouter">${ic(P.plus, 24, 2.6)}</button></div>${b('demands', 'Demandes', P.ask, newD)}${b('account', 'Compte', P.user)}</nav>`;
+}
+
+const MOVE = {
+  sold: ['Vendu hors Matete', 'Une vente au téléphone, sur place ou au marché.', -1, 2],
+  harvest: ['Récolte', 'Ce que tu viens de récolter ou de recevoir.', 1, 4],
+  loss: ['Perte', 'Abîmé, jeté, gardé pour la maison.', -1, 1],
+  recount: ['Il te reste combien ?', 'Le chiffre que tu comptes aujourd’hui.', 0, 0]
+};
+const CLIENTS = ['Particulier', 'Marché de Taravao', 'Snack Mana', 'Autre'];
+
+function sheet() {
+  if (!S.sheet) return '';
+  const h = S.sh;
+  let body = '';
+  if (S.sheet === 'plus') body = `<h2>Qu’est-ce qui a changé ?</h2>
+    <button class="act" style="background:#EEF6DB" data-a="sheet" data-s="listen"><span class="ai" style="background:#94C122;border-radius:23px">${ic(P.mic, 24, 'fill')}</span><span><b style="display:block;font-size:16px">Le dire</b><span class="sub" style="color:#3F5A12">« J’ai vendu 15 kg de manioc au marché »</span></span></button>
+    <button class="act" style="background:#fff;border:1.5px solid #EEF0EA" data-a="sheet" data-s="cycle">${itile('calendar-plus', 'b', 44)}<span class="f1"><b style="display:block;font-size:15px">Ouvrir une vente</b><span class="sub">Tes produits, une date limite, une livraison</span></span><span class="chev">${ic(P.chev, 16)}</span></button>
+    <div class="g2">${[['sold', 'Une vente', P.sale, 'b'], ['harvest', 'Une récolte', P.leaf, 'g'], ['loss', 'Une perte', P.trash, 'y'], ['np', 'Un nouveau produit', P.tag, 'g']].map(x => `<button class="act" data-a="${x[0] === 'np' ? 'sheet' : 'pick'}" ${x[0] === 'np' ? 'data-s="np"' : `data-k="${x[0]}"`} style="flex-direction:column;align-items:flex-start;gap:10px;background:#fff;border:1.5px solid #EEF0EA">${itile(x[2], x[3], 44)}<b style="font-size:14px">${x[1]}</b></button>`).join('')}</div>`;
+  if (S.sheet === 'pick') body = `<h2>${MOVE[h.kind][0]} : quel produit ?</h2><div class="list" style="background:#F5F6F2">${S.products.filter(p => h.kind !== 'sold' && h.kind !== 'loss' || p.qty > 0).map(p => `<button class="li" data-a="sheet" data-s="move" data-id="${p.id}" data-k="${h.kind}">${tile(p)}<span class="f1"><b>${p.name}</b></span><span class="qty" style="font-size:15px">≈ ${fmt(p.qty)} <small>${U[p.unit]}</small></span></button>`).join('')}</div>`;
+  if (S.sheet === 'update') { const p = prod(h.id); body = `<h2>Mettre à jour : ${p.name.toLowerCase()}</h2>
+    <button class="act" style="background:#EEF6DB" data-a="sheet" data-s="listen"><span class="ai" style="background:#94C122;border-radius:23px">${ic(P.mic, 24, 'fill')}</span><span><b style="display:block;font-size:15.5px">Le dire</b><span class="sub" style="color:#3F5A12">Une phrase suffit</span></span></button>
+    ${[['sold', 'J’ai vendu, hors Matete', 'Téléphone, marché, voisin', P.sale, 'b'], ['harvest', 'J’ai récolté', 'Ajoute au stock', P.leaf, 'g'], ['loss', 'J’ai perdu ou jeté', 'Retire du stock', P.trash, 'y'], ['recount', 'J’ai recompté', 'Tape le chiffre exact', P.count, 'n']].map(x => `<button class="act" style="background:#fff;border:1.5px solid #EEF0EA" data-a="sheet" data-s="move" data-id="${p.id}" data-k="${x[0]}">${itile(x[3], x[4], 44)}<span class="f1"><b style="display:block;font-size:15px">${x[1]}</b><span class="sub">${x[2]}</span></span><span class="chev">${ic(P.chev, 16)}</span></button>`).join('')}`; }
+  if (S.sheet === 'move') { const p = prod(h.id), m = MOVE[h.kind]; const after = h.kind === 'recount' ? h.amount : Math.max(0, p.qty + m[2] * h.amount);
+    body = `<div><h2>${m[0]}${h.kind === 'recount' ? '' : ' · ' + p.name.toLowerCase()}</h2><div class="sub" style="font-size:13.5px;margin-top:3px">${h.kind === 'recount' ? p.name + ' : ' + m[1].toLowerCase() : m[1]}</div></div>
+    <div class="step"><button class="rb" data-a="amt" data-k="-1" aria-label="Moins">${ic(P.minus, 18, 2.6)}</button><div class="n" data-live="n">${fmt(h.amount)} <small>${U[p.unit]}</small></div><button class="rb" data-a="amt" data-k="1" aria-label="Plus">${ic(P.plus, 18, 2.6)}</button></div>
+    ${h.kind === 'sold' ? `<div><div class="sub" style="font-weight:700;margin-bottom:8px">À qui ?</div><div class="pills" data-live="pills">${CLIENTS.map(c => `<button aria-pressed="${h.client === c}" data-a="cli" data-k="${c}">${c}</button>`).join('')}</div></div>` : ''}
+    <div class="kv" data-live="kv"><div class="hl"><span>Stock</span><span>${fmt(p.qty)} → ${fmt(after)} ${U[p.unit]}</span></div></div>
+    <button class="btn bg" style="height:52px" data-a="apply">Valider</button>`; }
+  if (S.sheet === 'listen') body = `<h2 style="text-align:center">Dis ce qui a changé</h2><button class="mic" data-a="sheet" data-s="heard" aria-label="Parler">${ic(P.mic, 34)}</button>
+    <div style="display:flex;flex-direction:column;gap:6px"><div class="sub" style="text-align:center;font-weight:700">Par exemple</div>${['« J’ai vendu 15 kilos de manioc au marché de Taravao »', '« J’ai récolté 50 kilos de bananes »', '« J’ai jeté 5 kilos de potiron »'].map(t => `<div class="origin" style="font-size:14px">${t}</div>`).join('')}</div>
+    <div class="sub" style="text-align:center">Touche le micro pour simuler la première phrase.</div>`;
+  if (S.sheet === 'heard') { const p = prod('manioc'); body = `<h2>Voilà ce que j’ai compris</h2><div class="origin" style="font-size:15px">« J’ai vendu 15 kilos de manioc au marché de Taravao. »</div>
+    <div class="kv"><div><span>Vente hors Matete</span><span>Manioc · 15 kg</span></div><div><span>Client</span><span>Marché de Taravao</span></div><div class="hl"><span>Stock de manioc</span><span>${fmt(p.qty)} → ${fmt(Math.max(0, p.qty - 15))} kg</span></div></div>
+    <div class="sub">Rien n’est enregistré sans ta validation. Sans réseau, c’est envoyé dès que ça capte.</div>
+    <div style="display:flex;gap:8px"><button class="btn bl" style="height:52px" data-a="sheet" data-s="move" data-id="manioc" data-k="sold" data-amt="15" data-cli="Marché de Taravao">Corriger</button><button class="btn bg f1" style="height:52px" data-a="heardOk">Valider</button></div>`; }
+  if (S.sheet === 'offer') { const d = dem(h.id), p = d.pid ? prod(d.pid) : null; const pr = p ? ((p.prices.find(x => x[0] === (d.who.startsWith('Cantine') ? 'Cantine scolaire' : 'Hôtel')) || [0, p.price])[1]) : 300;
+    body = `<div><h2>Ton offre</h2><div class="sub" style="font-size:13.5px;margin-top:3px">${d.who} · ${d.what}</div></div>
+    <div class="step"><button class="rb" data-a="amt" data-k="-1" aria-label="Moins">${ic(P.minus, 18, 2.6)}</button><div class="n" data-live="n">${fmt(h.amount)} <small>kg</small><div class="sub" style="font-size:12.5px;font-weight:600;letter-spacing:0">demandé : ${d.qty} kg${d.n ? ' par livraison' : ''}</div></div><button class="rb" data-a="amt" data-k="1" aria-label="Plus">${ic(P.plus, 18, 2.6)}</button></div>
+    <div class="kv" data-live="kv"><div><span>Prix${p ? ' (ton tarif)' : ''}</span><span>${fmt(pr)} XPF/kg</span></div><div><span>Première livraison</span><span>${d.deliv}</span></div><div class="hl"><span>${d.n ? 'Par livraison' : 'Total'}</span><span>${fmt(pr * h.amount)} XPF</span></div>${d.n ? `<div class="hl"><span>Sur ${d.n} livraisons</span><span>${fmt(pr * h.amount * d.n)} XPF</span></div>` : ''}</div>
+    <button class="btn bg" style="height:52px" data-a="offerSend">Envoyer mon offre</button>`; }
+  if (S.sheet === 'cycle') { const c = S.cy, act = S.products.filter(p => p.qty > 0);
+    const head = `<div class="r" style="justify-content:space-between"><h2>Ouvrir une vente</h2><span class="sub" style="font-weight:700">${c.step} / 4</span></div>`;
+    if (c.step === 1) body = head + `<div class="sub" style="font-size:14px">Quels produits mets-tu en vente ?</div><div class="list" style="background:#F5F6F2">${act.map(p => `<button class="li" data-a="cy-p" data-k="${p.id}">${tile(p)}<span class="f1"><b>${p.name}</b><span class="sub" style="display:block">≈ ${fmt(p.qty)} ${U[p.unit]} en stock</span></span><span style="color:${c.sel[p.id] ? '#4A6E0F' : '#C9CFC4'}">${ic(c.sel[p.id] ? 'check-circle' : 'circle', 24, c.sel[p.id] ? 'fill' : 'regular')}</span></button>`).join('')}</div>`;
+    if (c.step === 2) body = head + `<div class="sub" style="font-size:14px;font-weight:700">Commandes jusqu’à</div><div class="pills">${['Mercredi 18 h', 'Jeudi 18 h', 'Vendredi 12 h'].map(x => `<button aria-pressed="${c.close === x}" data-a="cy-set" data-f="close" data-k="${x}">${x}</button>`).join('')}</div>
+      <div class="sub" style="font-size:14px;font-weight:700">Livraison</div><div class="pills">${['Mardi matin', 'Mercredi matin', 'Retrait au champ'].map(x => `<button aria-pressed="${c.day === x}" data-a="cy-set" data-f="day" data-k="${x}">${x}</button>`).join('')}</div>
+      <div class="sub" style="font-size:14px;font-weight:700">Où je livre</div><div class="pills">${Object.keys(c.places).map(x => `<button aria-pressed="${c.places[x]}" data-a="cy-pl" data-k="${x}">${x}</button>`).join('')}</div>`;
+    if (c.step === 3) body = head + `<div class="sub" style="font-size:14px;font-weight:700">Qui peut commander</div><div class="pills">${['Tous les acheteurs', 'Mes clients', 'Cantines seulement'].map(x => `<button aria-pressed="${c.who === x}" data-a="cy-set" data-f="who" data-k="${x}">${x}</button>`).join('')}</div>
+      ${[['repeat', 'Recommencer chaque semaine', 'Même produits, mêmes jours, tu ajustes juste les quantités'], ['empty', 'Ouverte jusqu’à épuisement', 'Pas de date limite, le stock baisse à chaque commande'], ['promo', 'Prévenir mes clients habituels', 'Un message court à ceux qui ont déjà acheté']].map(o => `<div class="r"><span class="f1"><b style="display:block;font-size:14.5px">${o[1]}</b><span class="sub">${o[2]}</span></span><button class="sw" role="switch" aria-checked="${c[o[0]]}" aria-label="${o[1]}" data-a="cy-t" data-k="${o[0]}"></button></div>`).join('')}`;
+    if (c.step === 4) { const n = Object.values(c.sel).filter(Boolean).length; const pl = Object.keys(c.places).filter(k => c.places[k]); body = head + `<div class="kv"><div><span>Produits</span><span>${n} produit${n > 1 ? 's' : ''}</span></div><div><span>Commandes</span><span>${c.empty ? 'Jusqu’à épuisement' : 'Jusqu’à ' + c.close.toLowerCase()}</span></div><div><span>Livraison</span><span>${c.day}, ${pl.join(', ')}</span></div><div><span>Acheteurs</span><span>${c.who}</span></div><div><span>Répétition</span><span>${c.repeat ? 'Chaque semaine' : 'Une fois'}</span></div></div><div class="origin">Les quantités viennent de ton stock et baissent à chaque commande.</div>`; }
+    body += `<div style="display:grid;grid-template-columns:${c.step > 1 ? '1fr 1.6fr' : '1fr'};gap:8px">${c.step > 1 ? '<button class="btn bl" style="height:52px" data-a="cy-back">Retour</button>' : ''}<button class="btn bg" style="height:52px" data-a="${c.step < 4 ? 'cy-next' : 'cy-open'}">${c.step < 4 ? 'Suivant' : 'Ouvrir la vente'}</button></div>`;
+  }
+  if (S.sheet === 'ask') body = `<div><h2>Question à la cantine</h2><div class="sub" style="font-size:13.5px;margin-top:3px">Privée : seule la cantine la voit et te répond.</div></div>
+    <div class="pills">${['Livrez-vous en caisses consignées ?', 'Le manioc doit-il être épluché ?', 'Peut-on livrer la veille au soir ?'].map(q => `<button data-a="askq" data-k="${q}">${q}</button>`).join('')}</div>
+    <div class="sub">Ou écris ta propre question.</div>`;
+  if (S.sheet === 'chat') body = `<h2>Snack Mana</h2><div style="display:flex;flex-direction:column;gap:8px">${S.chat.map(m => `<div class="bubble" style="align-self:${m[0] === 'in' ? 'flex-start' : 'flex-end'};background:${m[0] === 'in' ? '#F5F6F2' : '#94C122'}">${esc(m[1])}</div>`).join('')}</div>
+    <form id="chatf" class="r" style="gap:8px"><input id="chatin" placeholder="Écrire un message" aria-label="Message" style="flex:1;height:48px;border-radius:15px;border:1.5px solid #E3E7DF;padding:0 14px;font-size:16px;outline:0" autocomplete="off"><button class="btn bg" style="width:48px;padding:0" aria-label="Envoyer">${ic(P.send, 18)}</button></form>`;
+  if (S.sheet === 'np') { const s = S.np;
+    body = `<div class="r" style="justify-content:space-between"><h2>Nouveau produit</h2><span class="sub" style="font-weight:700">${s.step} / 3</span></div>
+    ${s.step === 1 ? `<div class="sub" style="font-size:14px">Quel produit ?</div><div class="pills" data-live="pills">${['Taro', 'Patate douce', 'Uru', 'Citron vert', 'Chou kale', 'Pastèque'].map(n => `<button aria-pressed="${s.name === n}" data-a="npn" data-k="${n}">${n}</button>`).join('')}</div><div class="sub">Ou dis-le : « Taro »</div>` : ''}
+    ${s.step === 2 ? `<div class="sub" style="font-size:14px">Combien en as-tu ?</div><div class="step"><button class="rb" data-a="npq" data-k="-5" aria-label="Moins">${ic(P.minus, 18, 2.6)}</button><div class="n" data-live="n">${s.qty} <small>kg</small></div><button class="rb" data-a="npq" data-k="5" aria-label="Plus">${ic(P.plus, 18, 2.6)}</button></div>` : ''}
+    ${s.step === 3 ? `<div class="sub" style="font-size:14px">À quel prix, le kilo ?</div><div class="step"><button class="rb" data-a="npp" data-k="-10" aria-label="Moins">${ic(P.minus, 18, 2.6)}</button><div class="n" data-live="n">${s.price} <small>XPF</small></div><button class="rb" data-a="npp" data-k="10" aria-label="Plus">${ic(P.plus, 18, 2.6)}</button></div><div class="sub">Prix par type d’acheteur réglable ensuite dans la fiche.</div>` : ''}
+    <button class="btn bg" style="height:52px" data-a="${s.step < 3 ? 'npnext' : 'nppub'}">${s.step < 3 ? 'Suivant' : 'Mettre en vente'}</button>`; }
+  return `<div class="ov"><button class="x" data-a="close" aria-label="Fermer"></button><div class="sh" role="dialog" aria-label="Panneau"><div class="grab"></div>${body}</div></div>`;
+}
+
+function live() {
+  const t = document.createElement('div'); const v = VIEWS[S.view];
+  t.innerHTML = `<div class="sc">${v.r()}</div>${sheet()}`;
+  app.querySelectorAll('[data-live]').forEach(el => { const k = el.dataset.live; const scope = el.closest('.sh') ? '.sh ' : '.sc '; const n = t.querySelector(scope + `[data-live="${k}"]`); if (n) el.innerHTML = n.innerHTML; });
+}
+let lastSheet = null;
+function render(keep) {
+  const v = VIEWS[S.view];
+  const old = app.querySelector('.sc');
+  const top = keep && old ? old.scrollTop : 0;
+  const shTop = app.querySelector('.sh')?.scrollTop || 0;
+  const same = !!S.sheet && S.sheet === lastSheet; lastSheet = S.sheet;
+  app.innerHTML = `<div class="sc${v.full ? ' full' : ''}">${v.r()}</div>${v.full ? '' : nav(v.tab)}${same ? sheet().replace('class="sh"', 'class="sh still"') : sheet()}${S.toast ? `<div class="toast${v.full ? ' hi' : ''}" role="status"><span class="av cg" style="width:26px;height:26px;border-radius:13px">${ic(P.check, 14, 3)}</span>${esc(S.toast)}</div>` : ''}`;
+  const sc = app.querySelector('.sc'); if (sc) sc.scrollTop = top;
+  const sh = app.querySelector('.sh'); if (sh && same) sh.scrollTop = shTop;
+  document.getElementById('status').style.color = S.view === 'today' ? '#18201B' : '#18201B';
+  window.claude?.hot?.snapshot?.(() => S);
+}
+let tt;
+function say(t) { S.toast = t; clearTimeout(tt); tt = setTimeout(() => { S.toast = null; app.querySelector('.toast')?.remove(); }, 3200); }
+function go(view, id) { S.stack.push([S.view, S.id]); S.view = view; S.id = id ?? null; S.sheet = null; if (view === 'review') S.rev = { i: 0, yes: 0, no: 0 }; render(); }
+function jump(view, id) { S.stack = []; S.view = view; S.id = id ?? null; S.sheet = null; if (view === 'review') S.rev = { i: 0, yes: 0, no: 0 }; render(); }
+
+/* ---------- Actions ---------- */
+const A = {
+  go: d => go(d.v, d.id), back: () => { const p = S.stack.pop(); if (p) { S.view = p[0]; S.id = p[1]; } else S.view = 'today'; S.sheet = null; render(); },
+  home: () => jump('today'), tab: d => { if (d.seg) S.seg = d.seg; jump(d.v); },
+  toast: d => { say(d.t); render(true); }, close: () => { S.sheet = null; render(true); },
+  sheet: d => {
+    const s = d.s; S.sheet = s;
+    if (s === 'move') { const p = prod(d.id); S.sh = { id: d.id, kind: d.k, amount: d.amt ? +d.amt : d.k === 'recount' ? p.qty : p.step * MOVE[d.k][3], client: d.cli || 'Particulier' }; }
+    else if (s === 'update') S.sh = { id: d.id };
+    else if (s === 'offer') S.sh = { id: d.id, amount: dem(d.id).qty };
+    else if (s === 'np') S.np = { step: 1, name: 'Taro', qty: 30, price: 250 };
+    else if (s === 'cycle') S.cy.step = 1;
+    render(true);
+  },
+  pick: d => { S.sheet = 'pick'; S.sh = { kind: d.k }; render(true); },
+  amt: d => { const st = S.sheet === 'offer' ? 5 : prod(S.sh.id).step; S.sh.amount = Math.max(0, S.sh.amount + (+d.k) * st); live(); },
+  cli: d => { S.sh.client = d.k; live(); },
+  apply: () => {
+    const h = S.sh, p = prod(h.id), m = MOVE[h.kind];
+    const after = h.kind === 'recount' ? h.amount : Math.max(0, p.qty + m[2] * h.amount);
+    const label = h.kind === 'sold' ? 'Vendu hors Matete, ' + h.client.toLowerCase() : h.kind === 'harvest' ? 'Récolte' : h.kind === 'loss' ? 'Perte' : 'Compté';
+    p.hist.unshift(['20/12', label, h.kind === 'recount' ? h.amount : m[2] * h.amount]);
+    p.qty = after; p.age = 0; S.sheet = null;
+    if (h.kind === 'sold') { const c = S.clients.part; c.n++; c.ca += h.amount * p.price; }
+    say(p.name + ' : ' + fmt(after) + ' ' + U[p.unit] + (h.kind === 'sold' ? '. Vente ajoutée à tes clients.' : ' en stock.')); render(true);
+  },
+  heardOk: () => { const p = prod('manioc'); p.qty = Math.max(0, p.qty - 15); p.age = 0; p.hist.unshift(['20/12', 'Vendu hors Matete, marché de Taravao', -15]); S.clients.part.n++; S.clients.part.ca += 3000; S.sheet = null; say('Vente notée. Manioc : ' + p.qty + ' kg.'); render(true); },
+  accept: d => { const o = order(d.id); o.status = 'deliver'; o.items.forEach(i => { const p = prod(i[0]); p.qty = Math.max(0, p.qty - i[1]); p.hist.unshift(['20/12', 'Vendu sur Matete, ' + S.clients[o.who].name.toLowerCase(), -i[1]]); }); say('Commande acceptée. Stock de manioc : ' + prod('manioc').qty + ' kg. À livrer demain.'); render(true); },
+  refuse: d => { S.orders = S.orders.filter(o => o.id !== d.id); say('Commande refusée. Le client est prévenu.'); if (S.view === 'order') A.back(); else render(true); },
+  invoice: d => { order(d.id).status = 'unpaid'; say('Facture envoyée à ' + S.clients[order(d.id).who].name + '.'); render(true); },
+  deliver: d => { const o = order(d.id); o.status = o.pay.includes('payée') ? 'done' : 'unpaid'; o.deliv = 'Livré le 20/12'; say('Livraison confirmée.'); render(true); },
+  paid: d => { const o = order(d.id); o.status = 'done'; o.pay = o.pay.replace('à 30 jours', 'reçu'); say('Paiement noté. Commande terminée.'); render(true); },
+  seg: d => { S.seg = d.k; render(true); }, filt: d => { S.filt = d.k; render(true); },
+  offerSend: () => { const d = dem(S.sh.id); d.answered = true; d.offers++; S.sheet = null; say('Offre envoyée à ' + d.who + '. Choix le 23/12, tu seras prévenu.'); render(true); },
+  pause: d => { const p = prod(d.id); if (p.qty === 0) { say('Le produit est épuisé : note une récolte pour le remettre en vente.'); } else { p.paused = !p.paused; say(p.paused ? p.name + ' est en pause, invisible pour les acheteurs.' : p.name + ' est de nouveau visible.'); } render(true); },
+  alert: d => { S.alerts[d.k] = !S.alerts[d.k]; render(true); },
+  'rev-inc': () => { const it = S.rev.list[S.rev.i]; it.qty += prod(it.id).step; live(); },
+  'rev-dec': () => { const it = S.rev.list[S.rev.i]; it.qty = Math.max(0, it.qty - prod(it.id).step); live(); },
+  'rev-yes': () => { const it = S.rev.list[S.rev.i], p = prod(it.id); if (it.qty !== p.qty) p.hist.unshift(['20/12', 'Compté', it.qty]); else p.hist.unshift(['20/12', 'Compté', it.qty]); p.qty = it.qty; p.age = 0; if (it.qty > 0) S.rev.yes++; else S.rev.no++; S.rev.i++; render(); },
+  'rev-no': () => { const it = S.rev.list[S.rev.i], p = prod(it.id); p.qty = 0; p.age = 0; p.hist.unshift(['20/12', 'Compté', 0]); S.rev.no++; S.rev.i++; render(); },
+  npn: d => { S.np.name = d.k; live(); }, npq: d => { S.np.qty = Math.max(5, S.np.qty + (+d.k)); live(); }, npp: d => { S.np.price = Math.max(10, S.np.price + (+d.k)); live(); },
+  npnext: () => { S.np.step++; render(true); },
+  nppub: () => { const s = S.np, id = 'n' + Date.now(); S.products.splice(0, 0, { id, name: s.name, cat: 'culture', unit: 'kg', step: 5, price: s.price, prices: [], qty: s.qty, age: 0, paused: false, hist: [['20/12', 'Compté', s.qty]] }); S.sheet = null; say(s.name + ' est en vente : ' + s.qty + ' kg à ' + s.price + ' XPF le kilo.'); jump('stock'); },
+  askq: d => { S.sheet = null; say('Question envoyée à Tehani, gestionnaire de la cantine. Tu seras prévenu de sa réponse.'); render(true); },
+  'su-check': () => { const el = document.getElementById('sunum'); if (el) S.su.num = el.value; S.su.step = 2; render(); },
+  'su-next': () => { S.su.step++; render(); }, 'su-back': () => { S.su.step = Math.max(1, S.su.step - 1); render(); },
+  'su-prof': d => { S.su.prof = d.k; render(true); }, 'su-sms': () => { S.su.sms = !S.su.sms; render(true); },
+  'cy-p': d => { S.cy.sel[d.k] = !S.cy.sel[d.k]; render(true); }, 'cy-set': d => { S.cy[d.f] = d.k; render(true); }, 'cy-pl': d => { S.cy.places[d.k] = !S.cy.places[d.k]; render(true); },
+  'cy-t': d => { S.cy[d.k] = !S.cy[d.k]; render(true); }, 'cy-next': () => { S.cy.step++; render(true); }, 'cy-back': () => { S.cy.step--; render(true); },
+  'cy-open': () => { S.sheet = null; S.cy.step = 1; say('Vente ouverte. 23 acheteurs qui sont livrés à ' + Object.keys(S.cy.places).filter(k => S.cy.places[k]).join(', ') + ' sont prévenus.'); render(true); },
+  reset: () => { S = seed(); render(); }
+};
+
+app.addEventListener('click', e => {
+  const t = e.target.closest('[data-a]'); if (!t || !app.contains(t)) return;
+  if (t.tagName === 'A' && t.getAttribute('href')?.startsWith('http')) return;
+  e.preventDefault(); const f = A[t.dataset.a]; if (f) f(t.dataset);
+});
+app.addEventListener('input', e => {
+  if (e.target.id === 'q') { S.q = e.target.value; const box = document.getElementById('stocklist'); const tmp = document.createElement('div'); tmp.innerHTML = V.stock(); box.innerHTML = tmp.querySelector('#stocklist').innerHTML; }
+});
+app.addEventListener('submit', e => {
+  if (e.target.id !== 'chatf') return; e.preventDefault();
+  const v = document.getElementById('chatin').value.trim(); if (!v) return;
+  S.chat.push(['out', v]); render(true);
+  setTimeout(() => { S.chat.push(['in', 'Māuruuru, à demain !']); if (S.sheet === 'chat') render(true); }, 1200);
+});
+
+const G = [
+  ['Premiers pas', [['Inscription', 'Numéro Tahiti vérifié auprès de l’ISPF, en 4 étapes', 'signup'], ['Aujourd’hui', 'L’écran d’arrivée : ce qui demande une action', 'today']]],
+  ['Le stock', [['Stock', 'Ce qu’il reste vraiment, à jour sans effort', 'stock'], ['Vérifier le stock', 'Le point de la semaine, une question par produit', 'review'], ['Fiche produit', 'Ventes hors Matete, pertes, récoltes, prix', 'product', 'manioc'], ['Noter ou dire une vente', '« J’ai vendu 10 kg à Snack Mana », à la main ou à la voix', 'today', null, 'plus']]],
+  ['Vendre', [['Ouvrir une vente', 'La vente de la semaine : produits, date limite, livraison', 'stock', null, 'cycle'], ['Commandes', 'Toutes les commandes, avec qui achète', 'orders'], ['Une commande', 'Acheteur, livraison, messages, statut', 'order', '1042']]],
+  ['Les cantines', [['Demandes', 'Besoins des cantines et marchés publics repérés', 'demands'], ['Une demande', 'Lire le besoin de la cantine, faire une offre', 'demand', 'd1']]],
+  ['L’aide', [['L’assistant guide', 'Il montre à l’écran comment faire, pas à pas', 'today', null, 'guide']]],
+  ['Le suivi', [['Mes clients', 'Qui achète quoi, et à quel rythme', 'clients'], ['Tableau de bord', 'Ventes du mois, produits, export', 'dashboard'], ['Compte', 'Profil, alertes, langue', 'account']]]
+];
+const J = G.flatMap(g => g[1]);
+function curJ() { if (typeof asstOn !== 'undefined' && (asstOn || gOn)) return J.findIndex(j => j[4] === 'guide'); return J.findIndex(j => j[4] && S.sheet === j[4]) > -1 ? J.findIndex(j => j[4] && S.sheet === j[4]) : J.findIndex(j => !j[4] && j[2] === S.view); }
+document.getElementById('jump').innerHTML = G.map(g => `<div class="grp"><h2>${g[0]}</h2><div class="lst">${g[1].map(j => { const k = J.indexOf(j); return `<button class="jb" data-k="${k}"><span><b>${j[0]}</b><small>${j[1]}</small></span><i class="ph ph-caret-right ar" aria-hidden="true"></i></button>`; }).join('')}</div></div>`).join('');
+document.getElementById('jump').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const j = J[+b.dataset.k]; jump(j[2], j[3]); if (j[4] === 'guide') { asst(); sideReps(); } else if (j[4]) { S.sheet = j[4]; render(true); } });
+
+const REPS = {
+  today: [['3.3.1', 'Parcours vendeur type'], ['4.2.10', 'Alerte des marchés publics Te AriAri ou Lexpol'], ['5.4', 'Mobile d’abord']],
+  stock: [['4.2.4', 'Catalogues et cycles de vente'], ['2.2.2', 'Masquer les catalogues obsolètes'], ['1.2.3', 'Catalogues pas à jour : le constat']],
+  product: [['4.2.9', 'Stock, ventes hors ligne et pertes'], ['4.2.4', 'Variantes et prix'], ['2.4.3', 'Personnalisation par le vendeur']],
+  review: [['1.2.3', 'Catalogues pas à jour : le constat'], ['2.4.1', 'Parcours courts, utilisateurs peu habitués']],
+  orders: [['4.2.5', 'Commandes, statuts, facturation'], ['4.2.7', 'Messagerie par commande']], order: [['4.2.5', 'Suivi des statuts'], ['4.2.7', 'Chat associé à chaque commande']],
+  demands: [['4.2.6', 'Intentions d’achat'], ['4.2.10', 'Marchés publics'], ['2.1.3', 'Alertes personnalisables']], demand: [['4.2.6', 'Consultation, négociation privée'], ['1.3.3', 'La demande visible, l’innovation majeure']],
+  account: [['2.1.3', 'Alertes personnalisables'], ['4.2.1', 'Numéro Tahiti vérifié'], ['4.3.1', 'Multilinguisme (option 7.1)']], clients: [['4.2.8', 'Suivi par client'], ['4.3.3', 'Campagnes vers les clients (option 7.3)']], client: [['4.2.7', 'Notes privées'], ['4.2.8', 'Historique']], dashboard: [['4.2.8', 'Tableau de bord et rapports']],
+  signup: [['4.2.1', 'Inscription avec vérification ISPF'], ['3.3.4', 'Points de contact critiques'], ['1.3.2', 'Trois profils : vendeur, acheteur, producteur']]
+};
+const SREPS = { plus: [['4.3.2', 'Aide IA, saisie à la voix (option 7.2)']], listen: [['4.3.2', 'Aide IA, saisie à la voix (option 7.2)'], ['2.3.1', 'Envoi différé si le réseau manque']], heard: [['4.3.2', 'Aide IA (option 7.2)']], cycle: [['4.2.4', 'Cycles de vente paramétrables'], ['4.3.3', 'Campagne vers les clients (option 7.3)']], offer: [['4.2.6', 'Réponse aux intentions d’achat']], move: [['4.2.9', 'Ventes hors ligne et pertes']], update: [['4.2.9', 'Mise à jour du stock']], np: [['4.2.4', 'Catalogue, ajout simple']], chat: [['4.2.7', 'Messagerie']], ask: [['4.2.6', 'Espace de négociation privé']] };
+function sideReps() { const el = document.getElementById('now'); if (!el) return; const k = curJ(), j = J[k]; const L = (j && j[4] === 'guide') ? REPS.guide : (REPS[S.view] || []).concat(S.sheet ? (SREPS[S.sheet] || []) : []);
+  el.innerHTML = `<span class="k">Sur cet écran</span><b>${j ? j[0] : 'Écran en cours'}</b><p>${j ? j[1] : 'Continuez dans le téléphone.'}</p>` + (L.length ? `<div class="rl">${L.map(r => `<div><span data-ref="${r[0]}" tabindex="0">CDC ${r[0]}</span>${r[1]}</div>`).join('')}</div>` : '');
+  document.querySelectorAll('.jb').forEach(b => b.setAttribute('aria-current', +b.dataset.k === k)); }
+const _render = render; render = function (k) { _render(k); sideReps(); };
+const start = d => { if (d && d.products) S = Object.assign(seed(), d, { toast: null });
+  const h = location.hash.slice(1);
+  if (h === 'embed') document.body.classList.add('embed');
+  else if (h === 'inscription') { S.view = 'signup'; S.su.step = 1; }
+  else if (h === 'offre') { S.view = 'demand'; S.id = 'd1'; S.stack = [['demands', null]]; }
+  else if (h === 'stock') S.view = 'stock';
+  else if (h.startsWith('v=')) { const [v, id, sh] = h.slice(2).split(','); S.view = v; S.id = id || null; if (sh === 'guide') setTimeout(() => asst(), 300); else if (sh) S.sheet = sh; if (v === 'signup') S.su.step = 1; }
+  render(); repsInit(); };
+/* ---------- L’assistant guide : il montre à l’écran comment faire ---------- */
+const GUIDE = {
+  today: [['[data-a="accept"]', 'Une commande arrive', 'Tu vois qui achète, quoi et pour quand. « Accepter » réserve la marchandise et la retire de ton stock, tout seul.'],
+    ['[data-s="offer"]', 'Une cantine cherche ce que tu as', 'Matete t’a prévenu parce que ce produit est dans ton stock. Tu réponds ici, avec ton prix et ta quantité.'],
+    ['.nb .plus', 'Le bouton +', 'Pour tout ce qui se passe hors de Matete : une vente au marché, une perte, une récolte. Tu peux aussi le dire à voix haute.'],
+    ['.nb [data-v="stock"]', 'Ton stock', 'Ce qu’il te reste vraiment, produit par produit. Les acheteurs voient la même chose que toi.']],
+  stock: [['.card [data-s="cycle"]', 'La vente de la semaine', 'Elle dit jusqu’à quand on peut commander et quand tu livres. « Ouvrir une vente » en prépare une nouvelle.'],
+    ['[data-v="review"]', 'Les produits à vérifier', 'Ceux que tu n’as pas comptés depuis une semaine. Une question par produit, et c’est à jour.'],
+    ['.li', 'Un produit', 'Touche-le pour voir son historique, changer le prix ou le mettre en pause.'],
+    ['[data-s="np"]', 'Ajouter un produit', 'Le nom, la quantité, le prix : trois réponses et il est en vente.']],
+  product: [['[data-s="update"]', 'Mettre à jour le stock', 'Une vente ailleurs, une perte, une récolte ou un comptage : choisis, donne la quantité, c’est fait.'],
+    ['.tl', 'L’historique', 'Chaque mouvement est noté avec sa date. Tu sais d’où vient le chiffre.'],
+    ['.origin', 'Ce que voient les acheteurs', 'La quantité et la date du dernier comptage. Une offre fiable, c’est plus de commandes.']],
+  demand: [['[data-s="ask"]', 'Poser une question', 'Un doute sur le conditionnement ou la livraison ? Tu écris à la cantine en privé, les autres producteurs ne voient rien.'],
+    ['[data-s="offer"]', 'Faire une offre', 'Ton prix, la quantité que tu peux livrer à chaque fois. Tu peux proposer une partie seulement.']],
+  orders: [['.card', 'Une commande', 'Chaque commande montre l’acheteur et ce qu’il reste à faire : accepter, livrer, encaisser.']],
+  demands: [['.card', 'Les demandes pour toi', 'Les besoins des cantines et les marchés publics qui correspondent à tes produits et à ton île.']]
+};
+const TASKS = [
+  ['Me guider sur cet écran', null], ['Noter une vente faite au marché', ['product', 'manioc']], ['Répondre à une cantine', ['demand', 'd1']],
+  ['Ouvrir la vente de la semaine', ['stock', null]], ['Vérifier mon stock', ['review', null]]
+];
+const KEYS = [[/march|vendu|vente hors|perte|récolte|abîm/i, 1], [/cantine|offre|consultation|répond/i, 2], [/ouvrir|semaine|cycle/i, 3], [/vérif|compt|reste/i, 4]];
+const scr = document.getElementById('screen');
+let gIdx = 0, gSteps = [], gOn = false, asstOn = false;
+const gb = document.createElement('button'); gb.className = 'gbtn'; gb.setAttribute('aria-label', 'L’assistant : me montrer comment faire'); gb.innerHTML = ic('question', 22, 'bold'); scr.appendChild(gb);
+const gl = document.createElement('div'); gl.className = 'glayer'; gl.hidden = true; scr.appendChild(gl);
+function gVis() { const v = VIEWS[S.view]; gb.hidden = !!S.sheet || v.full || gOn || asstOn; }
+function asst() {
+  asstOn = true; gVis(); gl.hidden = false;
+  gl.innerHTML = `<div class="gdim" data-g="x"></div><div class="gsheet" role="dialog" aria-label="L’assistant"><div class="grip"></div>
+    <div class="r" style="gap:10px"><span class="gav">${ic('sparkle', 20, 'fill')}</span><div class="f1"><b style="display:block;font-size:17px">L’assistant</b><span class="sub">Je te montre à l’écran comment faire.</span></div><button class="ib" data-g="x" aria-label="Fermer">${ic('x', 18)}</button></div>
+    <form class="gask" data-g="form"><input id="gq" placeholder="Comment je fais pour…" aria-label="Ta question" autocomplete="off"><button class="gsend" aria-label="Demander">${ic('arrow-up', 18, 'bold')}</button></form>
+    <div class="sub" style="font-weight:700">Ou choisis :</div>
+    <div class="glist">${TASKS.map((t, i) => `<button data-g="t" data-i="${i}"><span class="f1">${t[0]}</span>${ic('caret-right', 16)}</button>`).join('')}</div></div>`;
+  sideReps();
+}
+function startTask(i) {
+  const t = TASKS[i]; asstOn = false;
+  if (t[1]) jump(t[1][0], t[1][1]);
+  setTimeout(() => tour(), 60);
+}
+function tour() {
+  gSteps = (GUIDE[S.view] || []).filter(s => app.querySelector(s[0]));
+  if (!gSteps.length) { gEnd(); say('Sur cet écran, tout se fait en un geste : touche ce que tu veux faire.'); render(true); return; }
+  gOn = true; gIdx = 0; gVis(); gShow();
+}
+function gShow() {
+  const [sel, t, d] = gSteps[gIdx]; const el = app.querySelector(sel); if (!el) return gNext();
+  const sc = app.querySelector('.sc'); const sr = scr.getBoundingClientRect();
+  let r = el.getBoundingClientRect();
+  if (sc && sc.contains(el)) { const z = parseFloat(getComputedStyle(document.querySelector('.phone')).zoom) || 1; const sh = sr.height / z; const top = (r.top - sr.top) / z; if (top < 90 || top + r.height / z > sh - 260) { sc.scrollTop += top - sh * 0.3; r = el.getBoundingClientRect(); } }
+  const z = (sr.width / scr.offsetWidth) || 1; const x = (r.left - sr.left) / z, y = (r.top - sr.top) / z, w = r.width / z, h = r.height / z;
+  const low = y + h / 2 > scr.offsetHeight * 0.55;
+  gl.hidden = false;
+  gl.innerHTML = `<div class="gspot" style="left:${x - 6}px;top:${y - 6}px;width:${w + 12}px;height:${h + 12}px"></div>
+    <div class="gtip" style="${low ? `bottom:${scr.offsetHeight - y + 18}px` : `top:${y + h + 18}px`}"><div class="r" style="justify-content:space-between"><span class="gstep">${ic('sparkle', 14, 'fill')} Étape ${gIdx + 1} sur ${gSteps.length}</span><button class="glink" data-g="end">Quitter</button></div>
+    <b>${t}</b><p>${d}</p><div class="r" style="gap:8px">${gIdx ? '<button class="btn bl" data-g="prev" style="height:42px">Retour</button>' : ''}<button class="btn bg f1" data-g="next" style="height:42px">${gIdx === gSteps.length - 1 ? 'J’ai compris' : 'Suivant'}</button></div></div>`;
+}
+function gNext() { if (gIdx < gSteps.length - 1) { gIdx++; gShow(); } else gEnd(); }
+function gEnd() { gOn = false; asstOn = false; gl.hidden = true; gl.innerHTML = ''; gVis(); sideReps(); }
+gb.addEventListener('click', asst);
+gl.addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (!b) return; const g = b.dataset.g;
+  if (g === 'x' || g === 'end') gEnd(); else if (g === 'next') gNext(); else if (g === 'prev') { gIdx = Math.max(0, gIdx - 1); gShow(); } else if (g === 't') { gl.hidden = true; startTask(+b.dataset.i); } });
+gl.addEventListener('submit', e => { e.preventDefault(); const q = document.getElementById('gq').value; const k = KEYS.find(k => k[0].test(q)); gl.hidden = true; startTask(k ? k[1] : 0); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && (gOn || asstOn)) gEnd(); });
+const _r2 = render; render = function (k) { _r2(k); if (gOn && !asstOn) { gEnd(); } gVis(); };
+REPS.guide = [['4.3.2', 'Aide IA, assistant guide (option 7.2)'], ['2.4.1', 'Guide intégré, accessible à tout moment']];
+
+function demoGo(v, id, sh) { if (sh === 'guide') { jump(v, id || null); asst(); return; }
+  _demoGo(v, id, sh); }
+function _demoGo(v, id, sh) { jump(v, id || null); if (v === 'signup') { S.su.step = 1; render(); } if (sh) { S.sheet = sh; render(true); } }
+addEventListener('message', e => { const d = e.data; if (d && d.matete === 'go') demoGo(d.v, d.id, d.sh); });
+start({});
+function fitPhone() { const p = document.querySelector('.phone'); if (!p) return; const z = document.body.classList.contains('embed') || innerWidth <= 480 ? 1 : Math.min(1, Math.max(.6, (innerHeight - 104) / 868)); p.style.zoom = z; }
+fitPhone(); addEventListener('resize', fitPhone);
+}
+</script>
+</body>
+</html>

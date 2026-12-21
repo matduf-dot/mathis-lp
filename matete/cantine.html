@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matete, espace cantine</title>
+<meta name="claude:search" content="Espace acheteur d’une cantine scolaire sur une place de marché agricole, en démo cliquable. La gestionnaire publie un besoin d’achat, compare les offres des producteurs selon ses critères, signe le bon de commande en ligne et commande dans les boutiques en cours. Logiciel métier clair avec barre latérale, tableaux et pastilles de statut, données fictives.">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+</head>
+<body>
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.stick{position:sticky;top:20px;display:flex;flex-direction:column;gap:16px}
+@media(max-width:1000px){.split{grid-template-columns:minmax(0,1fr)}.stick{position:static}}
+.sec{display:flex;flex-direction:column;gap:14px}
+.sec h2{font-size:15px}
+.preview{background:var(--side);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.doc{background:#fff;border-radius:6px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(24,32,27,.06);padding:40px;max-width:820px;display:flex;flex-direction:column;gap:22px;font-size:14px}
+.doc h2{font-size:22px}
+.stamp{border:1px solid #CFE2A0;color:var(--gd);border-radius:8px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-weight:500;background:var(--gt)}
+.score{display:flex;align-items:center;gap:8px;min-width:120px}.score .bar{flex:1}
+.best td{background:#FBFDF6}
+.pcard{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #F0F2EC}
+.pcard:first-child{border-top:0}
+.pcard img{width:40px;height:40px;object-fit:contain;mix-blend-mode:multiply;border-radius:8px;background:var(--side);border:1px solid var(--line2)}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:30px;height:30px;border-radius:7px;border:1px solid #DCDDD8;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.qty span{min-width:40px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+</style>
+<div class="shell">
+<nav class="side" id="side" aria-label="Menu"></nav>
+<div class="main"><header class="top" id="top"></header><div class="page" id="page"></div></div>
+</div>
+<script>
+{
+const IMG = { manioc: 'img/manioc.webp', banane: 'img/banane.webp', avocat: 'img/avocat.webp', oeufs: 'img/oeufs.webp', gingembre: 'img/gingembre.webp', potiron: 'img/potiron.webp' };
+const S = {
+  view: 'home', cid: 'c1', oid: null, signed: false,
+  f: { prod: 'Manioc', qty: 30, unit: 'kg', freq: 'Toutes les 2 semaines', from: '2027-01-05', to: '2027-06-29', slot: '6 h 30 à 8 h', place: 'Cuisine de l’école primaire, Taravao', pack: 'Caisses de 10 kg', quality: 'Calibre moyen, lavé, sans traitement après récolte', bio: 'Apprécié', crit: 'Équilibré', who: 'Moins de 20 km', close: '2026-12-22', pay: 'Virement à 30 jours (mandat administratif)' },
+  consults: [
+    { id: 'c1', prod: 'Manioc', img: 'manioc', what: '30 kg toutes les 2 semaines', n: 12, status: 'open', close: '22/12', offers: 3, pub: '15/12' },
+    { id: 'c3', prod: 'Tomates', img: null, what: '15 kg chaque semaine', n: 24, status: 'open', close: '28/12', offers: 1, pub: '18/12' },
+    { id: 'c2', prod: 'Banane plantain', img: 'banane', what: '40 kg, livraison le 28/12', n: 1, status: 'won', close: '18/12', offers: 2, pub: '10/12', winner: 'Groupement Taravao Bio' },
+    { id: 'c4', prod: 'Œufs plein air', img: 'oeufs', what: '6 plateaux chaque lundi', n: 26, status: 'sub', close: '01/09', offers: 3, pub: '20/08', winner: 'Groupement Taravao Bio' }
+  ],
+  offers: [
+    { id: 'o1', who: 'Groupement Taravao Bio', ini: 'GT', town: 'Taravao', km: 4, price: 200, qty: 30, rel: 98, bio: false, note: 'Livraison en caisses consignées possible.' },
+    { id: 'o2', who: 'Ferme Tamarii', ini: 'FT', town: 'Papara', km: 18, price: 190, qty: 30, rel: 86, bio: false, note: 'Disponible à partir du 12/01 seulement.' },
+    { id: 'o3', who: 'Coopérative Taiarapu Nui', ini: 'CT', town: 'Teahupoo', km: 9, price: 215, qty: 20, rel: 92, bio: true, note: 'Bio certifié, 20 kg maximum par livraison.' }
+  ],
+  cart: {},
+  orders: [
+    ['BC-2026-0405', 'Groupement Taravao Bio', 'Banane plantain, 40 kg', '10 000', 'À réceptionner le 28/12', 'cy'],
+    ['BC-2026-0398', 'Groupement Taravao Bio', 'Œufs plein air, 6 plateaux', '7 200', 'Livrée le 14/12 · payée', 'cn'],
+    ['CM-2026-1188', 'Ferme Tamarii', 'Tomates 12 kg, salades 20', '10 040', 'Livrée le 11/12 · à payer', 'cb'],
+    ['BC-2026-0377', 'Coopérative Taiarapu Nui', 'Taro, 25 kg', '7 000', 'Livrée le 04/12 · payée', 'cn']
+  ]
+};
+const CRIT = { 'Prix d’abord': [60, 20, 20], 'Équilibré': [40, 30, 30], 'Local d’abord': [20, 30, 50] };
+const score = o => { const w = CRIT[S.f.crit] || CRIT['Équilibré']; const minP = Math.min(...S.offers.map(x => x.price)); const p = minP / o.price; const r = o.rel / 100; const d = Math.max(0, 1 - o.km / 30); return Math.round((w[0] * p + w[1] * r + w[2] * d)); };
+const SHOP = [
+  { who: 'Groupement Taravao Bio', town: 'Taravao', km: 4, cycle: 'Commandes jusqu’à jeudi 18 h · livraison mardi', items: [['manioc', 'Manioc', 180, 'kg'], ['banane', 'Banane plantain', 230, 'kg'], ['avocat', 'Avocat', 450, 'kg'], ['oeufs', 'Œufs plein air', 1150, 'plateau']] },
+  { who: 'Coopérative Taiarapu Nui', town: 'Teahupoo', km: 9, bio: true, cycle: 'Vente ouverte jusqu’à épuisement · livraison vendredi', items: [['potiron', 'Potiron bio', 190, 'kg'], ['gingembre', 'Gingembre bio', 880, 'kg']] }
+];
+
+const NAV = [['home', 'Accueil', 'house'], ['new', 'Publier un besoin', 'megaphone-simple'], ['consults', 'Mes consultations', 'files', 2], ['shop', 'Acheter en boutique', 'storefront'], ['orders', 'Commandes', 'receipt']];
+function side() {
+  const cur = { consult: 'consults', po: 'consults' }[S.view] || S.view;
+  return `<a class="brand" href="index.html"><img src="img/logo.png" alt=""><div><b>Matete</b><span>Espace cantine</span></div></a>` +
+    NAV.map(n => `<button data-go="${n[0]}" ${cur === n[0] ? 'aria-current="page"' : ''}>${ic(n[2], 17)}${n[1]}${n[3] ? `<span class="count">${n[3]}</span>` : ''}</button>`).join('') +
+    `<div class="foot"><a class="backlink" href="index.html">${ic('arrow-left', 14)}Présentation de la démo</a><br>Données fictives</div>`;
+}
+const TITLES = { home: 'Bonjour Tehani', new: 'Publier un besoin', consults: 'Mes consultations', consult: 'Consultation : manioc', po: 'Bon de commande', shop: 'Acheter en boutique', orders: 'Commandes' };
+function top() { return `<h1>${TITLES[S.view]}</h1>${repToggle}<span class="row small mut" style="gap:8px"><span class="av">TA</span><span>Cantine scolaire de Taravao</span></span>`; }
+
+const V = {};
+V.home = () => `
+  <div class="grid g4">
+    <div class="card kpi"><span class="mut small">Marchés publiés sur Matete</span><b>4 sur 5</b><div class="bar" style="margin:8px 0 6px"><i style="width:80%"></i></div><span class="small mut">Objectif du projet : 100 % ${R('2.1.1', 'Objectifs commerciaux')}</span></div>
+    <div class="card kpi"><span class="mut small">Achats locaux passés par Matete</span><b>31 %</b><div class="bar" style="margin:8px 0 6px"><i style="width:31%"></i></div><span class="small mut">Objectif : 25 %, atteint</span></div>
+    <div class="card kpi"><span class="mut small">Consultations en cours</span><b>2</b><span class="small mut">4 offres reçues</span></div>
+    <div class="card kpi"><span class="mut small">À réceptionner</span><b>1</b><span class="small mut">Banane plantain, le 28/12</span></div>
+  </div>
+  <div class="card row wrap"><div class="f1"><b>Un besoin pour janvier ?</b><div class="small mut">Publiez-le : les vendeurs qui ont le produit près de chez vous sont prévenus tout de suite.</div></div><button class="btn bd" data-go="new">Publier un besoin</button></div>
+  <div class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="font-size:17px">Consultations</h2><button class="btn bl sm" data-go="consults">Tout voir</button></div>${consultTable(S.consults.slice(0, 3))}</div>`;
+function consultTable(list) {
+  const st = { open: ['Ouverte', 'cb'], won: ['Attribuée', 'cg'], sub: ['Abonnement en cours', 'cg'], draft: ['Brouillon', 'cn'] };
+  return `<div class="scroll"><table class="tbl"><thead><tr><th>Produit</th><th>Besoin</th><th>Offres</th><th>Clôture</th><th>Statut</th></tr></thead><tbody>${list.map(c => `<tr class="click" data-cons="${c.id}"><td><div class="row" style="gap:10px">${c.img ? `<img src="${IMG[c.img]}" alt="" style="width:36px;height:36px;object-fit:contain;mix-blend-mode:multiply;background:var(--gt);border-radius:10px">` : `<span class="av cg" style="width:36px;height:36px">${c.prod[0]}</span>`}<b>${c.prod}</b></div></td><td>${c.what}</td><td>${c.offers}</td><td>${c.close}</td><td><span class="chip ${st[c.status][1]}">${st[c.status][0]}</span>${c.winner ? `<div class="small mut">${c.winner}</div>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+}
+V.consults = () => `<div class="row wrap" style="justify-content:space-between"><span class="mut">Vos besoins publiés, avec les offres reçues.</span><button class="btn bd" data-go="new">${ic('plus', 16)}Publier un besoin</button></div><div class="card">${consultTable(S.consults)}</div>`;
+
+const pills = (key, opts) => `<div class="pills">${opts.map(o => `<button type="button" aria-pressed="${S.f[key] === o}" data-f="${key}" data-v="${o}">${o}</button>`).join('')}</div>`;
+V.new = () => { const f = S.f; const w = CRIT[f.crit];
+  return `<div class="split"><form class="card sec" id="form" style="gap:22px">
+  <div class="sec"><h2>1. Le produit ${R('4.2.6', 'Intention d’achat')}</h2>${pills('prod', ['Manioc', 'Taro', 'Banane plantain', 'Patate douce', 'Tomates', 'Œufs', 'Poisson lagonaire'])}
+    <div class="grid g2"><div class="field"><label for="qty">Quantité par livraison</label><input class="input" id="qty" type="number" min="1" value="${f.qty}"></div><div class="field"><label for="unit">Unité</label><select class="input" id="unit">${['kg', 'pièces', 'plateaux'].map(u => `<option ${u === f.unit ? 'selected' : ''}>${u}</option>`).join('')}</select></div></div></div>
+  <div class="sec"><h2>2. La fréquence</h2>${pills('freq', ['Une seule fois', 'Chaque semaine', 'Toutes les 2 semaines', 'Chaque mois'])}
+    <div class="grid g2"><div class="field"><label for="from">Première livraison</label><input class="input" id="from" data-date="${f.from}" value="${frDate(f.from)}" readonly></div><div class="field"><label for="to">Dernière livraison</label><input class="input" id="to" data-date="${f.to}" value="${frDate(f.to)}" readonly></div></div></div>
+  <div class="sec"><h2>3. La livraison</h2><div class="grid g2"><div class="field"><label for="slot">Créneau</label><select class="input" id="slot">${['6 h 30 à 8 h', '8 h à 10 h', 'La veille, 14 h à 16 h'].map(u => `<option ${u === f.slot ? 'selected' : ''}>${u}</option>`).join('')}</select></div><div class="field"><label for="place">Lieu</label><input class="input" id="place" value="${esc(f.place)}"></div></div></div>
+  <div class="sec"><h2>4. Vos exigences</h2><div class="grid g2"><div class="field"><label for="pack">Conditionnement</label><input class="input" id="pack" value="${esc(f.pack)}"></div><div class="field"><label for="quality">Qualité</label><input class="input" id="quality" value="${esc(f.quality)}"></div></div><div class="lbl">Bio</div>${pills('bio', ['Obligatoire', 'Apprécié', 'Indifférent'])}</div>
+  <div class="sec"><h2>5. Comment vous choisirez</h2>${pills('crit', Object.keys(CRIT))}
+    <div class="grid g3">${[['Prix', w[0]], ['Régularité', w[1]], ['Proximité', w[2]]].map(x => `<div><div class="row small" style="justify-content:space-between"><b>${x[0]}</b><span>${x[1]} %</span></div><div class="bar" style="margin-top:6px"><i style="width:${x[1]}%"></i></div></div>`).join('')}</div>
+    <div class="lbl">Qui peut répondre</div>${pills('who', ['Tous les vendeurs', 'Moins de 20 km', 'Mes fournisseurs habituels'])}</div>
+  <div class="sec"><h2>6. Dates et paiement</h2><div class="grid g2"><div class="field"><label for="close">Clôture des offres</label><input class="input" id="close" data-date="${f.close}" value="${frDate(f.close)}" readonly></div><div class="field"><label for="pay">Paiement</label><select class="input" id="pay">${['Virement à 30 jours (mandat administratif)', 'Virement à 15 jours', 'Carte à la commande'].map(u => `<option ${u === f.pay ? 'selected' : ''}>${u}</option>`).join('')}</select></div></div></div>
+  <div class="row wrap"><button class="btn bg" type="submit">${ic('paper-plane-right', 16)}Publier la consultation</button><button class="btn bl" type="button" data-toast="Brouillon enregistré.">Enregistrer en brouillon</button></div>
+  </form>
+  <aside class="stick"><div class="preview"><div class="small mut" style="font-weight:700">Ce que verront les vendeurs, sur leur téléphone</div>
+    <div class="mini"><span class="chip cb" style="align-self:flex-start">Consultation d’une cantine</span><b style="font-size:16px;line-height:1.3">Cantine de Taravao cherche ${f.qty} ${f.unit} de ${f.prod.toLowerCase()} ${f.freq === 'Une seule fois' ? '' : f.freq.toLowerCase()}</b><div class="small mut">${f.slot} · ${esc(f.place)}</div><div class="small mut">Bio : ${f.bio.toLowerCase()} · ${esc(f.pack)}</div><span class="btn bg sm" style="pointer-events:none">Faire une offre</span></div></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="row" style="gap:10px"><b>12 vendeurs prévenus</b></div><div class="small mut">Ils ont du ${f.prod.toLowerCase()} dans leur catalogue, à ${f.who === 'Tous les vendeurs' ? 'Tahiti et Moorea' : 'moins de 20 km'}. Une partie seulement peut être proposée, plusieurs vendeurs peuvent se partager le besoin.</div>${R('1.3.3', 'Valeur ajoutée')}</div>
+  </aside></div>`; };
+
+V.consult = () => { const c = S.consults.find(x => x.id === S.cid) || S.consults[0];
+  if (c.id !== 'c1') return `<div class="card sec"><h2 style="font-size:20px">${c.prod} · ${c.what}</h2><div class="mut">${c.offers ? c.offers + ' offre(s) reçue(s).' : 'Aucune offre pour l’instant. 12 producteurs ont été prévenus.'}</div><div class="row wrap"><button class="btn bl" data-cons="c1">Voir l’exemple du manioc, avec ses offres</button></div></div>`;
+  const list = S.offers.map(o => ({ ...o, s: score(o) })).sort((a, b) => b.s - a.s);
+  return `<div class="grid g4">
+    <div class="card kpi"><span class="mut small">Besoin</span><b style="font-size:22px">30 kg</b><span class="small mut">toutes les 2 semaines, 12 livraisons</span></div>
+    <div class="card kpi"><span class="mut small">Offres reçues</span><b style="font-size:22px">3</b><span class="small mut">12 vendeurs prévenus</span></div>
+    <div class="card kpi"><span class="mut small">Clôture</span><b style="font-size:22px">22/12</b><span class="small mut">dans 2 jours</span></div>
+    <div class="card kpi"><span class="mut small">Vos critères</span><b style="font-size:18px">${S.f.crit}</b><span class="small mut">${CRIT[S.f.crit].join(' / ')} (prix, régularité, proximité)</span></div>
+  </div>
+  <div class="card"><div class="row wrap" style="justify-content:space-between;margin-bottom:10px"><h2 style="font-size:17px">Offres classées selon vos critères ${R('4.2.6', 'Critères de sélection des offres')}</h2>${pills('crit', Object.keys(CRIT))}</div>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Producteur</th><th>Prix</th><th>Par livraison</th><th>Distance</th><th>Régularité</th><th>Sur 12 livraisons</th><th>Score</th><th></th></tr></thead><tbody>
+  ${list.map((o, i) => `<tr class="${i === 0 ? 'best' : ''}"><td><div class="row" style="gap:10px"><span class="av ${i === 0 ? 'cg' : 'cn'}">${o.ini}</span><div><b>${o.who}</b>${o.bio ? ' <span class="chip cg">Bio</span>' : ''}<div class="small mut">${o.town} · ${ic('seal-check', 13)} vérifié</div></div></div></td><td><b>${o.price}</b> XPF/kg</td><td>${o.qty} kg${o.qty < 30 ? ' <span class="chip cy">partiel</span>' : ''}</td><td>${o.km} km</td><td>${o.rel} %</td><td>${fmt(o.price * o.qty * 12)} XPF</td><td><div class="score"><div class="bar"><i style="width:${o.s}%"></i></div><b>${o.s}</b></div>${i === 0 ? '<span class="chip cg">Meilleur score</span>' : ''}</td><td><button class="btn ${i === 0 ? 'bg' : 'bl'} sm" data-pick="${o.id}">Retenir</button></td></tr><tr><td colspan="8" class="small mut" style="padding-top:0">${ic('chat-circle-text', 14)} ${o.note}</td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="small mut" style="margin-top:10px">Les vendeurs ne voient pas les prix des autres. Vous pouvez aussi partager le besoin entre deux vendeurs. ${R('4.2.6', 'Espace de négociation privé')}</div></div>
+  <div class="card row wrap"><div class="f1"><b>1 question d’un vendeur</b><div class="small mut">Coopérative Taiarapu Nui : « Le manioc doit-il être épluché ? »</div></div><button class="btn bl sm" data-toast="Réponse envoyée en privé à la Coopérative Taiarapu Nui.">Répondre</button></div>`;
+};
+
+V.po = () => { const o = S.offers.find(x => x.id === S.oid) || S.offers[0]; const total = o.price * o.qty * 12;
+  const dates = ['05/01', '19/01', '02/02', '16/02', '02/03', '16/03', '30/03', '13/04', '27/04', '11/05', '25/05', '08/06'];
+  return `<div class="row wrap"><button class="btn bl sm" data-go="consult">${ic('arrow-left', 14)}Retour aux offres</button>${R('4.2.6', 'Bon de commande signé électroniquement')}</div>
+  <div class="doc"><div class="row wrap" style="justify-content:space-between;align-items:flex-start"><div><img src="img/logo-h.png" alt="Matete" style="height:34px"><div class="small" style="margin-top:14px;color:var(--bd)">Étape simulée, après la clôture des offres le 22/12</div><h2 style="margin-top:4px">Bon de commande n° BC-2026-0412</h2><div class="mut">Émis le 23/12/2026 via Matete.pf · consultation du 15/12</div></div><span class="chip ${S.signed ? 'cg' : 'cy'}">${S.signed ? 'Signé et envoyé' : 'En attente de signature'}</span></div>
+  <div class="grid g2"><div><div class="lbl">Acheteur</div><b>Cantine scolaire de Taravao</b><div class="mut">Commune de Taiarapu-Est<br>Cuisine de l’école primaire, Taravao<br>Gestionnaire : Tehani A.</div></div><div><div class="lbl">Fournisseur</div><b>${o.who}</b><div class="mut">${o.town}, Tahiti<br>Numéro Tahiti vérifié</div></div></div>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Produit</th><th>Quantité</th><th>Livraisons</th><th>Prix</th><th>Total</th></tr></thead><tbody><tr><td><b>Manioc</b><div class="small mut">Caisses de 10 kg, lavé</div></td><td>${o.qty} kg</td><td>12, toutes les 2 semaines</td><td>${o.price} XPF/kg</td><td><b>${fmt(total)} XPF</b></td></tr></tbody></table></div>
+  <div><div class="lbl" style="margin-bottom:6px">Calendrier de livraison, entre 6 h 30 et 8 h</div><div class="pills">${dates.map(d => `<span class="chip cn">${d}</span>`).join('')}</div></div>
+  <div class="grid g2"><div><div class="lbl">Paiement</div>Virement à 30 jours après chaque livraison (mandat administratif)</div><div><div class="lbl">Montant total</div><b style="font-size:20px">${fmt(total)} XPF</b></div></div>
+  ${S.signed ? `<div class="stamp">${ic('seal-check', 26)}<div>Signé électroniquement par Tehani A., gestionnaire, le 23/12/2026 à 09 h 14.<div class="small" style="font-weight:600">Envoyé à ${o.who}. Les autres producteurs sont remerciés et prévenus.</div></div></div>`
+    : `<div class="row wrap"><button class="btn bg" data-sign>${ic('pen-nib', 18)}Signer électroniquement</button><button class="btn bl" data-toast="Le bon de commande s’ouvre en PDF.">Aperçu PDF</button></div>`}
+  </div>`;
+};
+
+V.shop = () => { const lines = Object.entries(S.cart); let tot = 0;
+  const all = SHOP.flatMap(b => b.items.map(i => ({ b, i })));
+  lines.forEach(([k, q]) => { const x = all.find(y => y.i[0] === k); tot += x.i[2] * q; });
+  return `<div class="split"><div class="sec">
+  <div class="card row wrap"><span class="lbl">Livre à</span><select class="input" style="width:auto"><option>Taravao</option><option>Teahupoo</option><option>Papeete</option></select><span class="small mut">Les boutiques qui livrent votre commune, avec leurs ventes en cours. ${R('3.3.2', 'Parcours acheteur type')}</span></div>
+  ${SHOP.map(b => `<div class="card"><div class="row wrap" style="justify-content:space-between"><div><b style="font-size:16px">${b.who}</b> ${b.bio ? '<span class="chip cg">Bio</span>' : ''}<div class="small mut">${b.town} · ${b.km} km</div></div><span class="chip cb">${ic('calendar-blank', 13)} ${b.cycle}</span></div>
+    <div style="margin-top:8px">${b.items.map(i => `<div class="pcard"><img src="${IMG[i[0]]}" alt=""><div class="f1"><b>${i[1]}</b><div class="small mut">${fmt(i[2])} XPF / ${i[3]} · tarif cantine</div></div><div class="qty"><button aria-label="Moins" data-q="${i[0]}" data-d="-1">${ic('minus', 14)}</button><span>${S.cart[i[0]] || 0}</span><button aria-label="Plus" data-q="${i[0]}" data-d="1">${ic('plus', 14)}</button></div></div>`).join('')}</div></div>`).join('')}
+  </div><aside class="stick"><div class="card sec"><h2 style="font-size:17px">Panier</h2>${lines.length ? lines.map(([k, q]) => { const x = all.find(y => y.i[0] === k); return `<div class="row small"><span class="f1">${x.i[1]} · ${q} ${x.i[3]}${q > 1 && x.i[3] !== 'kg' ? 's' : ''}<div class="mut">${x.b.who}</div></span><b>${fmt(x.i[2] * q)}</b></div>`; }).join('') + `<div class="row" style="border-top:1px solid var(--line);padding-top:10px"><b class="f1">Total</b><b>${fmt(tot)} XPF</b></div><button class="btn bg" data-order>Envoyer la commande</button>` : '<div class="small mut">Ajoutez des produits avec les boutons plus.</div>'}</div></aside></div>`;
+};
+
+V.orders = () => `<div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>Numéro</th><th>Fournisseur</th><th>Produits</th><th>Montant</th><th>Statut</th></tr></thead><tbody>${S.orders.map(o => `<tr><td><b>${o[0]}</b></td><td>${o[1]}</td><td>${o[2]}</td><td>${o[3]} XPF</td><td><span class="chip ${o[5]}">${o[4]}</span></td></tr>`).join('')}</tbody></table></div></div>
+  <div class="small mut">Après chaque livraison, une note privée sur le fournisseur vous est proposée. ${R('4.2.7', 'Messagerie et notation')}</div>`;
+
+const pageEl = document.getElementById('page');
+function render(keepScroll) {
+  const y = window.scrollY;
+  document.getElementById('side').innerHTML = side();
+  document.getElementById('top').innerHTML = top();
+  pageEl.innerHTML = V[S.view]();
+  document.querySelectorAll('[data-reptog]').forEach(b => b.setAttribute('aria-pressed', document.documentElement.classList.contains('reps')));
+  window.scrollTo(0, keepScroll ? y : 0);
+}
+function go(v) { S.view = v; render(); }
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go],[data-cons],[data-pick],[data-sign],[data-f],[data-q],[data-order],[data-toast]'); if (!t) return;
+  if (t.dataset.go) return go(t.dataset.go);
+  if (t.dataset.cons) { S.cid = t.dataset.cons; return go('consult'); }
+  if (t.dataset.pick) { S.oid = t.dataset.pick; S.signed = false; return go('po'); }
+  if (t.hasAttribute('data-sign')) { S.signed = true; S.consults[0].status = 'won'; S.consults[0].winner = (S.offers.find(x => x.id === S.oid) || S.offers[0]).who; toast('Bon de commande signé et envoyé au producteur.'); return render(true); }
+  if (t.dataset.f) { readForm(); S.f[t.dataset.f] = t.dataset.v; return render(true); }
+  if (t.dataset.q) { const k = t.dataset.q; S.cart[k] = Math.max(0, (S.cart[k] || 0) + (+t.dataset.d)); if (!S.cart[k]) delete S.cart[k]; return render(true); }
+  if (t.hasAttribute('data-order')) { S.orders.unshift(['CM-2026-1203', SHOP[0].who, 'Commande en boutique', '…', 'Envoyée, en attente de confirmation', 'cb']); S.cart = {}; toast('Commande envoyée. Le producteur confirme, vous êtes prévenue.'); return go('orders'); }
+  if (t.dataset.toast) toast(t.dataset.toast);
+});
+function readForm() { const fm = document.getElementById('form'); if (!fm) return; ['qty', 'unit', 'from', 'to', 'slot', 'place', 'pack', 'quality', 'close', 'pay'].forEach(k => { const el = document.getElementById(k); if (el) S.f[k] = el.dataset.date || el.value; }); }
+document.addEventListener('input', e => { if (e.target.closest('#form')) { readForm(); const pv = document.querySelector('.preview'); if (pv) { const tmp = document.createElement('div'); tmp.innerHTML = V.new(); pv.innerHTML = tmp.querySelector('.preview').innerHTML; } } });
+document.addEventListener('submit', e => { if (e.target.id !== 'form') return; e.preventDefault(); readForm();
+  S.consults.unshift({ id: 'c9', prod: S.f.prod, img: IMG[S.f.prod.toLowerCase()] ? S.f.prod.toLowerCase() : null, what: S.f.qty + ' ' + S.f.unit + ', ' + S.f.freq.toLowerCase(), n: 12, status: 'open', close: S.f.close.split('-').reverse().slice(0, 2).join('/'), offers: 0, pub: '20/12' });
+  NAV[2][3] = 3; toast('Consultation publiée. 12 producteurs viennent d’être prévenus.'); S.cid = 'c9'; go('consult'); });
+const h = location.hash.slice(1); if (h === 'publier') S.view = 'new'; else if (h === 'comparer') S.view = 'consult';
+render(); repsInit();
+}
+</script>
+</body>
+</html>

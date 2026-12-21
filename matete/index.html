@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matete.pf, démo de la nouvelle plateforme</title>
+<meta name="claude:search" content="Démo cliquable de la nouvelle place de marché agricole Matete.pf. À gauche, l’application du vendeur en direct dans un téléphone ; à droite, les fonctionnalités une par une : stock, saisie à la voix, ventes, commandes, demandes des cantines, inscription, carte. Un clic change l’écran du téléphone, Voir plus ouvre la page détaillée. Introduction sur ce que la démo montre et ne montre pas.">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+</head>
+<body>
+<style>
+body{background:#fff}
+.nav{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
+.nav .in{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.nav nav{display:flex;gap:2px;flex:1;flex-wrap:wrap}
+.nav nav a{padding:6px 10px;border-radius:7px;text-decoration:none;color:var(--ink2);font-weight:500;font-size:13.5px}
+.nav nav a:hover{background:var(--hover)}.nav nav a[aria-current=page]{background:#F0F1ED;color:var(--ink)}
+.lay{max-width:1240px;margin:0 auto;padding:28px 24px 64px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ph in" "ph fe";column-gap:48px;align-items:start}
+.pcol{grid-area:ph;position:sticky;top:76px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.frame{width:414px;height:868px;border-radius:60px;background:#141814;padding:12px;box-shadow:0 22px 50px rgba(20,30,20,.18)}
+.frame iframe{width:390px;height:844px;border:0;border-radius:48px;display:block;background:#F5F6F2}
+.pcap{font-size:12.5px;color:var(--mut);text-align:center;max-width:360px}
+.pcap b{color:var(--ink);font-weight:500}
+.intro{grid-area:in}#feats{grid-area:fe}
+.intro{display:flex;flex-direction:column;gap:14px;padding-bottom:18px}
+.eyebrow{font-size:12.5px;font-weight:500;color:var(--mut)}
+.intro h1{font-size:34px;line-height:1.12;letter-spacing:-.8px;font-weight:600}
+.intro p{margin:0;font-size:15px;color:var(--ink2)}
+.isnot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.isnot>div{padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.isnot>div+div{border-left:1px solid var(--line)}
+.isnot h2{font-size:13.5px}
+.isnot ul{margin:0;padding-left:16px;font-size:13.5px;color:var(--ink2);display:flex;flex-direction:column;gap:5px}
+.how{font-size:13.5px;color:var(--ink2);background:var(--side);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.part{font-size:12px;font-weight:500;color:var(--mut);padding:14px 2px 0}
+.ft{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:border-color .12s,box-shadow .12s;text-align:left;width:100%;font:inherit;color:inherit}
+.ft:hover{border-color:#CDCFC9}
+.ft[aria-current=true]{border-color:var(--g);box-shadow:0 0 0 3px #EEF5DC}
+.ft .top2{display:flex;align-items:center;gap:10px}
+.ft .num{font-size:12px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums;width:22px;flex:none}
+.ft h3{font-size:16px;flex:1}
+.ft .where{font-size:12px;color:var(--mut);white-space:nowrap}
+.ft p{margin:0;font-size:13.5px;color:var(--ink2)}
+.ft .cdc{font-size:12.5px;color:var(--mut)}
+.ft .cdc q{quotes:none;font-style:normal}
+.ft .shot{border:1px solid var(--line);border-radius:8px;overflow:hidden;display:block}
+.ft .shot img{width:100%;display:block}
+.ft .bot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ft .bot .live{font-size:12.5px;color:var(--mut);margin-right:auto;display:inline-flex;align-items:center;gap:6px}
+.ft[aria-current=true] .bot .live{color:var(--gd);font-weight:500}
+.more{height:32px;padding:0 12px;border-radius:7px;border:1px solid #DCDDD8;background:#fff;font-size:13px;font-weight:500;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.more:hover{background:var(--hover)}
+.ov{position:fixed;inset:0;z-index:100;background:rgba(20,24,20,.45);display:flex;align-items:stretch;justify-content:center;padding:24px;animation:ovin .16s ease-out}
+@keyframes ovin{from{opacity:0}}
+.ov[hidden]{display:none}
+.sheetw{background:#fff;border-radius:12px;width:100%;max-width:1480px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.sheetw .bar2{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 18px;border-bottom:1px solid var(--line)}
+.sheetw .bar2 b{flex:1;font-size:14px}
+.sheetw iframe{flex:1;width:100%;border:0;display:block}
+@media(max-width:700px){.ov{padding:0}.sheetw{border-radius:0}}
+.tomob{display:none}@media(max-width:980px){.tomob{display:inline-flex}}
+.foot{border-top:1px solid var(--line)}
+.foot .in{max-width:1240px;margin:0 auto;padding:20px 24px;font-size:12.5px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+@media(max-width:980px){.lay{grid-template-columns:minmax(0,1fr);grid-template-areas:"in" "ph" "fe";padding:20px 16px 48px}.pcol{position:static;margin:8px 0 24px}.intro h1{font-size:26px}.isnot{grid-template-columns:minmax(0,1fr)}.isnot>div+div{border-left:0;border-top:1px solid var(--line)}.ft .top2{flex-wrap:wrap}.ft .where{width:100%;padding-left:32px}.nav .in{padding:10px 16px;gap:10px}.nav nav{order:3;flex-basis:100%;overflow-x:auto;flex-wrap:nowrap}.nav nav a{flex:none}}
+</style>
+
+<header class="nav"><div class="in">
+<a href="index.html"><img src="img/logo-h.png" alt="Matete" style="height:28px;display:block"></a>
+<nav aria-label="Pages de la démo"><a href="index.html" aria-current="page">Démo</a><a href="vendeur.html">Vendeur</a><a href="cantine.html">Cantine</a><a href="carte.html">Carte publique</a><a href="sac.html">Back-office SAC</a></nav>
+<span data-tog></span>
+</div></header>
+
+<div class="lay">
+<div class="pcol" id="pcol">
+<div class="frame" id="frame"><iframe id="phone" src="vendeur.html#embed" title="Application du vendeur, en direct"></iframe></div>
+<div class="pcap" id="pcap"><b>En direct :</b> tout est cliquable dans le téléphone.</div>
+<a class="more tomob" href="#feats">Voir les fonctionnalités</a>
+</div>
+
+<section class="intro">
+<div class="eyebrow">Consultation MAPA n°13-2026/CAPL · refonte et maintenance de Matete.pf</div>
+<h1>Une démo pour voir, pas seulement lire, comment je réponds à votre cahier des charges</h1>
+<p>J’ai construit cette maquette cliquable à partir de votre cahier des charges et du document « Parcours utilisateurs Matete.pf » joint à la consultation. Elle met en situation les points où l’usage décide de la réussite du projet : un catalogue que les producteurs tiennent à jour, et des cantines qui passent vraiment leurs commandes par Matete.</p>
+<div class="isnot">
+<div><h2>Ce qu’est cette démo</h2><ul>
+<li>Une maquette qui fonctionne : on clique, on saisit, les écrans réagissent.</li>
+<li>Les parcours clés de trois utilisateurs : le vendeur (un groupement de producteurs) sur téléphone, la cantine sur ordinateur, l’agent du SAC dans le back-office.</li>
+<li>Une proposition d’ergonomie et de design, avec les couleurs de Matete.</li>
+</ul></div>
+<div><h2>Ce qu’elle n’est pas</h2><ul>
+<li>Pas le Matete livré : les écrans seront revus et validés avec vous et des utilisateurs pendant la conception.</li>
+<li>Pas l’ensemble du projet : hébergement, sécurité, accessibilité, performances, maintenance et options sont détaillés dans mon mémoire technique.</li>
+<li>Pas branchée aux vrais services : ISPF, Te AriAri, Lexpol, SMS et paiements sont simulés. Toutes les données sont fictives.</li>
+</ul></div>
+</div>
+<div class="how">Pour la parcourir : cliquez sur une fonctionnalité ci-dessous, le téléphone à gauche affiche l’écran correspondant. Les boutons « Voir… » ouvrent la page complète par-dessus, sans perdre votre place. Survolez les étiquettes <span class="rep" data-ref="4.2.6" tabindex="0" style="display:inline-block">CDC 4.2.6</span> pour voir ce que demande chaque article de votre cahier des charges et comment j’y réponds ; l’interrupteur en haut les masque.</div>
+</section>
+<div id="feats" style="display:flex;flex-direction:column;gap:14px"></div>
+</div>
+
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovt"><div class="sheetw"><div class="bar2"><b id="ovt"></b><a class="btn bl sm" id="ovnew" href="#" target="_blank" rel="noopener">Ouvrir dans un onglet</a><button class="btn bd sm" id="ovx">Fermer</button></div><iframe id="ovf" title="Page détaillée"></iframe></div></div>
+
+<footer class="foot"><div class="in">
+<div>Maquette cliquable réalisée pour la consultation MAPA n°13-2026/CAPL. Les noms, montants et données sont fictifs.</div>
+<div>Photos : avocat, Ivar Leidus, CC BY-SA 4.0 ; œufs, Evan-Amos, domaine public (Wikimedia Commons). Les autres photos de produits proviennent de l’actuel Matete.pf.</div>
+</div></footer>
+
+<script>
+{
+document.querySelector('[data-tog]').outerHTML = repToggle;
+// [partie, titre, où, constat du CDC, ce qu'on voit, repères, écran du téléphone [vue, id, feuille], voir plus [lien, libellé], vignette]
+const F = [
+  ['Le vendeur, sur son téléphone', 'L’arrivée : ce qui demande une action', 'Téléphone · vendeur',
+   'Le parcours vendeur type : commandes, stocks, cycle de vente, alertes Te AriAri ou Lexpol, réponses aux consultations.',
+   'Dès la connexion, le vendeur voit ce qu’il doit traiter : une commande à accepter, une cantine qui l’a choisi, un marché public qui le concerne. Pas de menu à fouiller.',
+   [['3.3.1', 'Parcours vendeur'], ['4.2.10', 'Alertes marchés publics']], ['today'], ['vendeur.html#v=today', 'Voir l’espace vendeur']],
+  [0, 'Un stock juste, sans y penser', 'Téléphone · vendeur',
+   'Les catalogues ne sont presque jamais à jour, les vendeurs n’arrivent pas à les modifier facilement.',
+   'Les ventes passées sur Matete se déduisent toutes seules. Une vente faite ailleurs, une perte, une récolte se notent en une phrase. Une fois par semaine, une question par produit suffit pour confirmer.',
+   [['1.2.3', 'Catalogues pas à jour'], ['4.2.9', 'Ventes hors ligne, pertes, stock']], ['stock'], ['vendeur.html#stock', 'Voir le stock en détail']],
+  [0, 'Le dire au lieu de le taper', 'Téléphone · option 7.2',
+   'Des utilisateurs au niveau numérique hétérogène, dont des producteurs peu habitués aux outils informatiques.',
+   '« J’ai vendu 15 kg de manioc au marché » : l’assistant comprend et met le stock à jour, le vendeur confirme. La saisie à la main reste possible partout.',
+   [['4.3.2', 'Aide IA, option 7.2'], ['2.4.1', 'Parcours courts']], ['today', null, 'plus'], ['vendeur.html#v=today,,plus', 'Voir le détail']],
+  [0, 'Un assistant qui montre comment faire', 'Téléphone · option 7.2',
+   'Un guide intégré, accessible à tout moment, et un assistant intelligent pour la prise en main.',
+   'Le vendeur touche « ? » ou pose sa question, par exemple « comment je note une perte ? ». L’assistant ouvre le bon écran et surligne, étape par étape, ce qu’il faut toucher.',
+   [['4.3.2', 'Aide IA, option 7.2'], ['2.4.1', 'Guide intégré']], ['today', null, 'guide'], ['vendeur.html#v=today,,guide', 'Essayer l’assistant']],
+  [0, 'Ouvrir la vente de la semaine', 'Téléphone · vendeur',
+   'Des cycles de vente paramétrables : date limite, livraison, clients autorisés, récurrence, stock.',
+   'Quatre étapes : les produits, la date limite et la livraison, qui peut commander, et la répétition chaque semaine. Le vendeur peut prévenir ses clients habituels (option 7.3).',
+   [['4.2.4', 'Cycles de vente'], ['4.3.3', 'Campagnes, option 7.3']], ['stock', null, 'cycle'], ['vendeur.html#v=stock,,cycle', 'Voir le détail']],
+  [0, 'Des commandes où l’on sait qui achète', 'Téléphone · vendeur',
+   'Suivi des commandes, statuts, échanges entre acheteur et vendeur.',
+   'Chaque commande montre l’acheteur, son historique, la livraison, le paiement et la conversation. Accepter, préparer, livrer : le stock suit.',
+   [['4.2.5', 'Commandes et statuts'], ['4.2.7', 'Messagerie par commande']], ['order', '1042'], ['vendeur.html#v=orders', 'Voir les commandes']],
+  ['La rencontre avec les cantines', 'Le besoin de la cantine arrive chez le vendeur', 'Ordinateur · cantine, téléphone · vendeur',
+   'L’innovation majeure : que les acheteurs expriment leurs besoins, pour que l’offre s’organise autour.',
+   'La cantine publie son besoin sur ordinateur, avec ses critères. Les vendeurs concernés sont prévenus et font une offre depuis leur téléphone. La cantine compare les offres classées selon ses critères et signe le bon de commande en ligne.',
+   [['1.3.3', 'Expression des besoins'], ['4.2.6', 'Intentions d’achat']], ['demand', 'd1'], ['cantine.html#publier', 'Voir l’espace cantine'], 'img/apercu-cantine.webp'],
+  [0, 'Les marchés publics repérés pour lui', 'Téléphone · vendeur',
+   'Relayer les marchés publics de Te AriAri et Lexpol aux vendeurs concernés.',
+   'Les marchés qui correspondent à ses produits et à son île arrivent avec les demandes des cantines, résumés en une ligne, avec la date limite.',
+   [['4.2.10', 'Te AriAri, Lexpol'], ['2.1.3', 'Alertes personnalisables']], ['demands'], ['vendeur.html#v=demands', 'Voir les demandes']],
+  ['La CAPL et le public', 'Une inscription vérifiée, validée par le SAC', 'Téléphone · vendeur, back-office · SAC',
+   'Numéro Tahiti et code APE vérifiés auprès de l’ISPF, validation par l’administrateur ; un back-office simple, sans connaissance technique.',
+   'Le vendeur tape son numéro Tahiti, sa fiche se remplit toute seule. Dans le back-office, l’agent du SAC valide en un clic ; il relance aussi les comptes inactifs, répond à l’assistance et exporte les données.',
+   [['4.2.1', 'Inscription ISPF'], ['1.4.3', 'Back-office simple']], ['signup'], ['sac.html', 'Voir le back-office du SAC'], 'img/apercu-sac.webp'],
+  [0, 'Ce que voit le public : la carte', 'Ordinateur · public',
+   'Donner de la visibilité à l’offre et à la demande, sur toute la Polynésie.',
+   'La carte montre qui vend et qui cherche, filtrée par offre ou demande, catégorie et label bio. Elle est alimentée par les stocks tenus à jour ; les prix restent réservés aux comptes connectés.',
+   [['4.2.2', 'Recherche et carte'], ['1.3.1', 'Visualisation cartographique']], ['stock'], ['carte.html', 'Voir la carte'], 'img/apercu-carte.webp'],
+  [0, 'Le suivi du vendeur', 'Téléphone · vendeur',
+   'Tableaux de bord et exports pour chaque utilisateur.',
+   'Ventes du mois, produits qui marchent, clients réguliers, export en un clic pour la comptabilité.',
+   [['4.2.8', 'Tableaux de bord et exports']], ['dashboard'], ['vendeur.html#v=dashboard', 'Voir le détail']]
+];
+let part = '';
+document.getElementById('feats').innerHTML = F.map((f, i) => {
+  const head = f[0] ? `<div class="part">${f[0]}</div>` : '';
+  return head + `<div class="ft" role="button" tabindex="0" data-i="${i}" aria-current="${i === 0}">
+    <div class="top2"><span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${f[1]}</h3><span class="where">${f[2]}</span></div>
+    <div class="cdc">Votre cahier des charges : <q>${f[3]}</q></div>
+    <p>${f[4]}</p>
+    ${f[8] ? `<a class="shot" href="${f[7][0]}" title="${f[7][1]}"><img src="${f[8]}" alt="Aperçu : ${f[7][1]}" loading="lazy"></a>` : ''}
+    <div class="bot"><span class="live">${ic('device-mobile', 15)}<span>${i === 0 ? 'Affiché dans le téléphone' : 'Cliquez pour l’afficher dans le téléphone'}</span></span>${f[5].map(r => R(r[0], r[1])).join(' ')}<a class="more" href="${f[7][0]}">${f[7][1]} ${ic('arrow-right', 13)}</a></div>
+  </div>`;
+}).join('');
+const ifr = document.getElementById('phone'); const feats = document.getElementById('feats');
+function show(i, quiet) {
+  const f = F[i]; cur = i;
+  ifr.contentWindow.postMessage({ matete: 'go', v: f[6][0], id: f[6][1] || null, sh: f[6][2] || null }, '*');
+  document.querySelectorAll('.ft').forEach(el => { const on = +el.dataset.i === i; el.setAttribute('aria-current', on); el.querySelector('.live span').textContent = on ? 'Affiché dans le téléphone' : 'Cliquez pour l’afficher dans le téléphone'; });
+  document.getElementById('pcap').innerHTML = `<b>${f[1]}</b> · tout reste cliquable dans le téléphone.`;
+  if (!quiet && innerWidth <= 980) document.getElementById('pcol').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+feats.addEventListener('click', e => { if (e.target.closest('a,[data-ref]')) return; const c = e.target.closest('.ft'); if (c) show(+c.dataset.i); });
+feats.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('ft')) { e.preventDefault(); show(+e.target.dataset.i); } });
+// « Voir plus » : la page détaillée s’ouvre par-dessus, on revient exactement au même endroit
+const ov = document.getElementById('ov'), ovf = document.getElementById('ovf'); let ovFrom = null;
+function openOv(href, label, from) { ovFrom = from; document.getElementById('ovt').textContent = label; document.getElementById('ovnew').href = href; ovf.src = href; ov.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('ovx').focus(); }
+function closeOv() { if (ov.hidden) return; ov.hidden = true; ovf.src = 'about:blank'; document.body.style.overflow = ''; ovFrom?.focus({ preventScroll: true }); }
+feats.addEventListener('click', e => { const a = e.target.closest('a.more,a.shot'); if (!a) return; e.preventDefault(); const c = a.closest('.ft'); show(+c.dataset.i, true); openOv(a.getAttribute('href'), F[+c.dataset.i][7][1], a); }, true);
+document.getElementById('ovx').addEventListener('click', closeOv);
+ov.addEventListener('click', e => { if (e.target === ov) closeOv(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !ov.hidden) closeOv(); });
+addEventListener('message', e => { if (e.data && e.data.matete === 'close') closeOv(); });
+// en revenant sur la page : même fonctionnalité, même hauteur
+let cur = 0;
+addEventListener('pagehide', () => { try { sessionStorage.setItem('matete-demo', JSON.stringify({ i: cur, y: scrollY })); } catch (e) {} });
+try { const st = JSON.parse(sessionStorage.getItem('matete-demo') || 'null'); if (st) { scrollTo(0, st.y); if (st.i) { const go = () => show(st.i, true); ifr.addEventListener('load', () => setTimeout(go, 50), { once: true }); } } } catch (e) {}
+function fit() { const fr = document.getElementById('frame'); const z = innerWidth <= 480 ? Math.min(1, (innerWidth - 32) / 414) : Math.min(1, Math.max(.55, (innerHeight - 130) / 868)); fr.style.zoom = z; }
+fit(); addEventListener('resize', fit);
+repsInit();
+}
+</script>
+</body>
+</html>

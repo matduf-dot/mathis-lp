@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matete, back-office du SAC</title>
+<meta name="claude:search" content="Back-office d’administration d’une place de marché agricole, en démo cliquable pour les agents d’un service d’aide à la commercialisation. On valide des inscriptions déjà vérifiées, on relance les comptes inactifs, on répond à l’assistance avec une réponse proposée, on règle les catégories et on exporte les données. Logiciel métier sobre avec barre latérale et tableaux, données fictives.">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="common.css">
+<script src="common.js"></script>
+</head>
+<body>
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+@media(max-width:1050px){.split{grid-template-columns:minmax(0,1fr)}}
+.panel{position:sticky;top:20px;display:flex;flex-direction:column;gap:14px}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.mbars{display:flex;align-items:flex-end;gap:10px;height:160px;padding-top:10px}
+.mbars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.mbars b{display:block;width:100%;max-width:40px;background:var(--g);border-radius:4px 4px 0 0}
+.mbars span{font-size:12px;color:var(--mut);font-weight:500}
+.todo{display:flex;align-items:center;gap:12px;padding:11px 0;font-size:13.5px;border-top:1px solid #F0F2EC;cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}
+.todo:first-of-type{border-top:0}
+.conv{display:flex;flex-direction:column;gap:10px}
+.bub{max-width:80%;padding:10px 13px;border-radius:8px;font-size:14px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{height:30px;padding:0 11px;border-radius:7px;border:1px solid #DCDDD8;background:#fff;font-size:13px;font-weight:500;cursor:pointer;color:var(--ink2)}
+.seg button[aria-pressed=true]{background:#F0F1ED;border-color:#C9CBC5;color:var(--ink)}
+</style>
+<div class="shell">
+<nav class="side" id="side" aria-label="Menu"></nav>
+<div class="main"><header class="top" id="top"></header><div class="page" id="page"></div></div>
+</div>
+<script>
+{
+const S = {
+  view: 'dash', sel: 'i1', uf: 'all', conv: 'a1', ds: 'Commandes', per: 'Décembre 2026', fmtx: 'Tableur', tab: 'cat', relanced: false,
+  insc: [
+    { id: 'i1', n: 'Moana Teriitahi', kind: 'Maraîcher', prof: 'Vendeur', town: 'Mataiea, Tahiti', tahiti: 'C 48 21 07', ape: '01.13Z', apeL: 'Culture de légumes, de melons, de racines et de tubercules', date: '19/12', forme: 'Entreprise individuelle', since: '2019', ok: true },
+    { id: 'i2', n: 'Snack Le Faré', kind: 'Restauration rapide', prof: 'Acheteur', town: 'Papara, Tahiti', tahiti: 'D 10 77 52', ape: '56.10C', apeL: 'Restauration de type rapide', date: '18/12', forme: 'SARL', since: '2022', ok: true },
+    { id: 'i3', n: 'Atelier Coco Taha’a', kind: 'Transformation', prof: 'Vendeur', town: 'Patio, Taha’a', tahiti: 'B 66 03 19', ape: '10.41A', apeL: 'Fabrication d’huiles et graisses brutes', date: '18/12', forme: 'SAS', since: '2024', ok: false }
+  ],
+  users: [
+    ['Groupement Taravao Bio', 'Vendeur', 'Tahiti', 'Aujourd’hui', 'À jour', 'cg', '128 400'],
+    ['Cantine scolaire de Taravao', 'Acheteur', 'Tahiti', 'Aujourd’hui', '', '', '96 200'],
+    ['Coopérative Taiarapu Nui', 'Vendeur', 'Tahiti', 'Il y a 2 j', 'À jour', 'cg', '54 800'],
+    ['Ferme Tamarii', 'Vendeur', 'Tahiti', 'Il y a 6 j', '2 produits à vérifier', 'cy', '31 600'],
+    ['Maraîchers de Tubuai', 'Vendeur', 'Tubuai', 'Il y a 3 sem.', 'Pas à jour', 'cy', '18 900'],
+    ['Pêcheurs de Rangiroa', 'Vendeur', 'Rangiroa', 'Il y a 7 mois', 'Masqué', 'cn', '0'],
+    ['Hôtel Le Lagon', 'Acheteur', 'Tahiti', 'Hier', '', '', '42 300'],
+    ['Vergers de Taiohae', 'Producteur', 'Nuku Hiva', 'Il y a 8 mois', 'Masqué', 'cn', '0'],
+    ['Restaurant Te Moana', 'Acheteur', 'Tahiti', 'Il y a 9 mois', '', '', '0']
+  ],
+  conv: [
+    { id: 'a1', who: 'Moana Teriitahi', role: 'Vendeur, en cours d’inscription', last: 'Je n’arrive pas à ajouter la photo de mes salades', msgs: [['in', 'Ia ora na, je n’arrive pas à ajouter la photo de mes salades, ça tourne et rien ne se passe.']], ai: 'Ia ora na Moana ! Avec une connexion faible, la photo peut mettre du temps : l’application la réduit avant l’envoi et la garde en attente. Vous pouvez continuer, elle partira dès que le réseau revient. Si rien n’arrive d’ici demain, répondez ici et je l’ajoute pour vous.' },
+    { id: 'a2', who: 'Cantine de Paea', role: 'Acheteur', last: 'Comment publier un besoin qui revient chaque semaine ?', msgs: [['in', 'Bonjour, comment publier un besoin de légumes qui revient chaque semaine jusqu’en juin ?']], ai: 'Bonjour ! Dans « Publier un besoin », choisissez la fréquence « Chaque semaine » puis la date de la dernière livraison : une seule consultation couvre toute la période. Le producteur retenu reçoit un bon de commande avec le calendrier complet.' }
+  ]
+};
+const NAV = [['dash', 'Tableau de bord', 'squares-four'], ['insc', 'Inscriptions', 'user-plus', () => S.insc.length], ['users', 'Utilisateurs', 'users-three'], ['assist', 'Assistance', 'lifebuoy', () => S.conv.length], ['cata', 'Catalogue et réglages', 'sliders-horizontal'], ['export', 'Exports', 'download-simple']];
+const TITLES = { dash: 'Tableau de bord', insc: 'Inscriptions à valider', users: 'Utilisateurs', assist: 'Assistance', cata: 'Catalogue et réglages', export: 'Exports' };
+function side() {
+  return `<a class="brand" href="index.html"><img src="img/logo.png" alt=""><div><b>Matete</b><span>Back-office du SAC</span></div></a>` +
+    NAV.map(n => { const c = n[3] ? n[3]() : 0; return `<button data-go="${n[0]}" ${S.view === n[0] ? 'aria-current="page"' : ''}>${ic(n[2], 17)}${n[1]}${c ? `<span class="count">${c}</span>` : ''}</button>`; }).join('') +
+    `<div class="foot"><a class="backlink" href="index.html">${ic('arrow-left', 14)}Présentation de la démo</a><br>Données fictives</div>`;
+}
+const top = () => `<h1>${TITLES[S.view]}</h1>${repToggle}<span class="row small mut" style="gap:8px"><span class="av">VT</span><span>Vaiana, agent du SAC</span></span>`;
+const V = {};
+V.dash = () => `
+  <div class="grid g4">
+    <div class="card kpi"><span class="mut small">Comptes inscrits</span><b>430</b><span class="small mut">214 vendeurs · 216 acheteurs</span></div>
+    <div class="card kpi"><span class="mut small">Catalogues à jour</span><b>71 %</b><span class="small mut">produits comptés il y a moins de 7 jours</span></div>
+    <div class="card kpi"><span class="mut small">Ventes via Matete en décembre</span><b>2,4 M XPF</b><span class="small mut">186 commandes</span></div>
+    <div class="card kpi"><span class="mut small">Consultations ouvertes</span><b>9</b><span class="small mut">dont 6 de cantines</span></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><div class="row" style="justify-content:space-between"><h2 style="font-size:17px">Objectifs du projet d’ici fin 2028</h2>${R('2.1.1', 'Objectifs commerciaux')}</div>
+      ${[['Cantines pilotes qui publient leurs marchés sur Matete', 6, 10, '6 sur 10'], ['Part des ventes des groupements via Matete', 18, 25, '18 % pour un objectif de 25 %'], ['Utilisateurs prioritaires formés et autonomes', 34, 48, '34 sur 48']].map(x => `<div style="margin-top:14px"><div class="row small" style="justify-content:space-between"><b>${x[0]}</b><span class="mut">${x[3]}</span></div><div class="bar" style="margin-top:6px;height:10px"><i style="width:${Math.round(x[1] / x[2] * 100)}%"></i></div></div>`).join('')}</div>
+    <div class="card"><div class="row" style="justify-content:space-between"><h2 style="font-size:17px">À faire</h2>${R('2.2.2', 'Engagement des utilisateurs')}</div>
+      <button class="todo" data-go="insc"><span class="f1"><b>${S.insc.length} inscriptions à valider</b><div class="small mut">Numéros Tahiti déjà vérifiés auprès de l’ISPF</div></span>${ic('caret-right', 16)}</button>
+      <button class="todo" data-go="users" data-uf="inactive"><span class="f1"><b>12 comptes inactifs depuis 6 mois</b><div class="small mut">Relance adaptée à chaque profil, en un clic</div></span>${ic('caret-right', 16)}</button>
+      <button class="todo" data-go="assist"><span class="f1"><b>${S.conv.length} demandes d’assistance</b><div class="small mut">Avec une réponse proposée, à relire avant d’envoyer</div></span>${ic('caret-right', 16)}</button>
+      <button class="todo" data-toast="Litige ouvert : la cantine de Paea conteste 3 kg sur la commande 1029. Les deux parties et l’historique sont visibles ici."><span class="f1"><b>1 litige sur une commande</b><div class="small mut">Commande 1029, quantité livrée contestée</div></span>${ic('caret-right', 16)}</button>
+    </div>
+  </div>
+  <div class="card"><div class="row" style="justify-content:space-between"><h2 style="font-size:17px">Ventes passées par Matete, en milliers de XPF</h2>${R('4.2.8', 'Tableau de bord administrateur')}</div>
+    <div class="mbars">${[['Juil.', 620], ['Août', 710], ['Sept.', 980], ['Oct.', 1420], ['Nov.', 1960], ['Déc.', 2400]].map(m => `<div><span style="font-weight:600;color:var(--ink)">${fmt(m[1])}</span><b style="height:${Math.round(m[1] / 2400 * 120)}px"></b><span>${m[0]}</span></div>`).join('')}</div>
+    <div class="small mut">Données fictives, après la mise en ligne du nouveau Matete.</div></div>`;
+V.insc = () => { const s = S.insc.find(x => x.id === S.sel) || S.insc[0];
+  if (!s) return `<div class="card row"><b>Toutes les inscriptions sont traitées.</b></div>`;
+  return `<div class="split"><div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>Entreprise</th><th>Profil</th><th>Numéro Tahiti</th><th>Activité</th><th>Reçue</th></tr></thead><tbody>${S.insc.map(x => `<tr class="click" data-sel="${x.id}" style="${x.id === s.id ? 'background:#FAFDF3' : ''}"><td><b>${x.n}</b><div class="small mut">${x.town}</div></td><td>${x.prof}</td><td>${x.tahiti} <span class="chip cg">${ic('seal-check', 12)} ISPF</span></td><td>${x.ok ? `<span class="chip cg">Éligible</span>` : `<span class="chip cy">À vérifier</span>`}<div class="small mut">${x.ape}</div></td><td>${x.date}</td></tr>`).join('')}</tbody></table></div></div>
+  <aside class="panel"><div class="card" style="display:flex;flex-direction:column;gap:14px"><div class="row"><span class="av cb">${s.n.split(' ').map(w => w[0]).join('').slice(0, 2)}</span><div class="f1"><b style="font-size:16px">${s.n}</b><div class="small mut">${s.kind} · ${s.prof}</div></div></div>
+    <div class="small mut" style="font-weight:700">Rempli automatiquement depuis l’ISPF ${R('4.2.1', 'Inscription et vérification')}</div>
+    <table class="tbl small"><tbody>${[['Numéro Tahiti', s.tahiti], ['Forme', s.forme], ['Activité (APE)', s.ape + ', ' + s.apeL], ['Adresse', s.town], ['Création', s.since]].map(r => `<tr><td class="mut" style="padding:8px 0">${r[0]}</td><td style="padding:8px 0 8px 10px;font-weight:600">${r[1]}</td></tr>`).join('')}</tbody></table>
+    <div class="check">${ic('check-circle', 18)}<span>Numéro Tahiti actif</span></div>
+    <div class="check">${s.ok ? ic('check-circle', 18) : ic('warning-circle', 18)}<span>${s.ok ? 'Activité liée à la chaîne agricole' : 'Activité de transformation : vérifier qu’elle utilise des produits locaux'}</span></div>
+    <div class="row wrap"><button class="btn bg" data-valid="${s.id}">Valider l’inscription</button><button class="btn bl" data-toast="Message envoyé : merci de joindre un justificatif d’activité.">Demander un document</button><button class="btn bl" data-toast="Inscription refusée, avec le motif envoyé à l’entreprise.">Refuser</button></div></div></aside></div>`; };
+V.users = () => { const F = { all: () => true, v: u => u[1] === 'Vendeur', a: u => u[1] === 'Acheteur', p: u => u[1] === 'Producteur', inactive: u => /mois/.test(u[3]), stale: u => /vérifier|Pas à jour/.test(u[4]) };
+  const L = S.users.filter(F[S.uf]);
+  return `<div class="row wrap" style="justify-content:space-between"><div class="seg">${[['all', 'Tous'], ['v', 'Vendeurs'], ['a', 'Acheteurs'], ['p', 'Producteurs'], ['inactive', 'Inactifs depuis 6 mois'], ['stale', 'Catalogue pas à jour']].map(f => `<button aria-pressed="${S.uf === f[0]}" data-uf="${f[0]}">${f[1]}</button>`).join('')}</div>
+    ${S.uf === 'inactive' ? `<button class="btn ${S.relanced ? 'bs' : 'bg'}" data-relance ${S.relanced ? 'disabled' : ''}>${S.relanced ? 'Relances envoyées' : 'Relancer ces comptes'}</button>` : ''}</div>
+  ${S.uf === 'inactive' ? `<div class="card small" style="background:var(--yt);border-color:#F3DF7A">Chaque relance s’adapte au profil : un vendeur est invité à vérifier son stock, un acheteur à publier un besoin. Au-delà d’un an, le compte peut être désactivé, avec possibilité de revenir. ${R('2.2.2', 'Engagement des utilisateurs')}</div>` : ''}
+  <div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>Nom</th><th>Profil</th><th>Île</th><th>Dernière connexion</th><th>Catalogue</th><th>Volume 2026 (XPF)</th></tr></thead><tbody>${L.map(u => `<tr><td><b>${u[0]}</b></td><td>${u[1]}</td><td>${u[2]}</td><td>${u[3]}</td><td>${u[4] ? `<span class="chip ${u[5]}">${u[4]}</span>` : '<span class="mut">·</span>'}</td><td>${u[6]}</td></tr>`).join('')}</tbody></table></div></div>`; };
+V.assist = () => { const c = S.conv.find(x => x.id === S.conv_sel) || S.conv[0];
+  if (!c) return `<div class="card row"><b>Aucune demande en attente.</b></div>`;
+  return `<div class="split"><div class="card" style="display:flex;flex-direction:column;gap:6px">${S.conv.map(x => `<button class="todo" data-conv="${x.id}" style="${x.id === c.id ? 'background:#FAFDF3' : ''}"><span class="av cb">${x.who.split(' ').filter(w => w.length > 2).map(w => w[0].toUpperCase()).join('').slice(0, 2)}</span><span class="f1"><b>${x.who}</b><div class="small mut">${x.last}</div></span></button>`).join('')}</div>
+  <aside class="panel"><div class="card conv"><div><b>${c.who}</b><div class="small mut">${c.role}</div></div>${c.msgs.map(m => `<div class="bub" style="align-self:${m[0] === 'in' ? 'flex-start' : 'flex-end'};background:${m[0] === 'in' ? 'var(--bg)' : 'var(--gt)'}">${esc(m[1])}</div>`).join('')}
+    <div style="border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px"><div class="row small" style="gap:6px;font-weight:600;color:var(--bd)">${ic('sparkle', 15)}Réponse proposée ${R('2.1.3', 'Fidélisation, chat couplé à une intelligence artificielle')}</div><textarea class="input" id="reply" aria-label="Réponse">${esc(c.ai)}</textarea><div class="row wrap"><button class="btn bg sm" data-send="${c.id}">Envoyer</button><button class="btn bl sm" data-toast="Conversation transférée à un collègue du SAC.">Transférer</button></div></div></div></aside></div>`; };
+V.cata = () => { const T = { cat: ['Catégories de produits', ['Légumes', 'Fruits', 'Tubercules', 'Œufs', 'Viande', 'Poisson lagonaire', 'Miel', 'Épices et vanille', 'Plantes aromatiques', 'Fleurs et horticulture', 'Produits transformés', 'Lait et fromages', 'Coprah']], buy: ['Types d’acheteurs', ['Cantine scolaire', 'Restaurateur', 'Hôtelier', 'Grossiste', 'Magasin', 'Détaillant', 'Traiteur', 'Pâtissier', 'Transformateur', 'Institution', 'Association', 'Acheteur communautaire', 'Producteur artisanal', 'Snack']], pay: ['Moyens de paiement', ['Carte en ligne', 'Virement', 'Mandat administratif', 'Espèces à la livraison']], zone: ['Zones', ['Îles du Vent', 'Îles-sous-le-Vent', 'Tuamotu', 'Marquises', 'Australes', 'Gambier']] };
+  const t = T[S.tab];
+  return `<div class="seg">${Object.entries(T).map(([k, v]) => `<button aria-pressed="${S.tab === k}" data-tab="${k}">${v[0]} · ${v[1].length}</button>`).join('')}</div>
+  <div class="card"><div class="row wrap" style="justify-content:space-between;margin-bottom:8px"><h2 style="font-size:17px">${t[0]}</h2><button class="btn bd sm" data-toast="Nouvel élément ajouté : il apparaît tout de suite dans les filtres et les formulaires.">${ic('plus', 14)}Ajouter</button></div>
+  ${t[1].map(x => `<div class="row" style="padding:10px 0;border-top:1px solid #F0F2EC"><span class="f1" style="font-weight:600">${x}</span><button class="btn bl sm" data-toast="« ${x} » modifié.">Modifier</button></div>`).join('')}</div>
+  <div class="small mut">Aucune connaissance technique nécessaire : chaque changement s’applique aux filtres, à la carte et aux formulaires. ${R('1.4.3', 'Back-office simple et intuitif')} ${R('4.1', 'Back-office administrateur')}</div>`; };
+V.export = () => { const cols = { Utilisateurs: ['Nom', 'Type', 'Genre', 'Contacts', 'Inscription', 'Dernière connexion', 'Produits vendus ou achetés', 'Commandes', 'CA', 'Commune'], Commandes: ['Numéro', 'Acheteur', 'Vendeur', 'Produits', 'Paiement', 'Livraison', 'Prix par produit', 'Prix du panier', 'Commune de vente', 'Commune d’achat', 'Statut'], Produits: ['Produit', 'Ventes', 'Volume', 'Prix max', 'Prix min', 'Prix moyen', 'Acheteurs', 'Vendeurs', 'CA'] };
+  const rows = { Utilisateurs: [['Groupement Taravao Bio', 'Vendeur', 'Collectif', 'teva@…', '03/2024', '20/12', '1 840 kg', '61', '412 600', 'Taiarapu-Est']], Commandes: [['1042', 'Snack Mana', 'Groupement Taravao Bio', 'Manioc 20 kg', 'Espèces', '21/12', '200', '4 000', 'Taiarapu-Est', 'Taiarapu-Est', 'Reçue']], Produits: [['Manioc', '38', '1 120 kg', '240', '170', '198', '14', '6', '221 800']] };
+  return `<div class="card" style="display:flex;flex-direction:column;gap:16px"><div><div class="lbl" style="margin-bottom:8px">Données ${R('4.2.8', 'Extraction des données')}</div><div class="seg">${Object.keys(cols).map(k => `<button aria-pressed="${S.ds === k}" data-ds="${k}">${k}</button>`).join('')}</div></div>
+    <div class="grid g2"><div class="field"><label for="per">Période</label><select class="input" id="per"><option>Décembre 2026</option><option>Année 2026</option><option>Depuis la mise en ligne</option></select></div><div class="field"><label>Format</label><div class="seg">${['Tableur', 'CSV'].map(k => `<button aria-pressed="${S.fmtx === k}" data-fmt="${k}">${k}</button>`).join('')}</div></div></div>
+    <div><div class="lbl" style="margin-bottom:6px">Aperçu des colonnes</div><div class="scroll"><table class="tbl"><thead><tr>${cols[S.ds].map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows[S.ds].map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}${'<td class="mut">…</td>'.repeat(Math.max(0, cols[S.ds].length - r.length))}</tr>`).join('')}</tbody></table></div></div>
+    <div class="row wrap"><button class="btn bg" data-toast="Fichier ${S.fmtx.toLowerCase()} « ${S.ds.toLowerCase()} » préparé. Le téléchargement est désactivé dans la démo.">${ic('download-simple', 16)}Télécharger</button><span class="small mut">Toutes les données produites sur la plateforme, sans passer par le prestataire. ${R('1.4.3', 'Extraire facilement l’ensemble des données')}</span></div></div>`; };
+
+function render(keep) { const y = window.scrollY; document.getElementById('side').innerHTML = side(); document.getElementById('top').innerHTML = top(); document.getElementById('page').innerHTML = V[S.view](); document.querySelectorAll('[data-reptog]').forEach(b => b.setAttribute('aria-pressed', document.documentElement.classList.contains('reps'))); window.scrollTo(0, keep ? y : 0); }
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go],[data-sel],[data-valid],[data-uf],[data-relance],[data-conv],[data-send],[data-tab],[data-ds],[data-fmt],[data-toast]'); if (!t) return;
+  if (t.dataset.toast) return toast(t.dataset.toast);
+  if (t.dataset.go) { if (t.dataset.uf) S.uf = t.dataset.uf; S.view = t.dataset.go; return render(); }
+  if (t.dataset.sel) S.sel = t.dataset.sel;
+  else if (t.dataset.valid) { const s = S.insc.find(x => x.id === t.dataset.valid); S.insc = S.insc.filter(x => x.id !== s.id); S.sel = S.insc[0]?.id; toast(s.n + ' est validé. Un message de bienvenue et le guide lui sont envoyés.'); }
+  else if (t.dataset.uf) S.uf = t.dataset.uf;
+  else if (t.hasAttribute('data-relance')) { S.relanced = true; toast('12 relances envoyées, chacune adaptée au profil du compte.'); }
+  else if (t.dataset.conv) S.conv_sel = t.dataset.conv;
+  else if (t.dataset.send) { const txt = document.getElementById('reply').value; S.conv = S.conv.filter(x => x.id !== t.dataset.send); S.conv_sel = S.conv[0]?.id; toast('Réponse envoyée. La conversation est classée.'); }
+  else if (t.dataset.tab) S.tab = t.dataset.tab;
+  else if (t.dataset.ds) S.ds = t.dataset.ds;
+  else if (t.dataset.fmt) S.fmtx = t.dataset.fmt;
+  render(true);
+});
+render(); repsInit();
+}
+</script>
+</body>
+</html>
