@@ -1,6 +1,5 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prinzo AI, la mise en page de magazine par IA</title>
-<meta name="description" content="Prinzo AI met en page votre magazine par intelligence artificielle, de vos articles et photos jusqu’au PDF prêt pour l’imprimeur.">
+<title>Prinzo · Votre magazine mis en page</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon-prinzo.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -1027,11 +1026,17 @@ h1 em{font-style:normal;position:relative}
     <input type="range" id="sp" min="8" max="120" step="4" value="24" aria-label="Pages par numéro">
     <div class="sr"><span>8</span><span>120</span></div>
    </div>
+   <div class="sf f2">
+    <div class="sl">Temps par page</div>
+    <div class="sv"><span id="stv">25</span><small>min</small></div>
+    <input type="range" id="st" min="5" max="60" step="5" value="25" aria-label="Temps de mise en page par page">
+    <div class="sr"><span>5 min</span><span>60 min</span></div>
+   </div>
    <div class="sf">
     <div class="sl"><span class="lg2">Votre formule Prinzo</span><span class="sh3">Formule</span><div class="seg" id="sfor"><button type="button" class="on" data-f="190">Autonomie</button><button type="button" data-f="500">Partner</button></div></div>
     <p class="sfd" id="sfd">Vous mettez en page avec Prinzo, 190 € HT par mois.</p>
    </div>
-   <details class="shyp" id="shyp"><summary>Base de calcul</summary><p>29 € HT la page, moyenne entre un maquettiste confirmé freelance (environ 40 € la page, tarifs Malt et Free-work) et un maquettiste confirmé en CDI (2 400 € brut par mois, environ 18 € la page charges patronales comprises). Environ 45 minutes par page. Chiffres de décembre 2026. Prinzo : tarif fondateur de la formule choisie. Même qualité de mise en page dans les deux cas. Votre relecture n’est pas comptée.</p></details>
+   <details class="shyp" id="shyp"><summary>Base de calcul</summary><p>Le calcul retient la solution la moins chère pour vous : un maquettiste confirmé freelance (environ 40 € HT la page, tarifs Malt et Free-work) ou un maquettiste confirmé salarié (2 400 € brut par mois, environ 38 900 € par an charges comprises, à mi-temps ou à temps plein selon le volume, 1 607 heures par an). Temps par page : 25 minutes en moyenne, réglable. Chiffres de décembre 2026. Prinzo : tarif fondateur de la formule choisie. Même qualité de mise en page dans les deux cas. Votre relecture n’est pas comptée.</p></details>
   </div>
   <div class="sout">
    <span class="sk" id="sk">Vous économisez par an</span>
@@ -1042,7 +1047,7 @@ h1 em{font-style:normal;position:relative}
     <div class="sc"><div class="n"><span id="sj">31</span><small>jours</small></div><p>de travail libérés, à 7 h par jour</p></div>
    </div>
    <div class="cmp"><p class="ct">Ce que vous payez par an, pour la même qualité</p>
-    <div><span>Maquettiste</span><i id="bm" style="width:100%"></i><b id="sm">11 520 €</b></div>
+    <div><span id="sml">Maquettiste</span><i id="bm" style="width:100%"></i><b id="sm">11 520 €</b></div>
     <div class="pz"><span id="spn">Prinzo</span><i id="bp" style="width:20%"></i><b id="spz">2 280 €</b></div>
    </div>
    <div class="scta"><a id="swa" href="#" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg><span class="lg2">Tester sur mon prochain numéro</span><span class="sh2">Tester sur mon numéro</span></a>
@@ -1256,15 +1261,16 @@ const tick=()=>{requestAnimationFrame(tick);if(!vis)return;dots.forEach(d=>{d.t+
 
 (()=>{const n=document.getElementById('sn');if(!n)return;
 const p=document.getElementById('sp'),seg=document.querySelectorAll('#sper button');
-const PRIX=29,MIN=45;let PZ=190*12,per='m',form='A';const fseg=document.querySelectorAll('#sfor button');
+const FL=40,CDI=38880,HAN=1607;const t=document.getElementById('st');let PZ=190*12,per='m',form='A';const fseg=document.querySelectorAll('#sfor button');
 const fr=v=>Math.round(v).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ');
 const $=id=>document.getElementById(id);
 const fill=el=>el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%');
 const anim={};function tween(id,to){const el=$(id),from=anim[id]??to;anim[id]=to;const t0=performance.now();
  const step=t=>{const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);el.textContent=fr(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
-function maj(){fill(n);fill(p);const nb=+n.value,pg=+p.value,an=per==='m'?nb*12:nb;
+function maj(){fill(n);fill(p);fill(t);const MIN=+t.value;$('stv').textContent=MIN;const nb=+n.value,pg=+p.value,an=per==='m'?nb*12:nb;
  $('snv').textContent=nb;$('snu').textContent=per==='m'?(nb>1?'numéros par mois':'numéro par mois'):(nb>1?'numéros par an':'numéro par an');
- $('spv').textContent=pg;const pages=an*pg,cout=pages*PRIX,h=pages*MIN/60,eco=cout-PZ;
+ $('spv').textContent=pg;const pages=an*pg,h=pages*MIN/60,fl=pages*FL,etp=Math.max(.5,Math.ceil(h/HAN*2)/2),cdi=etp*CDI,isFl=fl<=cdi,cout=isFl?fl:cdi,eco=cout-PZ;
+ $('sml').textContent=isFl?'Maquettiste freelance':(etp===.5?'Salarié à mi-temps':(etp===1?'1 salarié':(etp+'').replace('.',',')+' salariés'));
  const gain=eco>0;$('sk').textContent=gain?'Vous économisez par an':'Vous gagnez chaque année';$('su').innerHTML=gain?' €<small>HT</small>':'<small>heures</small>';tween('seco',gain?eco:h);tween('sh',h);tween('sj',h/7);$('sm').textContent=fr(cout)+' €';$('spz').textContent=fr(PZ)+' €';$('spn').textContent=form==='A'?'Prinzo Autonomie':'Prinzo Partner';
  const mx=Math.max(cout,PZ);$('bm').style.width=(cout/mx*100)+'%';$('bp').style.width=(PZ/mx*100)+'%';
  const r=cout/PZ;$('sx').innerHTML=eco>0?(r>=1.95?'Pour la même qualité, votre mise en page vous revient <b>'+(Math.floor(r*10)/10).toLocaleString('fr-FR')+' fois moins cher</b>.':'Pour la même qualité, Prinzo vous coûte <b>'+fr(eco)+' € de moins</b> qu’un maquettiste.'):(form==='P'?'À ce rythme, la formule <b>Autonomie</b> est la plus rentable pour vous.':'À ce rythme, Prinzo se rentabilise surtout en <b>temps gagné</b>. Parlons-en.');
@@ -1275,7 +1281,7 @@ seg.forEach(b=>b.onclick=()=>{if(b.dataset.p===per)return;const an=per==='m'?+n.
  $('smin').textContent=n.min;$('smax').textContent=n.max;maj()});
 fseg.forEach(b=>b.onclick=()=>{form=b.dataset.f==='190'?'A':'P';PZ=+b.dataset.f*12;fseg.forEach(x=>x.classList.toggle('on',x===b));
  $('sfd').textContent=form==='A'?'Vous mettez en page avec Prinzo, 190 € HT par mois.':'Je produis vos numéros avec Prinzo et je les relis, 500 € HT par mois.';maj()});
-n.oninput=maj;p.oninput=maj;const mq=matchMedia('(min-width:641px)'),ouv=()=>{$('shyp').open=mq.matches};ouv();mq.addEventListener?mq.addEventListener('change',ouv):mq.addListener(ouv);maj()})();
+n.oninput=maj;p.oninput=maj;t.oninput=maj;const mq=matchMedia('(min-width:641px)'),ouv=()=>{$('shyp').open=mq.matches};ouv();mq.addEventListener?mq.addEventListener('change',ouv):mq.addListener(ouv);maj()})();
 
 (()=>{const n=document.querySelector('.nav'),b=document.getElementById('burger');if(b){b.onclick=()=>n.classList.toggle('open');document.querySelectorAll('#mmenu a').forEach(a=>a.addEventListener('click',()=>n.classList.remove('open')))}
 document.querySelectorAll('.m-nav').forEach(nav=>{const st=document.querySelector(nav.dataset.for);if(!st)return;const cards=[...st.children],dots=nav.querySelectorAll('.m-dots i'),btns=nav.querySelectorAll('.m-btn');
