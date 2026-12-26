@@ -506,6 +506,26 @@ h1 em{font-style:normal;position:relative}
 .pc li svg{flex:none;margin-top:3px;color:var(--ink)}
 .pc .cta{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:22px;height:46px;border-radius:12px;background:var(--ink);color:#fff;font:600 14.5px Inter;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
 .pc .cta:hover{transform:translateY(-1px)}
+.pc .dep{margin-top:18px;font:500 12.5px Inter;color:var(--ink3)}.pc.pt .dep{color:#8b8d96}.pc .dep+.pr2{margin-top:4px!important}.pc .pr2 small{white-space:nowrap}
+.gar{grid-column:1/-1;position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center;padding:44px 48px;border-radius:22px;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(100deg,#7fd3f0,#e98bc6 60%,#f3e58a) border-box;box-shadow:0 30px 60px -34px rgba(16,17,20,.3)}
+.gar .gk{font:600 14px Inter;color:#3d4fd9}
+.gar h3{margin-top:10px;font:600 38px/1.08 "Inter Tight",Inter,sans-serif;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+.gar p{margin-top:14px;font-size:17px;line-height:1.55;color:var(--ink2);max-width:520px}
+.gar .gb{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:24px;height:50px;padding:0 22px;border-radius:12px;background:var(--ink);color:#fff;font:600 15.5px Inter}
+.gar ul{list-style:none;display:grid;gap:22px}
+.gar li{display:flex;gap:14px;align-items:flex-start}
+.gar li i{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#f4f4f7;color:var(--ink)}
+.gar li span{font-size:15px;line-height:1.5;color:var(--ink2)}
+.gar li b{display:block;font:600 17px/1.35 Inter;color:var(--ink)}
+@media (max-width:1000px){.gar{grid-template-columns:minmax(0,1fr);gap:30px;padding:34px 30px;max-width:680px;width:100%;margin:0 auto}}
+@media (max-width:640px){.gar{padding:26px 20px;border-radius:18px;gap:24px}.gar h3{font-size:28px}.gar p{font-size:15.5px}.gar .gb{width:100%;padding:0 12px;font-size:15px}.gar li b{font-size:16px}.gar li span{font-size:14.5px}}
+.ofnote{font-size:13.5px!important;line-height:1.5;color:var(--ink2)!important;text-wrap:balance}
+.pal{margin-top:18px;padding:12px 14px 6px;border-radius:12px;background:#f7f7f9;box-shadow:0 0 0 1px #ececf0}
+.pal p{font:600 12px Inter;color:var(--ink3);margin-bottom:4px}
+.pal div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;font-size:14px;color:var(--ink2);border-top:1px solid #ececf0}
+.pal b{font-weight:600;color:var(--ink);white-space:nowrap}
+.pc.pt .pal{background:#1b1c20;box-shadow:0 0 0 1px #26272c}
+.pc.pt .pal p{color:#8b8d96}.pc.pt .pal div{color:#c9cad1;border-color:#2a2b31}.pc.pt .pal b{color:#fff}
 .pc .note{margin-top:12px;text-align:center;font-size:12.5px;color:var(--ink3)}
 @media (max-width:1000px){.ofs{grid-template-columns:1fr;padding:36px 22px;gap:36px}.ofl h2{font-size:32px}.pcs{max-width:680px;margin:0 auto;width:100%}.ofs .pcs .pc{max-width:none}}
 @media (max-width:640px){.pcs{grid-template-columns:minmax(0,1fr)}}
@@ -1034,23 +1054,23 @@ h1 em{font-style:normal;position:relative}
    </div>
    <div class="sf">
     <div class="sl"><span class="lg2">Votre formule Prinzo</span><span class="sh3">Formule</span><div class="seg" id="sfor"><button type="button" class="on" data-f="190">Autonomie</button><button type="button" data-f="500">Partner</button></div></div>
-    <p class="sfd" id="sfd">Vous mettez en page avec Prinzo, 190 € HT par mois.</p>
+    <p class="sfd" id="sfd">Vous mettez en page avec Prinzo. Jusqu’à 2 numéros par mois : 190 € HT par mois.</p>
    </div>
-   <details class="shyp" id="shyp"><summary>Base de calcul</summary><p>Le calcul retient la solution la moins chère pour vous : un maquettiste confirmé freelance (environ 40 € HT la page, tarifs Malt et Free-work) ou un maquettiste confirmé salarié (2 400 € brut par mois, environ 38 900 € par an charges comprises, à mi-temps ou à temps plein selon le volume, 1 607 heures par an). Temps par page : 25 minutes en moyenne, réglable. Chiffres de décembre 2026. Prinzo : tarif fondateur de la formule choisie. Même qualité de mise en page dans les deux cas. Votre relecture n’est pas comptée.</p></details>
+   <details class="shyp" id="shyp"><summary>Base de calcul</summary><p>Le calcul retient la solution la moins chère pour vous : un maquettiste confirmé freelance (environ 40 € HT la page, tarifs Malt et Free-work) ou un maquettiste confirmé salarié (2 400 € brut par mois, environ 38 900 € par an charges comprises, à mi-temps ou à temps plein selon le volume, 1 607 heures par an). Temps par page : 25 minutes en moyenne, réglable. Chiffres de décembre 2026. Prinzo : tarif fondateur du palier qui correspond à votre rythme. Un numéro va jusqu’à 48 pages, au-delà il compte pour deux. Même qualité de mise en page dans les deux cas. Votre relecture n’est pas comptée.</p></details>
   </div>
   <div class="sout">
    <span class="sk" id="sk">Vous économisez par an</span>
    <div class="big"><span id="seco">9 240</span><span id="su"> €<small>HT</small></span></div>
-   <p class="sx" id="sx">Votre mise en page vous revient <b>5 fois moins cher</b>.</p>
+   <p class="sx" id="sx">Pour la même qualité, vous passez de 960 € à <b>190 € par mois</b>.</p>
    <div class="sgrid">
-    <div class="sc"><div class="n"><span id="sh">216</span><small>h</small></div><p>de mise en page en moins par an</p></div>
-    <div class="sc"><div class="n"><span id="sj">31</span><small>jours</small></div><p>de travail libérés, à 7 h par jour</p></div>
+    <div class="sc"><div class="n"><span id="sh">120</span><small>h</small></div><p>de mise en page en moins par an</p></div>
+    <div class="sc"><div class="n"><span id="sj">17</span><small>jours</small></div><p>de travail libérés, à 7 h par jour</p></div>
    </div>
    <div class="cmp"><p class="ct">Ce que vous payez par an, pour la même qualité</p>
     <div><span id="sml">Maquettiste</span><i id="bm" style="width:100%"></i><b id="sm">11 520 €</b></div>
     <div class="pz"><span id="spn">Prinzo</span><i id="bp" style="width:20%"></i><b id="spz">2 280 €</b></div>
    </div>
-   <div class="scta"><a id="swa" href="#" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg><span class="lg2">Tester sur mon prochain numéro</span><span class="sh2">Tester sur mon numéro</span></a>
+   <div class="scta"><a id="swa" href="#" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg><span class="lg2" id="sb1">Tester sur mon prochain numéro</span><span class="sh2" id="sb2">Tester sur mon numéro</span></a>
     <p>Votre premier numéro est offert, sans carte bancaire.</p></div>
   </div>
  </div>
@@ -1059,31 +1079,40 @@ h1 em{font-style:normal;position:relative}
 <section class="of" id="fondateurs"><div class="wrap"><div class="ofs">
  <div class="ofl"><span class="pill"><b>Éditeurs fondateurs</b>5 places</span>
   <h2>Construisez Prinzo avec nous.<br><span>Gardez le prix fondateur&nbsp;à&nbsp;vie.</span></h2>
-  <p>Je cherche cinq éditeurs pour faire grandir Prinzo à partir de leurs vraies publications. Vous choisissez votre formule : Prinzo en autonomie, ou Prinzo avec moi qui produis vos numéros. Dans les deux cas, votre tarif ne bouge plus jamais.</p>
+  <p>Je cherche cinq éditeurs pour faire grandir Prinzo à partir de leurs vraies publications. Vous choisissez votre formule : Prinzo en autonomie, ou Prinzo avec moi qui produis vos numéros. Dans les deux cas, le prix de votre palier ne bouge plus jamais.</p>
   <ol class="stp">
    <li><b>1</b><span>Vous m’écrivez sur WhatsApp<em>Un message suffit, je vous réponds moi-même.</em></span></li>
    <li><b>2</b><span>On regarde ensemble votre publication<em>Votre charte, vos rubriques, votre façon de travailler.</em></span></li>
-   <li><b>3</b><span>Prinzo compose votre prochain numéro<em>Il est offert, sans carte bancaire. Ensuite, votre tarif fondateur reste le même, à vie.</em></span></li>
+   <li><b>3</b><span>Prinzo compose votre prochain numéro<em>Il est offert, sans carte bancaire. Ensuite, le prix de votre palier reste le même, à vie.</em></span></li>
   </ol></div>
  <div class="pcs">
   <div class="pc">
    <div class="tp"><b>Autonomie</b></div>
    <p class="tag2">Vous mettez en page avec Prinzo</p>
-   <div class="pr2"><strong>190 €</strong><small>HT / mois</small><s>300 €</s></div>
-   <span class="life">Prix bloqué à vie</span>
-   <ul><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Le logiciel Prinzo pour toutes vos publications</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Vos magazines générés dans votre charte</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Chaque page se corrige en parlant</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Fichiers prêts pour votre imprimeur</span></li></ul>
+   <p class="dep">À partir de</p><div class="pr2"><strong>190 €</strong><small>HT / mois</small><s>300 €</s></div>
+   <span class="life">Prix du palier bloqué à vie</span>
+   <div class="pal"><p>Numéros par mois</p><div><span>Jusqu’à 2</span><b>190 €</b></div><div><span>Jusqu’à 5</span><b>390 €</b></div><div><span>Jusqu’à 10</span><b>790 €</b></div><div><span>Plus de 10</span><b>Sur devis</b></div></div>
+   <ul><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Le logiciel Prinzo, corrections illimitées</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Vos magazines générés dans votre charte</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Chaque page se corrige en parlant</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Fichiers prêts pour votre imprimeur</span></li></ul>
    <a class="cta" href="https://wa.me/33626353491?text=Bonjour%20Mathis%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20une%20place%20d%27%C3%A9diteur%20fondateur%20Prinzo%2C%20offre%20Autonomie." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>Choisir Autonomie</a>
   </div>
   <div class="pc pt">
    <div class="tp"><b>Partner</b><span class="seats" style="color:#c9cad1">Le plus complet</span></div>
    <p class="tag2">Je produis vos numéros avec Prinzo</p>
-   <div class="pr2"><strong>500 €</strong><small>HT / mois</small><s>750 €</s></div>
-   <span class="life">Prix bloqué à vie</span>
+   <p class="dep">À partir de</p><div class="pr2"><strong>500 €</strong><small>HT / mois</small><s>750 €</s></div>
+   <span class="life">Prix du palier bloqué à vie</span>
+   <div class="pal"><p>Numéros par mois</p><div><span>Jusqu’à 2</span><b>500 €</b></div><div><span>Plus de 2</span><b>Sur devis</b></div></div>
    <p class="plus">Tout Autonomie, et en plus :</p>
    <ul><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Je réalise vos numéros avec Prinzo, sur votre compte</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Relecture et contrôle graphique humain</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Votre logiciel de gestion, construit avec vous</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Vos tâches répétitives automatisées</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Vos demandes développées en priorité</span></li><li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></svg><span>Une ligne directe avec moi sur WhatsApp</span></li></ul>
    <a class="cta" href="https://wa.me/33626353491?text=Bonjour%20Mathis%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20une%20place%20d%27%C3%A9diteur%20fondateur%20Prinzo%2C%20offre%20Partner." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>Choisir Partner</a>
   </div>
-  <p class="ofnote">Premier numéro offert, sans carte bancaire. 5 places fondateurs au total, toutes formules confondues. Ensuite, les prix publics passent à 300 € et 750 € HT par mois.</p>
+  <p class="ofnote">Un numéro va jusqu’à 48 pages, au-delà il compte pour deux. Vous publiez plus ? Vous changez de palier le mois suivant, jamais en plein bouclage.</p>
+ </div>
+ <div class="gar" id="garantie">
+  <div class="gl"><span class="gk">Notre garantie</span>
+   <h3>Votre premier numéro est offert.</h3>
+   <p>Prinzo met en page un vrai numéro, avec vos textes et vos photos. Vous jugez sur le résultat. S’il ne vous convainc pas, on s’arrête là et vous n’avez rien payé.</p>
+   <a class="gb" href="https://wa.me/33626353491?text=Bonjour%20Mathis%2C%20j%27aimerais%20tester%20Prinzo%20sur%20mon%20prochain%20num%C3%A9ro%20offert." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>Tester sur mon prochain numéro</a></div>
+  <ul><li><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M4 20 20 4"/></svg></i><span><b>Sans carte bancaire</b>Vous essayez, vous décidez après.</span></li><li><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></i><span><b>Prix du palier bloqué à vie</b>Il ne bougera plus jamais pour vous.</span></li><li><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg></i><span><b>5 places à ce tarif</b>Une fois prises, les nouveaux clients paieront à partir de 300 € ou 750 € HT par mois. Pas vous.</span></li></ul>
  </div>
 </div></div></section>
 
@@ -1261,7 +1290,7 @@ const tick=()=>{requestAnimationFrame(tick);if(!vis)return;dots.forEach(d=>{d.t+
 
 (()=>{const n=document.getElementById('sn');if(!n)return;
 const p=document.getElementById('sp'),seg=document.querySelectorAll('#sper button');
-const FL=40,CDI=38880,HAN=1607;const t=document.getElementById('st');let PZ=190*12,per='m',form='A';const fseg=document.querySelectorAll('#sfor button');
+const FL=40,CDI=38880,HAN=1607;const t=document.getElementById('st');const PAL={A:[[2,190],[5,390],[10,790]],P:[[2,500]]};let PZ=190*12,per='m',form='A';const fseg=document.querySelectorAll('#sfor button');
 const fr=v=>Math.round(v).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ');
 const $=id=>document.getElementById(id);
 const fill=el=>el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%');
@@ -1269,18 +1298,19 @@ const anim={};function tween(id,to){const el=$(id),from=anim[id]??to;anim[id]=to
  const step=t=>{const k=Math.min(1,(t-t0)/450),e=1-Math.pow(1-k,3);el.textContent=fr(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 function maj(){fill(n);fill(p);fill(t);const MIN=+t.value;$('stv').textContent=MIN;const nb=+n.value,pg=+p.value,an=per==='m'?nb*12:nb;
  $('snv').textContent=nb;$('snu').textContent=per==='m'?(nb>1?'numéros par mois':'numéro par mois'):(nb>1?'numéros par an':'numéro par an');
- $('spv').textContent=pg;const pages=an*pg,h=pages*MIN/60,fl=pages*FL,etp=Math.max(.5,Math.ceil(h/HAN*2)/2),cdi=etp*CDI,isFl=fl<=cdi,cout=isFl?fl:cdi,eco=cout-PZ;
+ $('spv').textContent=pg;const vol=an/12*(pg>48?2:1),pa=PAL[form].find(x=>vol<=x[0]),dv=!pa;PZ=pa?pa[1]*12:0;const pages=an*pg,h=pages*MIN/60,fl=pages*FL,etp=Math.max(.5,Math.ceil(h/HAN*2)/2),cdi=etp*CDI,isFl=fl<=cdi,cout=isFl?fl:cdi,eco=cout-PZ;
  $('sml').textContent=isFl?'Maquettiste freelance':(etp===.5?'Salarié à mi-temps':(etp===1?'1 salarié':(etp+'').replace('.',',')+' salariés'));
- const gain=eco>0;$('sk').textContent=gain?'Vous économisez par an':'Vous gagnez chaque année';$('su').innerHTML=gain?' €<small>HT</small>':'<small>heures</small>';tween('seco',gain?eco:h);tween('sh',h);tween('sj',h/7);$('sm').textContent=fr(cout)+' €';$('spz').textContent=fr(PZ)+' €';$('spn').textContent=form==='A'?'Prinzo Autonomie':'Prinzo Partner';
- const mx=Math.max(cout,PZ);$('bm').style.width=(cout/mx*100)+'%';$('bp').style.width=(PZ/mx*100)+'%';
- const r=cout/PZ;$('sx').innerHTML=eco>0?(r>=1.95?'Pour la même qualité, votre mise en page vous revient <b>'+(Math.floor(r*10)/10).toLocaleString('fr-FR')+' fois moins cher</b>.':'Pour la même qualité, Prinzo vous coûte <b>'+fr(eco)+' € de moins</b> qu’un maquettiste.'):(form==='P'?'À ce rythme, la formule <b>Autonomie</b> est la plus rentable pour vous.':'À ce rythme, Prinzo se rentabilise surtout en <b>temps gagné</b>. Parlons-en.');
- const msg='Bonjour Mathis, je publie '+an+' numéro'+(an>1?'s':'')+' de '+pg+' pages par an. Je voudrais tester Prinzo (formule '+(form==='A'?'Autonomie':'Partner')+') sur mon prochain numéro offert.';
+ const gain=dv||eco>0;$('sk').textContent=dv?'Votre mise en page vous coûte par an':(gain?'Vous économisez par an':'Vous gagnez chaque année');$('su').innerHTML=gain?' €<small>HT</small>':'<small>heures</small>';tween('seco',dv?cout:(gain?eco:h));tween('sh',h);tween('sj',h/7);$('sm').textContent=fr(cout)+' €';$('spz').textContent=dv?'Sur devis':fr(PZ)+' €';$('spn').textContent=form==='A'?'Prinzo Autonomie':'Prinzo Partner';
+ const mx=Math.max(cout,PZ);$('bm').style.width=(cout/mx*100)+'%';$('bp').style.width=dv?'0':(PZ/mx*100)+'%';
+ $('sx').innerHTML=dv?'À ce rythme, on fixe votre tarif ensemble, <b>en dessous de ce que vous payez aujourd’hui</b>.':(gain?'Pour la même qualité, vous passez de '+fr(cout/12)+' € à <b>'+fr(PZ/12)+' € par mois</b>.':(form==='P'?'À ce rythme, la formule <b>Autonomie</b> est la plus rentable pour vous.':'À ce rythme, Prinzo se rentabilise surtout en <b>temps gagné</b>. Parlons-en.'));
+ $('sfd').textContent=(form==='A'?'Vous mettez en page avec Prinzo. ':'Je produis vos numéros avec Prinzo et je les relis. ')+(dv?'Plus de '+PAL[form].slice(-1)[0][0]+' numéros par mois : sur devis.':'Jusqu’à '+pa[0]+' numéros par mois : '+pa[1]+' € HT par mois.')+(pg>48?' Au-delà de 48 pages, un numéro compte pour deux.':'');
+ $('sb1').textContent=dv?'Demander mon devis':'Tester sur mon prochain numéro';$('sb2').textContent=dv?'Demander mon devis':'Tester sur mon numéro';
+ const msg='Bonjour Mathis, je publie '+an+' numéro'+(an>1?'s':'')+' de '+pg+' pages par an. '+(dv?'Je voudrais un devis pour Prinzo':'Je voudrais tester Prinzo')+' (formule '+(form==='A'?'Autonomie':'Partner')+')'+(dv?'.':' sur mon prochain numéro offert.');
  $('swa').href='https://wa.me/33626353491?text='+encodeURIComponent(msg)}
 seg.forEach(b=>b.onclick=()=>{if(b.dataset.p===per)return;const an=per==='m'?+n.value*12:+n.value;per=b.dataset.p;seg.forEach(x=>x.classList.toggle('on',x===b));
  if(per==='m'){n.min=1;n.max=30;n.value=Math.max(1,Math.min(30,Math.round(an/12)))}else{n.min=1;n.max=365;n.value=Math.min(365,an)}
  $('smin').textContent=n.min;$('smax').textContent=n.max;maj()});
-fseg.forEach(b=>b.onclick=()=>{form=b.dataset.f==='190'?'A':'P';PZ=+b.dataset.f*12;fseg.forEach(x=>x.classList.toggle('on',x===b));
- $('sfd').textContent=form==='A'?'Vous mettez en page avec Prinzo, 190 € HT par mois.':'Je produis vos numéros avec Prinzo et je les relis, 500 € HT par mois.';maj()});
+fseg.forEach(b=>b.onclick=()=>{form=b.dataset.f==='190'?'A':'P';fseg.forEach(x=>x.classList.toggle('on',x===b));maj()});
 n.oninput=maj;p.oninput=maj;t.oninput=maj;const mq=matchMedia('(min-width:641px)'),ouv=()=>{$('shyp').open=mq.matches};ouv();mq.addEventListener?mq.addEventListener('change',ouv):mq.addListener(ouv);maj()})();
 
 (()=>{const n=document.querySelector('.nav'),b=document.getElementById('burger');if(b){b.onclick=()=>n.classList.toggle('open');document.querySelectorAll('#mmenu a').forEach(a=>a.addEventListener('click',()=>n.classList.remove('open')))}
