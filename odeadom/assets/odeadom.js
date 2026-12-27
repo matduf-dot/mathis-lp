@@ -6,20 +6,20 @@
   var toast = document.createElement('div');
   toast.className = 'od-toast';
   toast.setAttribute('role', 'status');
-  toast.innerHTML = '<div class="fr-alert fr-alert--info fr-alert--sm"><p>Cette page n’est pas disponible dans la démonstration.</p></div>';
+  toast.innerHTML = '<div class="fr-alert fr-alert--info fr-alert--sm"><p>Cette page n’est pas maquettée. Elle fait partie du futur site : son contenu est décrit dans le mémoire technique.</p></div>';
   document.body.appendChild(toast);
   var timer;
   function notify(msg) {
     if (msg) toast.querySelector('p').textContent = msg;
     toast.classList.add('is-visible');
     clearTimeout(timer);
-    timer = setTimeout(function () { toast.classList.remove('is-visible'); }, 2600);
+    timer = setTimeout(function () { toast.classList.remove('is-visible'); }, 4500);
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('.js-na, a[href="#na"]');
     if (!a) return;
     e.preventDefault();
-    notify(a.getAttribute('data-na') || 'Cette page n’est pas disponible dans la démonstration.');
+    notify(a.getAttribute('data-na') || 'Cette page n’est pas maquettée. Elle fait partie du futur site : son contenu est décrit dans le mémoire technique.');
   });
   window.odNotify = notify;
 
